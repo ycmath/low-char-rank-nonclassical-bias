@@ -1,0 +1,248 @@
+\section{Linear-Cost Binary Quartic Integration and the \texorpdfstring{$S_4$}{S4} Obstruction}\label{sec:nonclass_quartics}
+
+We prove parts~\textup{(ii)} and~\textup{(iii)} of Theorem~\ref{thm:main_nonclass}.
+Let $V = \FF_2^n$ and let $P \in \Poly_{\le 4}(V \to \frac{1}{16}\ZZ/\ZZ)$ have symmetric $4$-linear top derivative $T_P \colon V^4 \to \FF_2$.
+Because $4! = 24 \equiv 0 \pmod 2$, an asymmetric low-partition-rank decomposition of $T_P$ cannot be symmetrized by averaging over $S_4$ and dividing by $24$.
+We overcome this obstruction at linear codimension cost in three steps, namely amortized elimination of three-pairing relations, $S_4$-equivariance on a common subspace, and integration via the divided-square primitive fused with single-bit collapse.
+
+\subsection{Amortized three-pairing relation elimination and \texorpdfstring{$S_4$}{S4}-equivariance}\label{subsec:rel_elim}
+
+For a $4$-linear form $A \colon V^4 \to \FF_2$ presented in the pairing $12|34$, its \emph{$12|34$-flattening rank} $\rank_{12|34}(A)$ is the least integer $a \ge 0$ such that $A(x,y,z,w) = \sum_{i=1}^a F_i(x,y) G_i(z,w)$ for bilinear forms $F_i, G_i$.
+Flattening ranks $\rank_{13|24}(B)$ and $\rank_{14|23}(C)$ are defined identically.
+
+\begin{lemma}[Amortized three-pairing relation elimination]\label{lem:rel_elim}
+Let $A, B, C \colon V^4 \to \FF_2$ be $4$-linear forms with $a = \rank_{12|34}(A)$, $b = \rank_{13|24}(B)$, and $c = \rank_{14|23}(C)$.
+If $A + B + C = 0$ identically on $V^4$, then there exists a subspace $U \le V$ with $\codim_V(U) \le a + b + c$ such that
+\begin{equation}\label{eq:rel_elim}
+A|_{U^4} = B|_{U^4} = C|_{U^4} = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on $a + b + c$.
+If $a + b + c = 0$, take $U = V$.
+Otherwise, choose $x \in V$ such that at least one of the three contractions $A(x,\cdot,\cdot,\cdot)$, $B(x,\cdot,\cdot,\cdot)$, $C(x,\cdot,\cdot,\cdot)$ is nonzero.
+Express these three contracted trilinear forms in minimal two-factor decompositions along their respective pairings:
+\begin{align*}
+A(x,y,z,w) &= \sum_{i=1}^{d_A} \alpha_i(y) F_i(z,w), &
+B(x,y,z,w) &= \sum_{i=1}^{d_B} \beta_i(z) G_i(y,w), \\
+C(x,y,z,w) &= \sum_{i=1}^{d_C} \gamma_i(w) H_i(y,z),
+\end{align*}
+where $\{\alpha_i\}$, $\{F_i\}$ are each linearly independent (and likewise $\{\beta_i\}$, $\{G_i\}$ and $\{\gamma_i\}$, $\{H_i\}$), with $d_A + d_B + d_C \ge 1$.
+Let $U_1 = \bigcap_i \ker \alpha_i \cap \bigcap_i \ker \beta_i \cap \bigcap_i \ker \gamma_i$, so $\codim_V(U_1) \le d_A + d_B + d_C$.
+For every $z, w \in U_1$ and arbitrary $y \in V$, both $B(x,y,z,w)$ and $C(x,y,z,w)$ vanish, so the relation $A + B + C = 0$ forces $\sum_{i=1}^{d_A} \alpha_i(y) F_i(z,w) = 0$ for all $y \in V$.
+Linear independence of $\{\alpha_i\}$ implies $F_i|_{U_1^2} = 0$ for all $i = 1, \dots, d_A$.
+Since $\{F_1, \dots, F_{d_A}\}$ spans a $d_A$-dimensional subspace of the right factor space of the $12|34$-flattening of $A$, restricting $A$ to $U_1^4$ annihilates this $d_A$-dimensional subspace and drops the flattening rank by at least $d_A$:
+\[
+\rank_{12|34}(A|_{U_1^4}) \le a - d_A.
+\]
+By symmetry of the three pairings, $\rank_{13|24}(B|_{U_1^4}) \le b - d_B$ and $\rank_{14|23}(C|_{U_1^4}) \le c - d_C$.
+Because the rank sum $a + b + c$ decreases by at least $d_A + d_B + d_C \ge \codim_V(U_1)$, induction on $U_1$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Two-generator $S_4$-equivariance and alternating reduction]\label{prop:s4_equiv}
+Let $T \colon V^4 \to \FF_2$ be a symmetric $4$-linear form with a partition-rank decomposition of length $r = l + m$, consisting of $l$ terms of type $1|3$ and $m$ terms of type $2|2$.
+Then there exist a subspace $U \le V$ of codimension $k \le l + \frac{10}{3}m + t$, alternating bilinear forms $B_1, \dots, B_t \colon U^2 \to \FF_2$ with $3t \le m$, and symmetric coefficients $c_{ij} = c_{ji} \in \FF_2$ such that on $U^4$,
+\begin{equation}\label{eq:s4_equiv_form}
+T|_{U^4}(x,y,z,w) = \sum_{i=1}^t c_{ii} \Pf_2(B_i)(x,y,z,w) + \sum_{1 \le i < j \le t} c_{ij} \Sym_{2|2}(B_i, B_j)(x,y,z,w),
+\end{equation}
+where $\Pf_2(B)(x,y,z,w) = B(x,y)B(z,w) + B(x,z)B(y,w) + B(x,w)B(y,z)$ and $\Sym_{2|2}(B_i, B_j)$ denotes the sum of $B_i(\cdot,\cdot)B_j(\cdot,\cdot)$ over all $6$ ordered pairings of $(x,y,z,w)$.
+\end{proposition}
+
+\begin{proof}
+Intersect the kernels of the $l$ linear factors in the $1|3$ terms to obtain a subspace $V_0 \le V$ of codimension at most $l$ on which $T|_{V_0^4} = A + B + C$, where $A, B, C$ are grouped by the pairings $12|34$, $13|24$, $14|23$ with flattening ranks $a + b + c \le m$.
+Because $T$ is symmetric, we may relabel the four input slots so that $a \le b, c$, whence $a \le m/3$.
+For any permutation $\sigma \in S_4$, let $T^\sigma(x_1, x_2, x_3, x_4) = T(x_{\sigma(1)}, x_{\sigma(2)}, x_{\sigma(3)}, x_{\sigma(4)})$.
+Symmetry $T + T^\sigma = 0$ gives the three-pairing relation
+\[
+D_{12|34}^\sigma + D_{13|24}^\sigma + D_{14|23}^\sigma = 0,
+\]
+where each $D_\pi^\sigma$ is the sum of the $\pi$-component of $T$ and the $\pi$-component of $T^\sigma$ (coming from the $\sigma^{-1}(\pi)$-component of $T$).
+
+First apply $\sigma_1 = (12)$, for which $D_A = D_{12|34}^{(12)} = A + A^{(12)}$ has $12|34$-rank at most $2a$, $D_B = D_{13|24}^{(12)} = B + C^{(12)}$ has $13|24$-rank at most $b + c$, and $D_C = D_{14|23}^{(12)} = D_B^{(12)}$.
+Whenever $D_A, D_B$ are not both zero, choose $z_0$ such that at least one of $D_A(\cdot,\cdot,z_0,\cdot)$ and $D_B(\cdot,\cdot,z_0,\cdot)$ is nonzero (contracting slot $3$, which is fixed by $(12)$).
+Write minimal contracted decompositions
+\[
+D_A(x, y, z_0, w) = \sum_{i=1}^{d_A} \alpha_i(w) F_i(x, y), \qquad D_B(x, y, z_0, w) = \sum_{j=1}^{d_B} \beta_j(x) G_j(y, w).
+\]
+By $D_C = D_B^{(12)}$, we automatically have $D_C(x, y, z_0, w) = \sum_{j=1}^{d_B} \beta_j(y) G_j(x, w)$ using the same linear functionals $\{\beta_j\}$.
+Passing to $W_1 = \bigcap_i \ker \alpha_i \cap \bigcap_j \ker \beta_j$ costs at most $d_A + d_B$, forces $F_i|_{W_1^2} = 0$ (varying $w$ while $x, y \in W_1$) and $G_j|_{W_1^2} = 0$ (varying $x$ while $y, w \in W_1$), preserves $D_C = D_B^{(12)}$, and reduces $\rank_{12|34}(D_A) + \rank_{13|24}(D_B)$ by at least $d_A + d_B$.
+Iterating produces a subspace $V'_0 \le V_0$ of codimension at most $2a + b + c = a + (a + b + c) \le \frac{4}{3}m$ on which $D_A = D_B = D_C = 0$.
+Next, applying Lemma~\ref{lem:rel_elim} to $\sigma_2 = (1234)$ on $V'_0$ (whose three flattening ranks sum to at most $2m$) yields a subspace $V_1 \le V'_0$ of codimension at most $2m$ inside $V'_0$, hence total codimension at most $\frac{10}{3}m$ inside $V_0$, on which $(A, B, C)$ are equivariant under $\langle (12), (1234) \rangle = S_4$.
+
+In particular, on $V_1$, the $12|34$-component $A$ is invariant under $(12)$, $(34)$, and $(13)(24)$, so $A$ is a symmetric tensor on the space of symmetric bilinear forms on $V_1$, while $B$ and $C$ are obtained from $A$ by cycling $(2, 3, 4)$.
+Hence all three components share the same flattening rank $t = \rank_{12|34}(A|_{V_1^4}) = \rank_{13|24}(B|_{V_1^4}) = \rank_{14|23}(C|_{V_1^4})$, forcing $3t \le a + b + c \le m$.
+Choosing a basis $B_1, \dots, B_t$ of the factor space of $A|_{V_1^4}$ expresses $A|_{V_1^4}(x,y,z,w) = \sum_{i,j=1}^t c_{ij} B_i(x,y) B_j(z,w)$ with $c_{ij} = c_{ji} \in \FF_2$.
+Over $\FF_2$, each diagonal map $x \mapsto B_i(x, x)$ is linear on $V_1$.
+Restricting to their common kernel $U = \{x \in V_1 : B_1(x, x) = \cdots = B_t(x, x) = 0\}$ costs at most $t$ further codimensions (total $\codim_V(U) \le l + \frac{10}{3}m + t$), makes every $B_i|_U$ strictly alternating, and sums $A + B + C$ into \eqref{eq:s4_equiv_form}.
+\end{proof}
+
+Note that the diagonal-killing step $B_i(x, x) = 0$ in Proposition~\ref{prop:s4_equiv} automatically annihilates all non-alternating repeated-index layers of $T_P$ (depths $\frac{1}{16}$, $\frac{1}{8}$, and $\frac{1}{4}$ of $P$) simultaneously on $U$, without needing separate depth-by-depth elimination towers.
+
+\subsection{Divided-square integration, single-bit collapse, and linear rank bounds}\label{subsec:div_sq}
+
+For an alternating bilinear form $B$ on $U$, choose a classical quadratic form $q \colon U \to \FF_2$ whose polar is $B$ ($q(x+y) - q(x) - q(y) = B(x, y)$).
+
+\begin{lemma}[Divided-square primitive and single-bit collapse]\label{lem:div_sq}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every alternating bilinear form $B$ on $U$ with classical quadratic primitive $q$, the map $\frac{1}{4}\iota(q) \in \Poly_{\le 4}(U \to \frac{1}{4}\ZZ/\ZZ)$ satisfies
+\begin{equation}\label{eq:div_sq}
+\Delta_{x}\Delta_{y}\Delta_{z}\Delta_{w}\!\left(\frac{\iota(q)}{4}\right) = \frac{1}{2}\iota\bigl(\Pf_2(B)(x, y, z, w)\bigr) \pmod 1.
+\end{equation}
+\item For any two classical quadratics $q_1, q_2 \colon U \to \FF_2$,
+\begin{equation}\label{eq:single_bit_collapse}
+\frac{\iota(q_1)}{4} + \frac{\iota(q_2)}{4} \equiv \frac{\iota(q_1 \oplus q_2)}{4} + \frac{1}{2}\iota(q_1 q_2) \pmod 1.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \textup{(ii)}, check all four bit pairs $(q_1, q_2) \in \{0, 1\}^2$.
+Both sides equal $0$, $\frac{1}{4}$, $\frac{1}{4}$, and $\frac{1}{2} \pmod 1$ on $(0,0)$, $(1,0)$, $(0,1)$, and $(1,1)$, respectively.
+For \textup{(i)}, write $q = q_0 \oplus \ell \oplus c$ where $q_0 = \bigoplus_{r=1}^s m_r$ is a sum of squarefree quadratic monomials $m_r = u_r v_r$ and $\ell \oplus c$ is affine (by Dickson's theorem, or in any basis).
+By \eqref{eq:single_bit_collapse}, $\frac{1}{4}\iota(q) \equiv \frac{1}{4}\iota(q_0) + \frac{1}{4}\iota(\ell \oplus c) - \frac{1}{2}\iota(q_0(\ell \oplus c)) \pmod 1$, where both $\frac{1}{4}\iota(\ell \oplus c)$ and $\frac{1}{2}\iota(q_0(\ell \oplus c))$ lie in $\Poly_{\le 3}$ and have vanishing fourth derivative.
+Iterating \eqref{eq:single_bit_collapse} on $q_0$ yields
+\[
+\frac{\iota(q_0)}{4} \equiv \sum_{r=1}^s \frac{\iota(m_r)}{4} - \frac{1}{2}\sum_{1 \le r < r' \le s} \iota(m_r m_{r'}) \pmod 1.
+\]
+Each individual quadratic lift $\frac{1}{4}\iota(m_r)$ lies in $\Poly_{\le 3}$ by \eqref{eq:tz_normal_p2} (it is supported on $2$ coordinates with denominator $4$), so its fourth derivative vanishes identically.
+Every product $\frac{1}{2}\iota(m_r m_{r'})$ has fourth derivative equal to the sum over all $6$ ordered pairings of $B_r(\cdot,\cdot)B_{r'}(\cdot,\cdot)$, where $B_r = \Delta^2 m_r$.
+Summing over $1 \le r < r' \le s$ yields $\frac{1}{2}\iota(\Pf_2(B))$ because $\Pf_2(B_r) = 0$ for every rank-$2$ alternating form $B_r$.
+\end{proof}
+
+\begin{theorem}[Linear binary quartic integration and single-bit collapse]\label{thm:quartic_int}
+Let $P \in \Poly_{\le 4}(\FF_2^n \to \frac{1}{16}\ZZ/\ZZ)$ have top derivative $T_P$ of partition rank $r = \pr_{\FF_2}(T_P)$.
+Then $P$ admits an explicit representation on $\FF_2^n$ using a codimension-$k$ subspace $U$ ($k \le \frac{11}{3} r$ and $3t \le r$), at most one non-classical divided-square term $\varepsilon\,\frac{1}{4}\iota(q^*)$ ($\varepsilon \in \{0, 1\}$), and at most $\lfloor t/2 \rfloor$ classical quadratic products $\frac{1}{2}\iota(\hat{q}_j \hat{q}'_j)$ on $U$, lifted to $\FF_2^n$ by Lemma~\ref{lem:telescoping} with zero degree-$5$ carry leakage.
+Consequently,
+\begin{equation}\label{eq:quartic_int_bounds}
+R_4(P) \le 2k + t + 1 \le \frac{23}{3}\pr_{\FF_2}(T_P) + 1, \qquad R_4^{\mathrm{atom}}(P) \le k + \varepsilon + \lfloor t/2 \rfloor \le \frac{23}{6}\pr_{\FF_2}(T_P) + 1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:s4_equiv} to a minimal partition-rank decomposition of $T_P$ ($r = l + m$) to obtain $U \le \FF_2^n$ with $k = \codim(U) \le l + \frac{10}{3}m + t$ and $3t \le m$, alternating forms $B_1, \dots, B_t$ on $U$, and symmetric coefficients $c_{ij} = c_{ji} \in \FF_2$ satisfying \eqref{eq:s4_equiv_form}.
+Choose classical quadratic primitives $q_1, \dots, q_t$ on $U$ with $\Delta^2 q_i = B_i$, and set
+\[
+P_{\mathrm{pair}} = \sum_{i=1}^t c_{ii} \frac{\iota(q_i)}{4} + \sum_{1 \le i < j \le t} c_{ij} \frac{\iota(q_i q_j)}{2} \pmod 1.
+\]
+By Lemma~\ref{lem:div_sq}\textup{(i)} and the product rule $\Delta^4(\frac{1}{2}\iota(q_i q_j)) = \frac{1}{2}\iota(\Sym_{2|2}(B_i, B_j))$, we have $\Delta^4 P_{\mathrm{pair}} = \Delta^4(P|_U)$.
+Hence $P|_U = P_{\mathrm{pair}} + P_{\le 3}$ for some $P_{\le 3} \in \Poly_{\le 3}(U \to \TT)$.
+By iterated application of Lemma~\ref{lem:div_sq}\textup{(ii)}, the sum $\sum_{i : c_{ii} = 1} \frac{1}{4}\iota(q_i)$ collapses to $\varepsilon\,\frac{1}{4}\iota(q^*)$ ($\varepsilon \in \{0, 1\}$, $q^* = \bigoplus_{c_{ii}=1} q_i$) plus a classical quadratic-product sum in $\operatorname{span}\{q_1, \dots, q_t\}$.
+Adding $\sum_{i<j} c_{ij} q_i q_j$ yields a homogeneous degree-$2$ Boolean form in the $t$ variables $(q_1, \dots, q_t)$, which by Dickson's theorem over $\FF_2$ factors as a sum of $s' \le \lfloor t/2 \rfloor$ products $\hat{q}_j \hat{q}'_j$ (plus a linear combination absorbed into $P_{\le 3}$).
+Thus $P|_U$ is determined by $t + 1$ lower-degree factors $(q_1, \dots, q_t, P_{\le 3})$ and uses at most $\varepsilon + \lfloor t/2 \rfloor$ degree-$4$ atoms modulo $\Poly_{\le 3}$.
+
+Lifting $P$ back to $\FF_2^n$ via Lemma~\ref{lem:telescoping} adds $k$ atoms $\iota(\ell_i(x))(\Delta_{v_i} P)(L_i x)$ (each strictly in $\Poly_{\le 4}$ with zero degree-$5$ carry leakage) and $2k$ lower-degree factors.
+Using $k \le l + \frac{10}{3}m + t$ and $3t \le m$, we obtain
+\[
+R_4(P) \le 2k + t + 1 \le 2l + \frac{20}{3}m + 3t + 1 \le 2l + \frac{23}{3}m + 1 \le \frac{23}{3}(l + m) + 1 = \frac{23}{3}r + 1,
+\]
+and likewise
+\[
+R_4^{\mathrm{atom}}(P) \le k + \varepsilon + \lfloor t/2 \rfloor \le l + \frac{10}{3}m + \frac{3}{2} t + 1 \le l + \frac{23}{6} m + 1 \le \frac{23}{6} r + 1. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Explicit linear strength--bias and three-tier structural corollary]\label{cor:quartic_three_tier}
+For every $P \in \Poly_{\le 4}(\FF_2^n \to \frac{1}{16}\ZZ/\ZZ)$ with $s = b(P) = -\log_2 |\EE_x e(P(x))|$ (or $s = -\log_2 \|e(P)\|_{U^4}$ replacing $8s$ by $16s$), the following bounds hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Self-contained, zero external black boxes.)} Combining Theorem~\ref{thm:main_order4}, Theorem~\ref{thm:quartic_int}, and Lemma~\ref{lem:sharp_bias} ($d = 4$, $h = 3$) yields
+\begin{equation}\label{eq:quartic_full_chain}
+\frac{1}{12}\,\ar_{\FF_2}(T_P) \le R_4(P) \le 20976\,\ar_{\FF_2}(T_P) + 1 \le 167808\,b(P) + 1.
+\end{equation}
+\item \textup{(Modular three-tier external plug-in.)} Independently of Theorem~\ref{thm:main_order4}, substituting published polynomial bounds~\cite{Milicevic2019,Janzer2020}, quasi-linear bounds~\cite{MoshkovitzZhu2024}, or uniform linear bounds~\cite{ChenYe2026} for $\pr_{\FF_2}(T_P)$ into Theorem~\ref{thm:quartic_int} yields $R_4(P) \le O(s^{O(1)})$, $R_4(P) \le O(s \log(s+1))$, and $R_4(P) \le \frac{184}{3} C_4 s + 1$, respectively.
+\end{enumerate}
+\end{corollary}
+
+\subsection{The \texorpdfstring{$S_4$}{S4} obstruction, local quadratic splitting, and cyclotomic valuations}\label{subsec:s4_analysis}
+
+Let $S_k(x) = \sum_{1 \le i_1 < \cdots < i_k \le n} x_{i_1}\cdots x_{i_k} \in \FF_2[x_1, \dots, x_n]$ be the $k$-th elementary symmetric polynomial on $\FF_2^n$, and let $w = |x| = \sum_{i=1}^n \iota(x_i)$.
+By Lucas's theorem, $S_1(x), S_2(x), S_4(x)$ are the three least significant binary digits $w_0, w_1, w_2$ of $w$, yielding the exact identity
+\begin{equation}\label{eq:s4_identity}
+\frac{\iota(S_4(x))}{2} \equiv \frac{w}{8} - \frac{\iota(S_2(x))}{4} - \frac{\iota(S_1(x))}{8} \pmod 1.
+\end{equation}
+Because $w/8 \in \Poly_{\le 3}(\FF_2^n \to \TT)$ determines $w \bmod 8$ and hence $S_4(x)$, we have $R_4(S_4/2) = 1$ for every $n \ge 4$.
+Moreover, $(-1)^{S_4(x)}$ is periodic of period $8$ in $w$ with values $(+,+,+,+,-,-,-,-)$.
+Its discrete Fourier expansion on $\ZZ/8\ZZ$ is supported solely on odd frequencies $j \in \{1, 3, 5, 7\}$, so
+\begin{equation}\label{eq:s4_bias_decay}
+\bigl|\EE_{x \in \FF_2^n} (-1)^{S_4(x)}\bigr| \le 2\cos(\pi/8)^n,
+\end{equation}
+and for $n \equiv 7 \pmod 8$ bit-complementation $x \mapsto \mathbf{1} + x$ flips $S_4$ identically, making the ordinary bias vanish exactly.
+In contrast, $T_{S_4} = \Pf_2(B_{S_2})$ has partition rank at most $3$ and exact bias on $N = 2^{2m}$ points (even $n = 2m$, where $B = B_{S_2}$ is nondegenerate alternating) given by counting pairs $(x, y)$ in $\Pf_2(B)(x, y, \cdot, \cdot) = B(x,y)B + B(x,\cdot)\wedge B(y,\cdot)$:
+\begin{equation}\label{eq:s4_exact_bias}
+\begin{aligned}
+\bias(\Pf_2(B))
+  &= \frac{(3N - 2) \cdot 1 + (N - 1)(N/2 - 2)\cdot \tfrac{1}{4} + (N - 1)(N/2)\cdot 4^{1-m}}{N^2} \\
+  &= \frac{N^2 + 35 N - 28}{8 N^2},
+\end{aligned}
+\end{equation}
+so $\ar(T_{S_4}) \to 3$ while $\|(-1)^{S_4}\|_{U^4}^{16} = \bias(T_{S_4}) \to 1/8$~\cite{GreenTao2009,LovettMeshulamSamorodnitsky2011}.
+The next proposition proves in eight lines that $S_4$ has linear classical Schmidt strength, exposing the divided-square obstruction directly.
+
+\begin{proposition}[Linear classical Schmidt strength lower bound for $S_4$]\label{prop:s4_classical_lb}
+Let $B$ be an alternating bilinear form on $\FF_2^n$ with quadratic primitive $q$ (for $S_4$, $q = S_2$ and $\rank B = 2\lfloor n/2 \rfloor$).
+Suppose a classical quartic $F \in \RM(4, n)$ with $\Delta^4 F = \Pf_2(B)$ admits a classical product decomposition $F \equiv \sum_{j=1}^l \ell_j C_j + \sum_{i=1}^m Q_i R_i \pmod{\RM(3, n)}$ with $\deg \ell_j \le 1$, $\deg Q_i, \deg R_i \le 2$, and $\deg C_j \le 3$.
+Then
+\begin{equation}\label{eq:s4_classical_lb}
+l + m \ge \frac{1}{4}\rank(B) - \frac{1}{2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Absorbing the constant term of each affine factor $\ell_j$ into $\RM(3, n)$, we may assume every $\ell_j$ is homogeneous linear.
+Restrict to $V_0 = \bigcap_{j=1}^l \ker \ell_j$ ($\codim V_0 \le l$), where $\Pf_2(B) = \sum_{i=1}^m \Sym_{2|2}(B_{Q_i}, B_{R_i})$.
+Define the symmetric $12|34$-tensor $A = B \otimes B + \sum_{i=1}^m (B_{Q_i} \otimes B_{R_i} + B_{R_i} \otimes B_{Q_i})$ on $V_0^4$, which has $12|34$-flattening rank at most $1 + 2m$ and whose three cyclic pairing copies sum to zero.
+In the proof of Lemma~\ref{lem:rel_elim}, symmetry makes all three first-slot contraction factor spaces identical, so each common kernel of cost $d_A$ reduces the single flattening rank of $A$ by at least $d_A$.
+Iterating yields $U \le V_0$ with $\codim_{V_0}(U) \le 1 + 2m$ and $A|_{U^4} = 0$.
+For every linear functional $\lambda$ on the space of alternating bilinear forms on $U$, evaluating $A|_{U^4}$ by $\lambda \otimes \lambda$ yields
+\[
+0 = (\lambda \otimes \lambda)(A|_{U^4}) = \lambda(B|_{U^2})^2 + 2 \sum_{i=1}^m \lambda(B_{Q_i}|_{U^2})\lambda(B_{R_i}|_{U^2}) = \lambda(B|_{U^2})^2
+\]
+in $\FF_2$, forcing $B|_{U^2} = 0$.
+An alternating form of rank $2 m_0$ requires codimension at least $m_0$ to vanish identically, so $l + 1 + 2m \ge \codim(U) \ge \frac{1}{2}\rank(B)$, giving $l + m \ge \frac{1}{4}\rank(B) - \frac{1}{2}$.
+\end{proof}
+
+We also record the exact scope of two auxiliary tools from the companion line: local quadratic-product splitting and $(1 - \zeta)$-adic cyclotomic valuation.
+
+\begin{proposition}[Local quadratic-product splitting]\label{prop:quad_split}
+Let $q_1, q_2 \in \RM(2, n)$ have alternating polars $Q_1, Q_2 \in \Lambda^2(\FF_2^n)^*$.
+If $Q_1 \wedge Q_2 = 0$ in $\Lambda^4(\FF_2^n)^*$, then $\qwlin(q_1 q_2 \bmod \RM(2, n)) \le 2$.
+\end{proposition}
+
+\begin{proof}
+Write $Q_1 = \sum_{i=1}^k e_i \wedge f_i$ in Dickson canonical form.
+If $k = 0$ then $q_1$ is affine and $\qwlin(q_1 q_2) \le 1$.
+If $k \ge 3$, wedging $Q_2$ with any third disjoint Dickson block $e_r \wedge f_r$ kills every cross-block and radical monomial of $Q_2$ (each yields a unique $4$-coordinate basis wedge), forcing $Q_2 = \sum_{i=1}^k c_i e_i \wedge f_i$.
+Then the coefficient of $e_i \wedge f_i \wedge e_j \wedge f_j$ is $c_i + c_j = 0$, so $Q_2 \in \{0, Q_1\}$ over $\FF_2$, and $(q_1 + L_1)(q_1 + L_2) \equiv q_1(1 + L_1 + L_2) + L_1 L_2$ has cubic width at most $1$.
+If $k = 2$, wedging against a disjoint block kills radical terms, restricting $Q_2$ to the $4$-dimensional Dickson support $U_4$.
+Since $\ell \mapsto \ell \wedge Q_1$ is an isomorphism $U_4^* \to \Lambda^3 U_4^*$, the homogeneous cubic residue equals $\ell q_1$ modulo $\RM(2)$, giving width at most $2$ after reintroducing affine tails $L_1 q_2 + L_2 q_1$.
+If $k = 1$ ($Q_1 = e \wedge f$), then $Q_2 = e \wedge \alpha + f \wedge \beta$, so $q_1 q_2$ is divisible by $ef$ modulo affine tails, again yielding width at most $2$.
+\end{proof}
+
+As a caveat, Proposition~\ref{prop:quad_split} applies locally to single products and cannot replace Lemma~\ref{lem:rel_elim} for collective relations.
+Over $\FF_2$, $(e_1 \wedge e_2) \wedge (e_3 \wedge e_4) + (e_1 \wedge e_3) \wedge (e_2 \wedge e_4) = 0$ although each summand is nonzero.
+Similarly, for an exact cyclotomic phase sum $S = \sum_{x \in \FF_p^n} \zeta_{p^e}^{A(x)}$ expanded in the Eisenstein basis $1, \pi, \dots, \pi^{\varphi-1}$ ($\pi = 1 - \zeta_{p^e}$, $\varphi = \varphi(p^e)$), the valuation $v_\pi(S) = \min_{b_j \neq 0}\{\varphi v_p(b_j) + j\}$ provides exact algebraic-norm lower bounds $|\EE e(P)| \ge p^{v_\pi(S)/2} |V|^{-\varphi/2}$ whenever $S \neq 0$ and $p^e > 2$ (using complex conjugation on the pair $\{S, \overline{S}\}$, whereas for the real-sign case $p^e = 2$ one has $|\EE e(P)| \ge 2^{v_2(S)}/|V|$), yet cannot determine archimedean bias alone.
+On $\FF_2$, $P_1(x) = x/8$ and $P_2(x) = 3x/8$ share $v_\pi(1 + \zeta_8) = v_\pi(1 + \zeta_8^3) = 1$ while having distinct archimedean biases $\cos(\pi/8)$ and $\cos(3\pi/8)$.
+
+\begin{table}[t]
+\centering
+\caption{Top block: intrinsic $S_4$ invariants ($n = 4, 6, 7, 8$, where $\pr_{\FF_2}(T_{S_4}) = 3$ for all $n \ge 4$ and $R_4(S_4/2) = 1$). Bottom block: representative constructive integration witnesses of Theorem~\ref{thm:quartic_int} on $\FF_2^6$ (all $64$ points exact modulo $16$, zero degree-$5$ carry leakage across $7$ certified cases), reporting certified global $(1,3)+(2,2)$ input cost $r$ across all $6^4 = 1{,}296$ basis tuples, output tuple $(k, t, \varepsilon, s')$, and constructed atom and factor counts (distinct from minimal intrinsic ranks).}\label{tab:s4_and_fusion}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Instance & Depth & $\pr$ / $r$ & $(k, t, \varepsilon, s')$ & Atoms & Factors & Bias $|\EE e(P)|$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Intrinsic $S_4$ invariants ($\pr_{\FF_2}(T_{S_4})$, $R_4^{\mathrm{atom}}$, $R_4$):}} \\
+$S_4$ ($n = 4$) & $1/2$ & $3$ & $(0, 1, 1, 0)$ & $1$ & $1$ & $7/8$ \\
+$S_4$ ($n = 6$) & $1/2$ & $3$ & $(0, 1, 1, 0)$ & $1$ & $1$ & $5/16$ \\
+$S_4$ ($n = 7$) & $1/2$ & $3$ & $(0, 1, 1, 0)$ & $1$ & $1$ & $0$ \\
+$S_4$ ($n = 8$) & $1/2$ & $3$ & $(0, 1, 1, 0)$ & $1$ & $1$ & $17/64$ \\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\emph{Constructive integration witnesses on $\FF_2^6$ (certified global input $r$, constructed counts):}} \\
+$\mathrm{cl\_S4 + nonsym\_gauge}$ & $1/2$ & $9$ & $(2, 1, 1, 0)$ & $3$ & $6$ & $5/16$ \\
+$\mathrm{ALL4DEPTH\_S4+CCS+CT+R4}$ & $1/16$ & $7$ & $(1, 1, 1, 0)$ & $2$ & $4$ & nonzero \\
+$\mathrm{ALL4DEPTH\_2xDivSq\_collapse}$ & $1/16$ & $11$ & $(2, 2, 1, 1)$ & $4$ & $7$ & nonzero \\
+$\mathrm{S4 + \frac{1}{16}|x_0|\_inside\_22}$ & $1/16$ & $6$ & $(1, 1, 1, 0)$ & $2$ & $4$ & nonzero \\
+\bottomrule
+\end{tabular}
+\end{table}

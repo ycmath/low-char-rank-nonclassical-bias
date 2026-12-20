@@ -1,0 +1,201 @@
+\section{Universal Trilinear Bound and Average-Rank Matrix Compression}\label{sec:trilinear}
+
+Let $Y, Z$ be finite-dimensional vector spaces over a finite field $\FF_q$, and let $\mathcal{M} \subseteq \operatorname{Hom}(Y, Z)$ be a linear subspace of linear maps.
+The \emph{covering number} (or two-sided compression cost) of $\mathcal{M}$ is
+\begin{equation}\label{eq:cover_def}
+\cover(\mathcal{M}) = \min\bigl\{\codim_Y(U) + \dim_Z(W) : U \le Y,\ W \le Z,\ \forall A \in \mathcal{M},\ A(U) \subseteq W\bigr\}.
+\end{equation}
+Equivalently, $\cover(\mathcal{M}) = \min\{\codim_Y(U) + \codim_{Z^*}(V) : \forall A \in \mathcal{M},\ V(A(U)) = 0\}$, which is the slice rank of the $3$-linear form $(A, y, \varphi) \mapsto \varphi(Ay)$ when no slices are spent on the $\mathcal{M}$ mode.
+Prior elementary bounds~\cite{MoshkovitzZhu2026} passed from $\cover(\mathcal{M})$ to commutative rank $\CR(\mathcal{M})$ (studied alongside non-commutative rank in~\cite{DerksenMakam2018}) via $\cover(\mathcal{M}) \le 2\CR(\mathcal{M}) \le \frac{2}{1 - 1/q}\,\EE_{A \in \mathcal{M}}[\rank(A)]$, where the factor $(1 - 1/q)^{-1}$ is tight on a one-dimensional rank-$1$ matrix space.
+We bypass commutative rank completely and prove the constant-$2$ bound directly against the average rank.
+
+\subsection{The average-rank compression theorem}\label{subsec:avg_rank_cover}
+
+For $A, B \in \operatorname{Hom}(Y, Z)$, write $\row(A) = (\ker A)^\perp \le Y^*$ for the row space of $A$, and define the column and row intersection dimensions
+\begin{equation}\label{eq:cr_dims}
+c(A, B) = \dim(\im A \cap \im B), \qquad r(A, B) = \dim(\row A \cap \row B).
+\end{equation}
+
+\begin{lemma}[Coordinate-free rank-sum inequality]\label{lem:rank_sum}
+Over any field $\FF$ and for all $A, B \in \operatorname{Hom}(Y, Z)$,
+\begin{equation}\label{eq:rank_sum}
+\rank(A + B) \ge \rank(A) + \rank(B) - c(A, B) - r(A, B).
+\end{equation}
+Equivalently, with $\pi_A \colon Z \to Z / \im A$ denoting the quotient projection,
+\begin{equation}\label{eq:rank_sum_equiv}
+\rank(B) + \rank(A + B) \ge \rank(A) + \rank(B|_{\ker A}) + \rank(\pi_A B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Factor $A + B$ as the composition
+\[
+Y \xrightarrow{\ \Phi\ } \im A \oplus \im B \xrightarrow{\ \Sigma\ } Z, \qquad \Phi(y) = (Ay, By), \quad \Sigma(u, v) = u + v.
+\]
+The kernel of $\Phi$ is $\ker A \cap \ker B = (\row A + \row B)^\perp$, so by Grassmann's formula,
+\[
+\rank(\Phi) = \dim(\row A + \row B) = \rank(A) + \rank(B) - r(A, B).
+\]
+The kernel of $\Sigma$ is $\{(w, -w) : w \in \im A \cap \im B\}$, which has dimension $c(A, B)$.
+Since $\rank(\Sigma \circ \Phi) \ge \rank(\Phi) - \dim(\ker \Sigma)$, inequality \eqref{eq:rank_sum} follows immediately.
+For \eqref{eq:rank_sum_equiv}, observe that restricting the row space $\row(B)$ to $\ker A$ has kernel $\row(B) \cap (\ker A)^\perp = \row(B) \cap \row(A)$, so
+\begin{equation}\label{eq:row_loss}
+\rank(B) - \rank(B|_{\ker A}) = r(A, B).
+\end{equation}
+Similarly, composing $B$ with $\pi_A \colon Z \to Z / \im A$ has kernel $\im B \cap \im A$ on $\im B$, giving
+\begin{equation}\label{eq:col_loss}
+\rank(B) - \rank(\pi_A B) = c(A, B).
+\end{equation}
+Substituting \eqref{eq:row_loss} and \eqref{eq:col_loss} into \eqref{eq:rank_sum} produces \eqref{eq:rank_sum_equiv}.
+\end{proof}
+
+\begin{theorem}[Sharp average-rank matrix compression]\label{thm:matrix_cover}
+Let $\mathcal{M} \subseteq \operatorname{Hom}(Y, Z)$ be a linear subspace over any finite field $\FF_q$.
+Then
+\begin{equation}\label{eq:matrix_cover}
+|\mathcal{M}| \cdot \cover(\mathcal{M}) \le 2 \sum_{A \in \mathcal{M}} \rank(A).
+\end{equation}
+Moreover, the constant $2$ is sharp over $\FF_2$, with equality for every diagonal code space $\mathcal{D}_{\mathcal{C}} = \{\operatorname{diag}(c) : c \in \mathcal{C}\} \subseteq \FF_2^{n \times n}$ whose coordinate functionals are all nonvanishing on $\mathcal{C}$.
+\end{theorem}
+
+\begin{proof}
+We proceed by strong induction on $\dim Y + \dim Z$.
+If $\mathcal{M} = \{0\}$, both sides vanish.
+Otherwise, choose any nonzero $A_0 \in \mathcal{M}$ and let $r = \rank(A_0) \ge 1$.
+Because $B \mapsto B + A_0$ is a bijection on $\mathcal{M}$, averaging \eqref{eq:rank_sum_equiv} over all $B \in \mathcal{M}$ yields
+\begin{equation}\label{eq:fixed_a0_avg}
+\begin{aligned}
+2 \sum_{B \in \mathcal{M}} \rank(B)
+  &= \sum_{B \in \mathcal{M}} \bigl(\rank(B) + \rank(B + A_0)\bigr) \\
+  &\ge |\mathcal{M}|\,r + \sum_{B \in \mathcal{M}} \rank(B|_{\ker A_0}) + \sum_{B \in \mathcal{M}} \rank(\pi_{A_0} B).
+\end{aligned}
+\end{equation}
+Consider the linear restriction map $\rho \colon \mathcal{M} \to \operatorname{Hom}(\ker A_0, Z)$ given by $\rho(B) = B|_{\ker A_0}$ and the quotient map $\sigma \colon \mathcal{M} \to \operatorname{Hom}(Y, Z/\im A_0)$ given by $\sigma(B) = \pi_{A_0} B$, with images $\mathcal{M}_{\mathrm{row}} = \rho(\mathcal{M})$ and $\mathcal{M}_{\mathrm{col}} = \sigma(\mathcal{M})$.
+Every fiber of a surjective linear map has identical cardinality, so
+\[
+\frac{1}{|\mathcal{M}|} \sum_{B \in \mathcal{M}} \rank(B|_{\ker A_0}) = \frac{1}{|\mathcal{M}_{\mathrm{row}}|} \sum_{M \in \mathcal{M}_{\mathrm{row}}} \rank(M),
+\]
+and the same identity holds for $\mathcal{M}_{\mathrm{col}}$.
+Since $r \ge 1$, both $\dim(\ker A_0) + \dim Z = \dim Y + \dim Z - r$ and $\dim Y + \dim(Z/\im A_0) = \dim Y + \dim Z - r$ are strictly smaller than $\dim Y + \dim Z$.
+By the induction hypothesis applied to $\mathcal{M}_{\mathrm{row}}$ and $\mathcal{M}_{\mathrm{col}}$,
+\begin{equation}\label{eq:ind_avg}
+\begin{aligned}
+2\,\EE_{B \in \mathcal{M}}[\rank(B)]
+  &\ge r + \frac{1}{2}\cover(\mathcal{M}_{\mathrm{row}}) + \frac{1}{2}\cover(\mathcal{M}_{\mathrm{col}}) \\
+  &= \frac{1}{2}\bigl(r + \cover(\mathcal{M}_{\mathrm{row}})\bigr) + \frac{1}{2}\bigl(r + \cover(\mathcal{M}_{\mathrm{col}})\bigr).
+\end{aligned}
+\end{equation}
+Any compression $(U_1, W_1)$ of $\mathcal{M}_{\mathrm{row}}$ inside $\ker A_0 \times Z$ defines a compression $(U_1, W_1)$ of $\mathcal{M}$ inside $Y \times Z$ with $\codim_Y(U_1) + \dim_Z(W_1) = r + \codim_{\ker A_0}(U_1) + \dim_Z(W_1)$, so $\cover(\mathcal{M}) \le r + \cover(\mathcal{M}_{\mathrm{row}})$.
+Similarly, any compression $(U_2, \overline{W}_2)$ of $\mathcal{M}_{\mathrm{col}}$ inside $Y \times (Z/\im A_0)$ pulls back to $(U_2, \pi_{A_0}^{-1}(\overline{W}_2))$ for $\mathcal{M}$ of cost $r + \codim_Y(U_2) + \dim_{Z/\im A_0}(\overline{W}_2)$, so $\cover(\mathcal{M}) \le r + \cover(\mathcal{M}_{\mathrm{col}})$.
+Taking the minimum of the two lifted costs in \eqref{eq:ind_avg} yields $\cover(\mathcal{M}) \le 2\,\EE_{B \in \mathcal{M}}[\rank(B)]$, proving \eqref{eq:matrix_cover}.
+
+For sharpness over $\FF_2$, let $\mathcal{C} \le \FF_2^n$ be any linear code in which every coordinate is nonzero on some codeword.
+Each coordinate takes value $1$ on exactly half of $\mathcal{C}$, so $\EE_{c \in \mathcal{C}}[\rank(\operatorname{diag}(c))] = n/2$.
+If $(U, W)$ compresses $\mathcal{D}_{\mathcal{C}}$ with $d = \dim U$, choose a reduced row-echelon basis $u_1, \dots, u_d$ of $U$ with pivot coordinates $i_1, \dots, i_d$ (so $(u_j)_{i_k} = \delta_{jk}$).
+For each $j \in \{1, \dots, d\}$, pick $c^{(j)} \in \mathcal{C}$ with $(c^{(j)})_{i_j} = 1$, and set $w_j = \operatorname{diag}(c^{(j)}) u_j \in W$.
+Restricting $w_1, \dots, w_d$ to the pivot coordinates $(i_1, \dots, i_d)$ yields the $d \times d$ identity matrix, so $w_1, \dots, w_d$ are linearly independent and $\dim W \ge d = \dim U$.
+Therefore $\codim U + \dim W \ge n$, giving $\cover(\mathcal{D}_{\mathcal{C}}) = n = 2\,\EE[\rank]$.
+\end{proof}
+
+Note that \eqref{eq:fixed_a0_avg} proves deterministically for \emph{every} nonzero $A_0 \in \mathcal{M}$ that $c_{A_0} + r'_{A_0} \ge \rank(A_0)$, where $c_{A_0} = \EE_B c(A_0, B)$ and $r'_{A_0} = \EE_B r(A_0, B)$, so no search for a special matrix $A_0$ is required.
+
+\subsection{Zero-fiber counting and pure-integer AM--GM closure}\label{subsec:amgm_closure}
+
+We now prove the universal trilinear bound of Theorem~\ref{thm:main_trilinear} entirely in exact natural-number arithmetic.
+
+\begin{lemma}[Pure-integer weighted AM--GM]\label{lem:nat_amgm}
+For every $M \ge 1$ and every tuple of nonnegative integers $u_1, \dots, u_M \in \NN$,
+\begin{equation}\label{eq:nat_amgm}
+M^M \prod_{i=1}^M u_i \le \left(\sum_{i=1}^M u_i\right)^M,
+\end{equation}
+with strict inequality whenever the $u_i$ are not all equal.
+\end{lemma}
+
+\begin{proof}
+If any $u_i = 0$ the claim is immediate (strict when some $u_j > 0$).
+Otherwise let $S = \sum_{i=1}^M u_i$ and scale every entry by $M$ to $v_i = M u_i$, whose sum is $MS$ and mean is $S \in \NN$.
+While the entries are not all equal to $S$, choose $v_a < S < v_b$ and replace $(v_a, v_b)$ by $(S, v_a + v_b - S)$.
+The sum is unchanged, the number of entries equal to $S$ strictly increases, and the product strictly increases because
+\[
+S(v_a + v_b - S) - v_a v_b = (S - v_a)(v_b - S) > 0.
+\]
+After at most $M - 1$ swaps all entries equal $S$, giving $M^M \prod u_i = \prod v_i \le S^M$ with strict inequality whenever at least one swap occurred.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main_trilinear}, equation~\eqref{eq:main_trilinear_nat}]
+For each $a \in A$, let $M_a \colon B \to C^*$ be the linear map $(M_a b)(c) = T(a, b, c)$, with $r_a = \rank(M_a)$ and kernel $K_a = \ker(M_a) \le B$, so $|B| = |K_a|\,q^{r_a}$.
+For each $b \in B$, let $L_b = \{a \in A : T(a, b, \cdot) = 0\} \le A$ of codimension $s_b = \codim_A(L_b)$, so $|A| = |L_b|\,q^{s_b}$.
+Then $Z = \{(a, b) \in A \times B : T(a, b, \cdot) = 0\}$ satisfies
+\begin{equation}\label{eq:z_double_count}
+|Z| = \sum_{b \in B} |L_b| = \sum_{a \in A} |K_a| \ge 1,
+\end{equation}
+since $(0, 0) \in Z$.
+For each fixed $b \in B$, let $\mathcal{M}_b = \{M_a : a \in L_b\} \subseteq \operatorname{Hom}(B, C^*)$.
+Since $a \mapsto M_a$ is a surjective linear map $L_b \to \mathcal{M}_b$, its fibers have equal size and Theorem~\ref{thm:matrix_cover} yields
+\[
+|L_b|\,\cover(\mathcal{M}_b) \le 2 \sum_{a \in L_b} r_a.
+\]
+Any two-sided compression $(U_2, W)$ of $\mathcal{M}_b$ gives a zero box $(L_b, U_2, W^\perp)$ for $T$, so Lemma~\ref{lem:zero_box} implies $\sr(T) \le s_b + \cover(\mathcal{M}_b)$ and hence
+\[
+|L_b|\,\sr(T) \le |L_b|\,s_b + 2 \sum_{a \in L_b} r_a.
+\]
+Summing over $b \in B$ and double-counting pairs $(a, b) \in Z$ gives
+\begin{equation}\label{eq:z_sr_linear}
+|Z|\,\sr(T) \le \sum_{b \in B} |L_b|\,s_b + 2 \sum_{a \in A} |K_a|\,r_a.
+\end{equation}
+Raising $q$ to both sides of \eqref{eq:z_sr_linear} yields
+\begin{equation}\label{eq:z_sr_exp}
+q^{|Z|\,\sr(T)} \le \left(\prod_{b \in B} (q^{s_b})^{|L_b|}\right) \left(\prod_{a \in A} (q^{r_a})^{|K_a|}\right)^2.
+\end{equation}
+Apply Lemma~\ref{lem:nat_amgm} with $M = |Z|$ to the multiset containing $|L_b|$ copies of $q^{s_b} = |A|/|L_b|$ for each $b \in B$, whose sum is $\sum_{b \in B} |L_b|(|A|/|L_b|) = |A|\,|B|$, and to the multiset containing $|K_a|$ copies of $q^{r_a} = |B|/|K_a|$ for each $a \in A$, whose sum is $\sum_{a \in A} |K_a|(|B|/|K_a|) = |A|\,|B|$, giving
+\begin{equation}\label{eq:two_amgms}
+|Z|^{|Z|} \prod_{b \in B} (q^{s_b})^{|L_b|} \le (|A|\,|B|)^{|Z|}, \qquad |Z|^{|Z|} \prod_{a \in A} (q^{r_a})^{|K_a|} \le (|A|\,|B|)^{|Z|}.
+\end{equation}
+Multiplying the first inequality of \eqref{eq:two_amgms} by the square of the second and combining with \eqref{eq:z_sr_exp} gives
+\[
+\bigl(|Z|^3 q^{\sr(T)}\bigr)^{|Z|} \le \bigl((|A|\,|B|)^3\bigr)^{|Z|}.
+\]
+Since $|Z| \ge 1$, canceling the $|Z|$-th power in $\NN$ proves \eqref{eq:main_trilinear_nat}.
+If $T \neq 0$, pick $a_1 \in A$ with $r_{a_1} \ge 1$.
+Both $(0, 0)$ and $(a_1, 0)$ lie in $Z$ with $q^{r_0} = 1 < q^{r_{a_1}}$, so the second inequality in \eqref{eq:two_amgms} is strict by Lemma~\ref{lem:nat_amgm}, making $|Z|^3 q^{\sr(T)} < (|A|\,|B|)^3$ and hence $\sr(T) < 3\,\ar(T)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.8cm,
+  height=5.6cm,
+  xlabel={Field size $q$},
+  ylabel={Ratio $\sr(T)/\ar(T)$},
+  xmin=2, xmax=11,
+  ymin=1.2, ymax=5.3,
+  xtick={2,3,4,5,7,8,9,11},
+  ytick={1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0},
+  grid=major,
+  grid style={draw=black!10},
+  legend style={at={(0.98,0.96)},anchor=north east,font=\footnotesize,fill=white,draw=black!25},
+  tick label style={font=\footnotesize},
+  label style={font=\small}
+]
+\addplot[inkochre,thick,dashed,mark=square*,mark size=1.8pt]
+  coordinates {(2,5.000) (3,4.000) (4,3.667) (5,3.500) (7,3.333) (8,3.286) (9,3.250) (11,3.200)};
+\addlegendentry{Moshkovitz--Zhu~\cite{MoshkovitzZhu2026}: $3 + \frac{2}{q-1}$}
+
+\addplot[inkteal,very thick,mark=*,mark size=1.8pt]
+  coordinates {(2,3.000) (3,3.000) (4,3.000) (5,3.000) (7,3.000) (8,3.000) (9,3.000) (11,3.000)};
+\addlegendentry{Theorem~\ref{thm:main_trilinear} (strict upper bound): $3$}
+
+\addplot[inkblue,thick,mark=triangle*,mark size=2.1pt]
+  coordinates {(2,2.4094) (3,1.8691) (4,1.6769) (5,1.5753) (7,1.4665) (8,1.4333) (9,1.4074) (11,1.3692)};
+\addlegendentry{Diagonal floor $D_n$: $(2 - \log_q(2q-1))^{-1}$}
+
+\addplot[inkblue!55!black,thick,densely dotted,mark=diamond*,mark size=2.0pt]
+  coordinates {(2,1.9473) (3,1.7009) (4,1.6233) (5,1.5866) (7,1.5522) (8,1.5431) (9,1.5364) (11,1.5275)};
+\addlegendentry{Alternating $\det_3$ floor: $3/(5 - \log_q(q^3+q^2-1))$}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact trilinear ratio bounds across finite fields $\FF_q$ (formula-derived from Theorem~\ref{thm:main_trilinear},~\cite{MoshkovitzZhu2026}, and Section~\ref{sec:alt_small}). Bypassing commutative rank eliminates the $2/(q-1)$ overhead across every field size, while the $3 \times 3 \times 3$ lower-bound crossover between $D_3$ and $\det_3$ occurs between $q = 4$ and $q = 5$.}\label{fig:trilinear_q}
+\end{figure}
+
+Figure~\ref{fig:trilinear_q} displays the separation between the commutative-rank ceiling $3 + 2/(q-1)$, the universal ceiling $3$ of Theorem~\ref{thm:main_trilinear}, and the diagonal and alternating lower-bound families analyzed in the next section.

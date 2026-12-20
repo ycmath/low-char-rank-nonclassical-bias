@@ -1,0 +1,62 @@
+=== [1] BLOCK-FREE RANK-SUM INEQUALITY (F_2, F_3, F_5) & DETERMINISTIC AVERAGING ===
+  F_2: 1000 structured+random pairs, min_gap=0, tight_equalities=657 [PASS]
+  F_3: 1000 structured+random pairs, min_gap=0, tight_equalities=569 [PASS]
+  F_5: 1000 structured+random pairs, min_gap=0, tight_equalities=563 [PASS]
+  Deterministic fixed-A_0 averaging (c_A + r'_A >= rk A for every A in M): 758/758 [PASS]
+
+=== [2] SHARP COVERING-VS-AVERAGE-RANK (|M|*cover(M) <= 2*sum rk(A)) ===
+  atkinson_lloyd_skew3_F2     : |M|=  8, sum_rk=  14, cover_c=3, ratio=    12/7 [PASS]
+  quaternionic_4x4_F2         : |M|=  8, sum_rk=  22, cover_c=4, ratio=   16/11 [PASS]
+  diagonal_3x3_F2             : |M|=  8, sum_rk=  12, cover_c=3, ratio=       2 [PASS]
+  hankel_4x4_F2               : |M|=  8, sum_rk=  21, cover_c=4, ratio=   32/21 [PASS]
+  toeplitz_4x4_F2             : |M|=  8, sum_rk=  26, cover_c=4, ratio=   16/13 [PASS]
+  beasley_3x4_F2              : |M|=  8, sum_rk=  17, cover_c=3, ratio=   24/17 [PASS]
+  atkinson_lloyd_skew3_F3     : |M|= 27, sum_rk=  52, cover_c=3, ratio=   81/52 [PASS]
+  quaternionic_4x4_F3         : |M|= 27, sum_rk=  88, cover_c=4, ratio=   27/22 [PASS]
+  diagonal_3x3_F3             : |M|= 27, sum_rk=  54, cover_c=3, ratio=     3/2 [PASS]
+  hankel_4x4_F3               : |M|= 27, sum_rk=  86, cover_c=4, ratio=   54/43 [PASS]
+  toeplitz_4x4_F3             : |M|= 27, sum_rk= 100, cover_c=4, ratio=   27/25 [PASS]
+  beasley_3x4_F3              : |M|= 27, sum_rk=  72, cover_c=3, ratio=     9/8 [PASS]
+  atkinson_lloyd_skew3_F5     : |M|=125, sum_rk= 248, cover_c=3, ratio= 375/248 [PASS]
+  quaternionic_4x4_F5         : |M|=125, sum_rk= 448, cover_c=4, ratio= 125/112 [PASS]
+  diagonal_3x3_F5             : |M|=125, sum_rk= 300, cover_c=3, ratio=     5/4 [PASS]
+  hankel_4x4_F5               : |M|=125, sum_rk= 444, cover_c=4, ratio= 125/111 [PASS]
+  toeplitz_4x4_F5             : |M|=125, sum_rk= 472, cover_c=4, ratio= 125/118 [PASS]
+  beasley_3x4_F5              : |M|=125, sum_rk= 360, cover_c=3, ratio=   25/24 [PASS]
+  field_F8_const_rk3_F2       : |M|=  8, sum_rk=  21, cover_c=3, ratio=     8/7 [PASS]
+  coupled_F8_4x4_F2           : |M|=  8, sum_rk=  25, cover_c=4, ratio=   32/25 [PASS]
+  Additional random rectangular spaces over F_2, F_3, F_5: 120/120 PASS
+  Verified sharp maximum ratio cover(M)/E[rk(A)] = 2 (attained by diagonal_3x3_F2)
+
+=== [3] GRAND THEOREM B1 (|Z|^3 * q^{SR(T)} < (|A|*|B|)^3 FOR T != 0) ===
+  All 255 nonzero 2x2x2 F_2 tensors: 255/255 strict PASS (max |Z|^3*2^sr_c/(AB)^3 = 27/32)
+  Alt O_3.1  (n=3): |Z|=   22, |A||B|=   64, sr_c= 3, |Z|^3*2^3 < (AB)^3 [PASS]
+  Alt O_4.1  (n=4): |Z|=   88, |A||B|=  256, sr_c= 3, |Z|^3*2^3 < (AB)^3 [PASS]
+  Alt O_5.1  (n=5): |Z|=  352, |A||B|= 1024, sr_c= 3, |Z|^3*2^3 < (AB)^3 [PASS]
+  Alt O_5.2  (n=5): |Z|=  184, |A||B|= 1024, sr_c= 5, |Z|^3*2^5 < (AB)^3 [PASS]
+  Alt O_6.1  (n=6): |Z|= 1408, |A||B|= 4096, sr_c= 3, |Z|^3*2^3 < (AB)^3 [PASS]
+  Alt O_6.2  (n=6): |Z|=  736, |A||B|= 4096, sr_c= 5, |Z|^3*2^5 < (AB)^3 [PASS]
+  Alt O_6.3  (n=6): |Z|=  316, |A||B|= 4096, sr_c= 6, |Z|^3*2^6 < (AB)^3 [PASS]
+  Alt O_6.4  (n=6): |Z|=  484, |A||B|= 4096, sr_c= 6, |Z|^3*2^6 < (AB)^3 [PASS]
+  Alt O_6.5  (n=6): |Z|=  400, |A||B|= 4096, sr_c= 6, |Z|^3*2^6 < (AB)^3 [PASS]
+  Alt O_7.1  (n=7): |Z|= 5632, |A||B|=16384, sr_c= 3, |Z|^3*2^3 < (AB)^3 [PASS]
+  Alt O_7.2  (n=7): |Z|= 2272, |A||B|=16384, sr_c= 5, |Z|^3*2^5 < (AB)^3 [PASS]
+  Alt O_7.3  (n=7): |Z|= 2944, |A||B|=16384, sr_c= 5, |Z|^3*2^5 < (AB)^3 [PASS]
+  Alt O_7.4  (n=7): |Z|= 1264, |A||B|=16384, sr_c= 6, |Z|^3*2^6 < (AB)^3 [PASS]
+  Alt O_7.5  (n=7): |Z|= 1936, |A||B|=16384, sr_c= 6, |Z|^3*2^6 < (AB)^3 [PASS]
+  Alt O_7.6  (n=7): |Z|= 1600, |A||B|=16384, sr_c= 6, |Z|^3*2^6 < (AB)^3 [PASS]
+  Alt O_7.7  (n=7): |Z|=  928, |A||B|=16384, sr_c= 8, |Z|^3*2^8 < (AB)^3 [PASS]
+  Alt O_7.8  (n=7): |Z|=  592, |A||B|=16384, sr_c= 8, |Z|^3*2^8 < (AB)^3 [PASS]
+  Alt O_7.9  (n=7): |Z|= 1264, |A||B|=16384, sr_c= 8, |Z|^3*2^8 < (AB)^3 [PASS]
+  Alt O_7.10 (n=7): |Z|=  760, |A||B|=16384, sr_c= 7, |Z|^3*2^7 < (AB)^3 [PASS]
+  Alt O_7.11 (n=7): |Z|=  928, |A||B|=16384, sr_c= 7, |Z|^3*2^7 < (AB)^3 [PASS]
+  F2_4x2x3_nontriv_ker   (F_2): |Z|= 28, |A||B|= 64, sr_c=2, |Z|^3*2^2 < (AB)^3 [PASS]
+  F2_2x4x3_rect          (F_2): |Z|= 22, |A||B|= 64, sr_c=2, |Z|^3*2^2 < (AB)^3 [PASS]
+  F3_3x2x2_nontriv_ker   (F_3): |Z|= 63, |A||B|=243, sr_c=2, |Z|^3*3^2 < (AB)^3 [PASS]
+  F3_2x3x2_rect          (F_3): |Z|= 51, |A||B|=243, sr_c=2, |Z|^3*3^2 < (AB)^3 [PASS]
+  F3_2x2x2_W2            (F_3): |Z|= 21, |A||B|= 81, sr_c=2, |Z|^3*3^2 < (AB)^3 [PASS]
+  F5_2x2x2_D2            (F_5): |Z|= 81, |A||B|=625, sr_c=2, |Z|^3*5^2 < (AB)^3 [PASS]
+  F5_2x2x2_F25           (F_5): |Z|= 49, |A||B|=625, sr_c=2, |Z|^3*5^2 < (AB)^3 [PASS]
+
+FACT1_JSON: {"block_free_rank_sum": {"all_block_free_passed": true, "deterministic_averaging_passed": true, "fields_checked": ["F_2", "F_3", "F_5"], "min_gap_all_fields": 0}, "grand_theorem_b1": {"alt_orbits_Z_AB": {"O_3.1": [22, 64], "O_4.1": [88, 256], "O_5.1": [352, 1024], "O_5.2": [184, 1024], "O_6.1": [1408, 4096], "O_6.2": [736, 4096], "O_6.3": [316, 4096], "O_6.4": [484, 4096], "O_6.5": [400, 4096], "O_7.1": [5632, 16384], "O_7.10": [760, 16384], "O_7.11": [928, 16384], "O_7.2": [2272, 16384], "O_7.3": [2944, 16384], "O_7.4": [1264, 16384], "O_7.5": [1936, 16384], "O_7.6": [1600, 16384], "O_7.7": [928, 16384], "O_7.8": [592, 16384], "O_7.9": [1264, 16384]}, "alt_orbits_strict_count": 20, "max_2x2x2_b1_ratio": "27/32", "nonzero_2x2x2_strict_count": 255, "structured_fp_tensors": {"F2_2x4x3_rect": {"AB": 64, "Z": 22, "p": 2, "strict_b1_holds": true}, "F2_4x2x3_nontriv_ker": {"AB": 64, "Z": 28, "p": 2, "strict_b1_holds": true}, "F3_2x2x2_W2": {"AB": 81, "Z": 21, "p": 3, "strict_b1_holds": true}, "F3_2x3x2_rect": {"AB": 243, "Z": 51, "p": 3, "strict_b1_holds": true}, "F3_3x2x2_nontriv_ker": {"AB": 243, "Z": 63, "p": 3, "strict_b1_holds": true}, "F5_2x2x2_D2": {"AB": 625, "Z": 81, "p": 5, "strict_b1_holds": true}, "F5_2x2x2_F25": {"AB": 625, "Z": 49, "p": 5, "strict_b1_holds": true}}}, "matrix_cover_avg_rank": {"named_spaces": {"atkinson_lloyd_skew3_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 14}, "atkinson_lloyd_skew3_F3": {"bound_holds": true, "size_M": 27, "sum_rk": 52}, "atkinson_lloyd_skew3_F5": {"bound_holds": true, "size_M": 125, "sum_rk": 248}, "beasley_3x4_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 17}, "beasley_3x4_F3": {"bound_holds": true, "size_M": 27, "sum_rk": 72}, "beasley_3x4_F5": {"bound_holds": true, "size_M": 125, "sum_rk": 360}, "coupled_F8_4x4_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 25}, "diagonal_3x3_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 12}, "diagonal_3x3_F3": {"bound_holds": true, "size_M": 27, "sum_rk": 54}, "diagonal_3x3_F5": {"bound_holds": true, "size_M": 125, "sum_rk": 300}, "field_F8_const_rk3_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 21}, "hankel_4x4_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 21}, "hankel_4x4_F3": {"bound_holds": true, "size_M": 27, "sum_rk": 86}, "hankel_4x4_F5": {"bound_holds": true, "size_M": 125, "sum_rk": 444}, "quaternionic_4x4_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 22}, "quaternionic_4x4_F3": {"bound_holds": true, "size_M": 27, "sum_rk": 88}, "quaternionic_4x4_F5": {"bound_holds": true, "size_M": 125, "sum_rk": 448}, "toeplitz_4x4_F2": {"bound_holds": true, "size_M": 8, "sum_rk": 26}, "toeplitz_4x4_F3": {"bound_holds": true, "size_M": 27, "sum_rk": 100}, "toeplitz_4x4_F5": {"bound_holds": true, "size_M": 125, "sum_rk": 472}}, "named_spaces_count": 20, "sharp_max_ratio": "2/1"}}
+VERIFY_MATRIX_COVER_AND_3AR: PASS

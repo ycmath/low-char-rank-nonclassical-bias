@@ -1,0 +1,286 @@
+\section{Self-Contained Explicit Partition-Rank Bound for Order-Four Tensors}\label{sec:order4}
+
+In this section we prove Theorem~\ref{thm:main_order4}.
+Let $T \colon X \times Y \times Z \times W \to \FF_q$ be a $4$-linear form, and write $M(x, y) \colon Z \to W^*$ for the bilinear matrix map $(M(x,y)z)(w) = T(x,y,z,w)$.
+Its zero-fiber set is $\mathcal{Z} = \{(x,y,z) \in X \times Y \times Z : M(x,y)z = 0\}$, and its bias and analytic rank are $\bias(T) = \EE_{x,y} q^{-\rank M(x,y)} = |\mathcal{Z}|/(|X||Y||Z|)$ and $a = \ar(T) = -\log_q \bias(T)$.
+We first establish $\pr_{\FF_{16}}(T) \le 114\,\ar_{\FF_{16}}(T)$ by an explicit four-step reduction with zero external variety machinery, and then descend explicitly to $\FF_2$.
+
+\subsection{Gibbs resampling and uniformization on bilinear zero sets}\label{subsec:gibbs_unif}
+
+Sample a uniformly random triple $(x_0, y_0, z_0) \in \mathcal{Z}$ and retain $(y_0, z_0)$.
+Define the subspace
+\[
+H = \{x \in X : M(x, y_0) z_0 = 0\} \le X, \qquad f = \codim_X(H).
+\]
+For each $x \in H$, define the linear map $L_x \colon Y \to W^*$ by $L_x(y) = M(x, y) z_0$.
+Set
+\begin{equation}\label{eq:bc_defs}
+b = \EE_{x \in H} \rank(L_x), \qquad q^c = \EE_{x \in H} \EE_{y \in \ker L_x} q^{\rank M(x, y)}.
+\end{equation}
+
+\begin{lemma}[Gibbs resampling expectation bounds]\label{lem:gibbs}
+Under the marginal distribution of $(y_0, z_0)$ induced by uniform sampling on $\mathcal{Z}$,
+\begin{equation}\label{eq:gibbs_bounds}
+\EE[f] \le a, \qquad \EE[b] \le a, \qquad \EE[c] \le a.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each fixed $(y, z) \in Y \times Z$, the fiber $\{x \in X : (x, y, z) \in \mathcal{Z}\}$ has cardinality $|X|\,q^{-\rank T(\cdot, y, z, \cdot)}$.
+Summing over all $(y, z)$ yields
+\[
+\sum_{(x, y, z) \in \mathcal{Z}} q^{\rank T(\cdot, y, z, \cdot)} = \sum_{y \in Y,\, z \in Z} |X| = |X|\,|Y|\,|Z|,
+\]
+so $\EE_{\mathcal{Z}}[q^{\rank T(\cdot, y, z, \cdot)}] = q^a$.
+Since $f = \rank T(\cdot, y_0, z_0, \cdot)$, Jensen's inequality (finite AM--GM) yields $\EE[f] \le a$.
+Conditioned on $(y_0, z_0)$, the variable $x$ is uniformly distributed on $H$, so $(x, y_0, z_0)$ is uniformly distributed on $\mathcal{Z}$.
+Because $\rank L_x = \rank T(x, \cdot, z_0, \cdot)$, the exact same identity on the $Y$-slot yields $\EE[q^{\rank L_x}] = q^a$, hence $\EE[b] = \EE[\rank L_x] \le a$.
+Finally, given $(x, z_0)$ from a uniform triple $(x, y_0, z_0) \in \mathcal{Z}$, resampling $y$ uniformly from $\ker L_x = \{y \in Y : (x, y, z_0) \in \mathcal{Z}\}$ preserves the uniform distribution on $\mathcal{Z}$.
+Therefore $\EE[q^c] = \EE_{(x, y, z_0) \in \mathcal{Z}}[q^{\rank M(x, y)}] = |X|\,|Y|\,|Z|/|\mathcal{Z}| = q^a$, and finite AM--GM yields $\EE[c] \le a$.
+\end{proof}
+
+Applying Theorem~\ref{thm:matrix_cover} to the linear matrix space $\{L_x : x \in H\} \subseteq \operatorname{Hom}(Y, W^*)$ produces subspaces $Y_0 \le Y$ and $D \le W^*$ with $e = \codim_Y(Y_0)$ and $\ell = \dim(D)$ such that
+\begin{equation}\label{eq:L_compress}
+L_x(Y_0) \subseteq D \quad (\forall x \in H), \qquad e + \ell \le 2b.
+\end{equation}
+Choosing a basis of $D$, the restricted bilinear map $L(x, y) = M(x, y) z_0$ on $H \times Y_0$ is specified by $\ell$ scalar bilinear equations.
+
+\begin{lemma}[Uniformization on the bilinear zero set]\label{lem:uniformization}
+For every $x \in H$ and every $y \in Y_0$ satisfying $L(x, y) = 0$,
+\begin{equation}\label{eq:unif_bound}
+\rank M(x, y) \le 4(\ell + c).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $x \in H$ and $y \in \ker L_x$.
+For every $v \in \ker L_x$, writing $y = v + (y - v)$ and using subadditivity of matrix rank gives $\rank M(x, y) \le \rank M(x, v) + \rank M(x, y - v)$.
+Averaging over $v \in \ker L_x$ (so both $v$ and $y - v$ are uniform on $\ker L_x$) yields
+\[
+\rank M(x, y) \le 2\,\EE_{v \in \ker L_x}[\rank M(x, v)] \le 2\log_q g(x), \qquad g(x) = \EE_{v \in \ker L_x} q^{\rank M(x, v)}.
+\]
+Now fix $y \in Y_0$ and set $H_y = \{u \in H : L(u, y) = 0\} \le H$.
+Because $L(\cdot, y)$ takes values in the $\ell$-dimensional space $D$, we have $\codim_H(H_y) \le \ell$.
+Applying translation averaging inside $H_y$ to any $x \in H_y$ yields
+\[
+\rank M(x, y) \le 2\,\EE_{u \in H_y}[\rank M(u, y)] \le 4\,\EE_{u \in H_y}[\log_q g(u)] \le 4\log_q\bigl(\EE_{u \in H_y} g(u)\bigr).
+\]
+Since $g \ge 0$ and $|H|/|H_y| \le q^\ell$, we have $\EE_{u \in H_y} g(u) \le q^\ell \EE_{u \in H} g(u) = q^{\ell + c}$, proving \eqref{eq:unif_bound}.
+\end{proof}
+
+Set $B_0 = 4(\ell + c)$.
+Passing from $X \times Y$ to $H \times Y_0$ costs at most $f + e$ slice-rank-$1$ terms.
+
+\subsection{Relative Schur complement and determinantal rank decay}\label{subsec:rel_schur}
+
+Suppose $M \colon H_1 \times Y_1 \to \operatorname{Hom}(Z, W^*)$ satisfies $\rank M(x, y) \le B$ whenever $L(x, y) = 0$, where $L \colon H_1 \times Y_1 \to \FF_q^\ell$ is bilinear.
+Choose $(a, b) \in H_1 \times Y_1$ with $L(a, b) = 0$ maximizing $t = \rank M(a, b) \le B$.
+After invertible row and column operations on $Z$ and $W^*$, $M(a, b) = \begin{psmallmatrix} I_t & 0 \\ 0 & 0 \end{psmallmatrix}$.
+Restrict to the linear subspaces $H_2 = \{x \in H_1 : L(x, b) = 0\}$ and $Y_2 = \{y \in Y_1 : L(a, y) = 0\}$, at total codimension cost at most $2\ell$.
+For every $(x, y) \in H_2 \times Y_2$ with $L(x, y) = 0$, every parameter pair $(u, v) \in \FF_q^2$ satisfies
+\[
+L(a + u x,\, b + v y) = L(a, b) + u L(x, b) + v L(a, y) + uv L(x, y) = 0.
+\]
+Partition $M(a + u x, b + v y) = \begin{psmallmatrix} A(u,v) & B'(u,v) \\ C(u,v) & D(u,v) \end{psmallmatrix}$ conformally with $I_t$.
+Since $A(0, 0) = I_t$, $A(u, v)$ is invertible over the formal power series ring $\FF_q[[u, v]]$ (and over the rational function field $\FF_q(u, v)$).
+Form the Schur complement $R(u, v) = D(u, v) - C(u, v) A(u, v)^{-1} B'(u, v)$, and let $M'(x, y)$ be the bilinear matrix map with $[uv]R(u, v)$ in the lower-right block and zeros elsewhere (writing $T'$ for its $4$-linear form on $H_2 \times Y_2 \times Z \times W$).
+Writing $B' = u B'_1 + v B'_2 + uv B'_3$, $C = u C_1 + v C_2 + uv C_3$, and $D = u D_1 + v D_2 + uv D_3$ (all vanishing at $(0, 0)$), the truncated inverse $A(u, v)^{-1} \equiv I_t \pmod{(u, v)}$ gives the completely division-free identity
+\begin{equation}\label{eq:uv_schur_explicit}
+[uv]R(u, v) = D_3 - C_1 B'_2 - C_2 B'_1,
+\end{equation}
+valid in every characteristic (including $\operatorname{char}(\FF) = 2$).
+
+\begin{lemma}[Relative Schur correction cost]\label{lem:schur_cost}
+On $H_2 \times Y_2 \times Z \times W$, $\pr(T - T') \le 4t$.
+\end{lemma}
+
+\begin{proof}
+In $\FF_q[[u, v]]$, the block factorization
+\[
+M(a + u x, b + v y) - \begin{pmatrix} 0 & 0 \\ 0 & R(u, v) \end{pmatrix} = \begin{pmatrix} A(u, v) \\ C(u, v) \end{pmatrix} \begin{pmatrix} I_t & A(u, v)^{-1} B'(u, v) \end{pmatrix}
+\]
+expresses the difference as a sum of $t$ outer products of column vectors (in $W^*$) and row vectors (in $Z^*$).
+Extracting the coefficient of $uv$ splits each outer product into $4$ products indexed by the $4$ subsets of $\{u, v\}$, namely $([1],[uv])$, $([u],[v])$, $([v],[u])$, and $([uv],[1])$.
+Each product separates $Z$ from $W$ and assigns $X$ and $Y$ to distinct or paired factors, yielding at most $4t$ terms of partition rank $1$.
+\end{proof}
+
+\begin{lemma}[Projective determinantal rank excess and Schur rank decay]\label{lem:schur_decay}
+Let $F(s_0, s_1)$ be a homogeneous matrix over $\FF_q[s_0, s_1]$ of degree at most $d \le q$ whose specialization at every projective point $[s_0 : s_1] \in \mathbb{P}^1(\FF_q)$ has rank at most $r$.
+Then its generic rank $g = \rank_{\FF_q(s_0, s_1)} F(s_0, s_1)$ satisfies
+\begin{equation}\label{eq:univ_excess}
+g - r \le \frac{d r}{q + 1 - d}.
+\end{equation}
+Consequently, whenever $q \ge 2$, every $(x, y) \in H_2 \times Y_2$ with $L(x, y) = 0$ obeys
+\begin{equation}\label{eq:schur_decay}
+\rank M'(x, y) \le \left(\frac{2}{q} + \frac{2}{q - 1}\right) B.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $g \le r$ then \eqref{eq:univ_excess} holds trivially, so assume $g > r$ and pick a nonzero $g \times g$ minor $P(s_0, s_1) = \det F_0(s_0, s_1) \in \FF_q[s_0, s_1]$, which is homogeneous of degree at most $dg$.
+For each projective point $p = [\alpha : \beta] \in \mathbb{P}^1(\FF_q)$, since $\rank F_0(\alpha, \beta) \le r$, invertible constant row operations put at least $g - r$ rows of $F_0(s_0, s_1)$ into the prime ideal $(\beta s_0 - \alpha s_1)\FF_q[s_0, s_1]$, so $(\beta s_0 - \alpha s_1)^{g-r}$ divides $P(s_0, s_1)$.
+Because the $q + 1$ linear forms across $\mathbb{P}^1(\FF_q)$ are pairwise non-associate in the unique factorization domain $\FF_q[s_0, s_1]$, summing multiplicities gives $(q + 1)(g - r) \le \deg P \le dg$, which rearranges to $(q + 1 - d)(g - r) \le dr$, proving \eqref{eq:univ_excess}.
+
+For \eqref{eq:schur_decay}, fix $(x, y) \in H_2 \times Y_2$ with $L(x, y) = 0$.
+Homogenize the three curves in $M(a + u x, b + v y)$ over $\mathbb{P}^1(\FF_q)$:
+\[
+(s_0 : s_1) \longmapsto M(s_0 a + s_1 x,\, b),\qquad M(a,\, s_0 b + s_1 y),\qquad M(s_0 a + s_1 x,\, s_0 b + s_1 y),
+\]
+of homogeneous degrees $1$, $1$, and $2$, respectively.
+At every finite point $[1 : s_0] \in \mathbb{P}^1(\FF_q)$, $L = 0$ holds as before.
+At the point at infinity $[0 : 1]$, the three specializations are $M(x, b)$, $M(a, y)$, and $M(x, y)$, all of which satisfy $L = 0$ because $(x, y) \in H_2 \times Y_2$ and $L(x, y) = 0$.
+Hence every projective specialization on all three curves has rank at most $t$.
+Setting $s = s_1/s_0$, since $A$ is invertible over $\FF_q(s)$ on each curve, $\rank_{\FF_q(s)} R = \rank_{\FF_q(s)} M - t$, and \eqref{eq:univ_excess} bounds the generic ranks of $R(s, 0)$, $R(0, s)$, and $R(s, s)$ by $\frac{t}{q}$, $\frac{t}{q}$, and $\frac{2t}{q - 1}$, respectively.
+Moreover, $R(0, 0) = 0$, and the divided difference
+\[
+Q(s) = \frac{R(s, s) - R(s, 0) - R(0, s)}{s^2}
+\]
+is regular at $s = 0$ with specialization $Q(0) = [uv]R(u, v)$.
+Rank cannot increase under specialization of a regular matrix, so subadditivity over $\FF_q(s)$ gives
+\[
+\rank M'(x, y) = \rank Q(0) \le \rank_{\FF_q(s)} Q(s) \le \left(\frac{2}{q} + \frac{2}{q - 1}\right) t \le \left(\frac{2}{q} + \frac{2}{q - 1}\right) B. \qedhere
+\]
+\end{proof}
+
+Over $q = 16$, Lemma~\ref{lem:schur_decay} gives decay factor $\delta = \frac{2}{16} + \frac{2}{15} = \frac{31}{120}$.
+Iterating the relative Schur complement $7$ times absorbs only linear restrictions into the ambient subspaces at cost $2\ell$ per step, keeping the bilinear equation count fixed at $\ell$.
+After $7$ steps we obtain a residual map $S$ on subspaces of $H \times Y_0$ satisfying
+\begin{equation}\label{eq:b7_bound}
+\rank S(x, y) \le B_7 = \left(\frac{31}{120}\right)^7 B_0 \qquad (\forall\, x, y \text{ with } L(x, y) = 0),
+\end{equation}
+at cumulative partition-rank cost at most
+\begin{equation}\label{eq:cost_7steps}
+f + e + 14\ell + 4 \sum_{j=0}^6 \left(\frac{31}{120}\right)^j B_0,
+\end{equation}
+where $\sum_{j=0}^6 (31/120)^j = 4{,}025{,}736{,}712{,}201 / 2{,}985{,}984{,}000{,}000$.
+
+\subsection{Kernel interpolation and closing the \texorpdfstring{$\FF_{16}$}{F16} recurrence}\label{subsec:kernel_interp}
+
+We now eliminate the $\ell$ remaining bilinear equations $L(x, y) = 0$ using only linear duality and Lemma~\ref{lem:schur_decay}.
+Choose $a$ maximizing $r = \rank L_a \le \ell$ on the current subspaces (still denoted $X, Y$ for readability), and choose bases so that $L_a = \begin{psmallmatrix} I_r & 0 \\ 0 & 0 \end{psmallmatrix}$.
+For each fixed $x$, partition $L_{a + s x} = \begin{psmallmatrix} A(s) & B(s) \\ C(s) & D(s) \end{psmallmatrix}$, where $A(0) = I_r$.
+Define the rational matrix
+\[
+P(s) = \begin{pmatrix} 0 & -A(s)^{-1} B(s) \\ 0 & I \end{pmatrix}, \qquad P_0 = P(0), \quad P_1 = [s] P(s),
+\]
+and set the residual $4$-linear form to
+\begin{equation}\label{eq:sprime_def}
+S'(x, y) = S(x, P_0 y) + S(a, P_1 y).
+\end{equation}
+Note that $S(x, y) - S(x, P_0 y) = S(x, (I - P_0)y)$ costs at most $r$ slices in $y$ (since $\rank(I - P_0) = r$), while $P_1 y$ is bilinear in $(x, y)$ and supported in the first $r$ coordinates of $Y$, so $S(a, P_1 y)$ costs at most $r$ bilinear-pair terms of partition rank $1$.
+The elimination cost is therefore at most $2r \le 2\ell$.
+
+\begin{proposition}[Projective kernel interpolation]\label{prop:kernel_interp}
+For every fixed $x$, there exists a subspace $G_x \le Y$ with $\codim_Y(G_x) \le \frac{r}{q}$ such that every $y \in G_x$ admits vectors $v_\infty \in \ker L_x$ and $v_s \in \ker L_{a + s x}$ (indexed by $s \in \FF_q$) satisfying
+\begin{equation}\label{eq:kernel_interp}
+\sum_{s \in \FF_q} v_s = P_1 y, \qquad v_\infty + \sum_{s \in \FF_q} s\, v_s = P_0 y.
+\end{equation}
+Consequently, $\ar(S') \le \frac{\ell}{q} + (q + 1) B_7$.
+\end{proposition}
+
+\begin{proof}
+Let $I \subseteq Y \oplus Y$ be the image of the linear map $(v_\infty, (v_s)_{s \in \FF_q}) \mapsto (\sum_s v_s,\, v_\infty + \sum_s s\, v_s)$ defined on $\ker L_x \oplus \bigoplus_{s \in \FF_q} \ker L_{a + s x}$.
+A covector pair $(\lambda_0, \lambda_1) \in Y^* \oplus Y^*$ lies in $I^\perp$ if and only if $\lambda_0 + s \lambda_1 \in (\ker L_{a + s x})^\perp = \row(L_{a + s x})$ for every $s \in \FF_q$ and $\lambda_1 \in (\ker L_x)^\perp = \row(L_x)$.
+Stack a basis of $I^\perp$ into a homogeneous degree-$1$ polynomial matrix $\Lambda(s_0, s_1) = s_0 \Lambda_0 + s_1 \Lambda_1 = (\Lambda_1'(s_0, s_1)\;\; \Lambda_2'(s_0, s_1))$ conformal with $s_0 L_a + s_1 L_x = \begin{psmallmatrix} A(s_0, s_1) & B(s_0, s_1) \\ C(s_0, s_1) & D(s_0, s_1) \end{psmallmatrix}$, and form
+\[
+K(s_0, s_1) = \begin{pmatrix} A(s_0, s_1) & B(s_0, s_1) \\ \Lambda_1'(s_0, s_1) & \Lambda_2'(s_0, s_1) \end{pmatrix}.
+\]
+At every finite point $[1 : s] \in \mathbb{P}^1(\FF_q)$, every row of $\Lambda(1, s)$ lies in $\row(L_{a + s x})$, which has dimension at most $r$ by maximality of $r = \rank L_a$, so $\rank K(1, s) \le r$.
+At the point at infinity $[0 : 1]$, every row of $\Lambda(0, 1) = \Lambda_1$ lies in $\row(L_x)$ alongside the top block $(A(0, 1)\;\; B(0, 1))$, so $\rank K(0, 1) \le \rank L_x \le r$.
+Applying \eqref{eq:univ_excess} with $d = 1$ bounds the generic rank excess of $K$ by $\frac{r}{q}$.
+Dehomogenizing at $s = s_1/s_0$, the Schur complement of $A(1, s)$ in $K(1, s)$ is the nonzero right block of $\Lambda(1, s) P(s)$ and vanishes at $s = 0$ because $\rank K(1, 0) = r$.
+Hence $\frac{1}{s}\Lambda(1, s) P(s)$ is regular at $s = 0$ with specialization $[s](\Lambda(1, s) P(s))$, giving
+\[
+\rank\bigl([s](\Lambda(1, s) P(s))\bigr) \le \rank_{\FF_q(s)}\bigl(\Lambda(1, s) P(s)\bigr) \le \frac{r}{q}.
+\]
+Because $[s](\Lambda(1, s) P(s)) y = \Lambda_0 P_1 y + \Lambda_1 P_0 y$, a vector $y \in Y$ lies in $G_x = \ker([s](\Lambda(1, s) P(s)))$ if and only if $(P_1 y, P_0 y) \in (I^\perp)^\perp = I$, proving \eqref{eq:kernel_interp} with $\codim_Y(G_x) \le \frac{r}{q}$.
+
+For every $y \in G_x$, substituting \eqref{eq:kernel_interp} into \eqref{eq:sprime_def} gives
+\[
+S'(x, y) = S(x, v_\infty) + \sum_{s \in \FF_q} S(a + s x, v_s),
+\]
+because $S$ is bilinear, $L_x(v_\infty) = 0$, and $L_{a + s x}(v_s) = 0$.
+Each of the $q + 1$ summands lies on $\{L = 0\}$ and has rank at most $B_7$ by \eqref{eq:b7_bound}, so $\rank S'(x, y) \le (q + 1) B_7$ for all $y \in G_x$.
+Since $\Pr_{y \in Y}[y \in G_x] \ge q^{-r/q} \ge q^{-\ell/q}$, we conclude
+\[
+\bias(S') = \EE_{x, y} q^{-\rank S'(x, y)} \ge q^{-\ell/q - (q + 1) B_7},
+\]
+which yields $\ar(S') \le \frac{\ell}{q} + (q + 1) B_7$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main_order4}, equation~\eqref{eq:main_f16}]
+Fix $q = 16$ and set
+\[
+\Sigma_7 = \sum_{j=0}^6 \left(\frac{31}{120}\right)^j = \frac{4{,}025{,}736{,}712{,}201}{2{,}985{,}984{,}000{,}000}.
+\]
+Combining \eqref{eq:L_compress}, \eqref{eq:cost_7steps}, and the elimination cost $2\ell$, and using $e + \ell \le 2b$ and $\ell \le 2b$ with $B_0 = 4(\ell + c)$, the total partition-rank cost $K$ of reducing $T$ to $S'$ obeys
+\[
+K \le f + (e + \ell) + 15\ell + 16\Sigma_7(\ell + c) \le f + (32 + 32\Sigma_7) b + 16\Sigma_7 c.
+\]
+By Lemma~\ref{lem:gibbs}, $\EE[K] \le (33 + 48\Sigma_7) a = \frac{6{,}078{,}600{,}712{,}201}{62{,}208{,}000{,}000}\, a$.
+Similarly, Proposition~\ref{prop:kernel_interp} and $\ell \le 2b$, $B_0 \le 8b + 4c$ yield
+\[
+\EE[\ar(S')] \le \frac{2}{16} a + 17\left(\frac{31}{120}\right)^7 (8 + 4) a = \rho\, a, \qquad \rho = \frac{1}{8} + 204\left(\frac{31}{120}\right)^7 = \frac{4{,}200{,}194{,}439{,}887}{29{,}859{,}840{,}000{,}000}.
+\]
+The exact rational contraction inequality is
+\begin{equation}\label{eq:exact_budget}
+(33 + 48\Sigma_7) + 114\rho = \frac{566{,}091{,}751{,}333{,}933}{4{,}976{,}640{,}000{,}000} < 114,
+\end{equation}
+with strict positive margin $1{,}245{,}208{,}666{,}067 / 4{,}976{,}640{,}000{,}000$.
+Therefore there exists a realization $(y_0, z_0)$ with $K + 114\,\ar(S') < 114\,\ar(T)$ whenever $T \neq 0$.
+Extend $S'$ from the restricted subspaces back to the original spaces $X \times Y \times Z \times W$ via linear projections to obtain $\widetilde{S}$.
+Since projections push uniform distributions forward to uniform distributions, $\ar(\widetilde{S}) = \ar(S') < \ar(T)$, while $\pr(T - \widetilde{S}) \le K$ (the discarded ambient directions are already accounted for in $K$).
+Strict decrease of $\ar(\widetilde{S}) < \ar(T)$ means strictly larger zero-set cardinality $|\mathcal{Z}(\widetilde{S})| > |\mathcal{Z}(T)|$, so the natural-number measure $|X||Y||Z| - |\mathcal{Z}(T)|$ strictly decreases.
+Well-founded induction on $|X||Y||Z| - |\mathcal{Z}(T)|$ terminates in finitely many steps and proves $\pr_{\FF_{16}}(T) \le 114\,\ar_{\FF_{16}}(T)$.
+\end{proof}
+
+\subsection{Explicit rank-\texorpdfstring{$24$}{24} triple-multiplication descent to \texorpdfstring{$\FF_2$}{F2}}\label{subsec:f16_descent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main_order4}, equation~\eqref{eq:main_f2}]
+Realize $K = \FF_{16}$ as the explicit quadratic tower $\FF_4 = \FF_2[\omega]/(\omega^2 + \omega + 1)$ and $K = \FF_4[s]/(s^2 + s + \omega)$ (irreducible because $u^2 + u \in \{0, 1\}$ on $\FF_4$).
+We bound the binary trilinear rank of triple multiplication $K^3 \to K$, $(\alpha, \beta, \gamma) \mapsto \alpha\beta\gamma$.
+Representing $\alpha, \beta, \gamma \in K$ as linear polynomials in $s$ over $\FF_4$, their unreduced product $P(s)$ has degree at most $3$ and is linearly determined by its four evaluations $P(u)$ at $u \in \FF_4$; reducing modulo $s^2 + s + \omega$ is $\FF_4$-linear.
+For each evaluation, three binary linear polynomials $a_0 + a_1 \omega$, $b_0 + b_1 \omega$, $c_0 + c_1 \omega$ have unreduced cubic product $p(t)$ determined linearly by $p(0)$, $p(1)$, $[t^3]p = a_1 b_1 c_1$ (one binary triple product each) and $[t]p = a_1 b_0 c_0 + a_0 b_1 c_0 + a_0 b_0 c_1$ (three binary triple products), for a total of $6$ rank-$1$ binary triple products.
+Composing the two layers expresses triple multiplication on $\FF_{16}$ as a sum of $4 \cdot 6 = 24$ binary rank-$1$ triple products:
+\begin{equation}\label{eq:rank24_mult}
+\alpha\beta\gamma = \sum_{r=1}^{24} \phi_r(\alpha)\,\psi_r(\beta)\,\theta_r(\gamma)\, u_r, \qquad \phi_r, \psi_r, \theta_r \in \operatorname{Hom}_{\FF_2}(K, \FF_2),\ u_r \in K.
+\end{equation}
+
+Now let $T \colon X \times Y \times Z \times W \to \FF_2$ be any binary $4$-tensor, let $T_K$ be its scalar extension to $K = \FF_{16}$, and fix a nonzero $\FF_2$-linear functional $\lambda \colon K \to \FF_2$ with $\lambda(1) = 1$.
+On $(X \otimes K) \times (Y \otimes K) \times (Z \otimes K) \times (W \otimes K)$, substituting \eqref{eq:rank24_mult} in the first three slots and contracting the fourth slot via $\eta_r(\delta) = \lambda(u_r \delta) \in \operatorname{Hom}_{\FF_2}(K, \FF_2)$ writes the binary $4$-tensor $\lambda \circ T_K$ as a sum of $24$ linear pullbacks of $T$:
+\[
+(\lambda \circ T_K)(x, y, z, w) = \sum_{r=1}^{24} T\bigl((\mathrm{id}_X \otimes \phi_r)(x),\, (\mathrm{id}_Y \otimes \psi_r)(y),\, (\mathrm{id}_Z \otimes \theta_r)(z),\, (\mathrm{id}_W \otimes \eta_r)(w)\bigr).
+\]
+By Lemma~\ref{lem:ar_basic}, $\ar_{\FF_2}(\lambda \circ T_K) \le 24\,\ar_{\FF_2}(T)$.
+On the other hand, a $K$-linear functional $\mu \colon W \otimes K \to K$ vanishes identically if and only if $\lambda \circ \mu \equiv 0$ (since a nonzero $K$-linear map is surjective onto $K$).
+Hence $\mathcal{Z}_{\FF_2}(\lambda \circ T_K) = \mathcal{Z}_K(T_K)$, giving $\bias_{\FF_2}(\lambda \circ T_K) = \bias_K(T_K)$ and therefore
+\begin{equation}\label{eq:ar_f16_f2}
+\ar_K(T_K) = -\log_{16}\bias_K(T_K) = \frac{1}{4}\ar_{\FF_2}(\lambda \circ T_K) \le 6\,\ar_{\FF_2}(T).
+\end{equation}
+Finally, pick an $\FF_2$-basis $e_1, e_2, e_3, e_4$ of $K$.
+Restricting any $K$-valued partition-rank-$1$ term $F(x_I) G(x_{I^c})$ to binary inputs and expanding $F = \sum_{i=1}^4 e_i F_i$ gives $\lambda(FG) = \sum_{i=1}^4 F_i \cdot \lambda(e_i G)$, a sum of at most $4$ binary partition-rank-$1$ terms.
+Since $\lambda(1) = 1$ recovers $T$ from $T_K$ on binary inputs, we obtain $\pr_{\FF_2}(T) \le 4\pr_K(T_K)$.
+Combining this with \eqref{eq:main_f16} and \eqref{eq:ar_f16_f2} yields
+\[
+\pr_{\FF_2}(T) \le 4 \cdot 114 \cdot 6\,\ar_{\FF_2}(T) = 2736\,\ar_{\FF_2}(T). \qedhere
+\]
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=8mm and 7mm]
+\node[frame,cell,text width=3.1cm] (gibbs) {\textbf{Gibbs Resampling}\\$\EE f, \EE b, \EE c \le a$\\$e + \ell \le 2b$};
+\node[frame,cell,text width=3.0cm,right=of gibbs] (unif) {\textbf{Uniformization}\\$\rank M \le 4(\ell+c)$\\on $\{L(x,y)=0\}$};
+\node[native,cell,text width=3.1cm,right=of unif] (schur) {\textbf{7-Step Proj.\ Schur}\\$\mathbb{P}^1(\FF_{16})$, $\delta = 31/120$\\$B_7 \le (31/120)^7 B_0$};
+\node[native,cell,text width=3.1cm,below=of schur] (interp) {\textbf{Proj.\ Interp.}\\$\codim G_x \le \ell/16$\\$\EE[\ar(S')] \le \rho a$};
+\node[frame,cell,text width=3.0cm,left=of interp] (budget) {\textbf{Exact Budget}\\$\EE[K]/a + 114\rho < 114$\\$\pr_{\FF_{16}} \le 114\,\ar_{\FF_{16}}$};
+\node[warn,cell,text width=3.1cm,left=of budget] (desc) {\textbf{Rank-24 Descent}\\$\FF_2 \subset \FF_4 \subset \FF_{16}$\\$\pr_{\FF_2} \le 2736\,\ar_{\FF_2}$};
+
+\draw[flow] (gibbs) -- (unif);
+\draw[flow] (unif) -- (schur);
+\draw[flow] (schur) -- (interp);
+\draw[flow] (interp) -- (budget);
+\draw[flow] (budget) -- (desc);
+\end{tikzpicture}
+\caption{Self-contained architecture of Theorem~\ref{thm:main_order4} (structural diagram): exact counting and projective relative Schur complements over $\mathbb{P}^1(\FF_{16})$ close the linear recurrence without dense-variety or field-extension black boxes, followed by explicit rank-$24$ triple-multiplication descent to $\FF_2$.}\label{fig:order4_pipeline}
+\end{figure}

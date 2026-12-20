@@ -1,0 +1,6 @@
+name = "lowcharrank"
+version = "1.0.0"
+defaultTargets = ["LowCharRank"]
+
+[[lean_lib]]
+name = "LowCharRank"

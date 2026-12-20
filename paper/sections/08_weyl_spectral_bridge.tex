@@ -1,0 +1,165 @@
+\section{Exact Derivative Spectral Identity and Collision-Defect Bridge}\label{sec:spectral}
+
+In this section we prove Theorem~\ref{thm:main_spectral}, establish the exact affine-cell Fourier $\ell^1$ inequalities, connect analytic rank to the minimal-rank dual-rail collision defect $\Delta_{\min}$ of Companion Release~23~\cite{Yang23}, and prove two exact separations showing that original-phase Fourier magnitudes cannot replace derivative spectral mass.
+
+\subsection{Affine quadratic cells and exact non-classical quadratic spectra}\label{subsec:quad_spec}
+
+For $G = \FF_p^n$ of size $N = p^n$ and $f \colon G \to \CC$, normalize the Fourier transform by
+\[
+\widehat{f}(\xi) = N^{-1} \sum_{x \in G} f(x)\, e\bigl(-\iota(\xi \cdot x)/p\bigr), \qquad A(f) = \sum_{\xi \in G} |\widehat{f}(\xi)|, \qquad M(f) = \max_{\xi \in G} |\widehat{f}(\xi)|.
+\]
+For every modulus-$1$ phase $f$, Parseval's identity $\sum_\xi |\widehat{f}(\xi)|^2 = 1$ implies $A(f) M(f) \ge 1$.
+For an affine subspace $D = a + U \le \FF_2^n$ of codimension $k$ on which $f|_D$ is a classical quadratic phase whose restricted polar rank is $2 s_D$, the intrinsic transform on $U$ has $2^{2 s_D}$ nonzero coefficients of magnitude $2^{-s_D}$.
+Zero-extending to $1_D f$ on $\FF_2^n$ yields $2^{k + 2 s_D}$ nonzero coefficients of magnitude $2^{-k - s_D}$, so $\|\widehat{1_D f}\|_1 = 2^{s_D}$ with no density factor remaining.
+For any affine quadratic partition $\mathcal{P}$ of $\FF_2^n$, because restriction to any affine subspace cannot increase Fourier $\ell^1$ mass,
+\begin{equation}\label{eq:cell_sandwich}
+\sum_{D \in \mathcal{P}} 2^{-\codim(D)} 2^{s_D} \le \max_{D \in \mathcal{P}} 2^{s_D} \le A(f) \le \sum_{D \in \mathcal{P}} 2^{s_D}.
+\end{equation}
+
+\begin{lemma}[Exact spectrum of non-classical quadratics]\label{lem:nc_quad_spec}
+Let $Q \in \Poly_{\le 2}(\FF_p^n \to \TT)$ have symmetric bilinear polar $B_Q = T_Q \colon \FF_p^n \times \FF_p^n \to \FF_p$ of rank $r$ (allowing non-alternating $B_Q$ when $p = 2$).
+Then
+\begin{equation}\label{eq:nc_quad_spec}
+A\bigl(e(Q)\bigr) = p^{r/2}, \qquad M\bigl(e(Q)\bigr) = p^{-r/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $R = \rad(B_Q) = \{h \in \FF_p^n : B_Q(h, \cdot) \equiv 0\}$, which has size $|R| = p^{n - r}$.
+For every $\xi \in \FF_p^n$, squaring the Fourier coefficient and shifting by $h$ gives
+\[
+\bigl|\widehat{e(Q)}(\xi)\bigr|^2 = \EE_{h \in \FF_p^n} e\bigl(-\iota(\xi \cdot h)/p\bigr)\, \EE_{x \in \FF_p^n} e\bigl(\Delta_h Q(x)\bigr).
+\]
+Since $\Delta_h Q(x) = \Delta_h Q(0) + \iota(B_Q(h, x))/p \pmod 1$, the inner average over $x$ vanishes whenever $h \notin R$, and equals $e(\Delta_h Q(0))$ whenever $h \in R$.
+For $h_1, h_2 \in R$, we have $\Delta_{h_1 + h_2} Q(0) - \Delta_{h_1} Q(0) - \Delta_{h_2} Q(0) = \Delta_{h_1}\Delta_{h_2} Q(0) = \iota(B_Q(h_1, h_2))/p = 0 \pmod 1$, so $h \mapsto e(\Delta_h Q(0))$ is a group character of $R$ (even when $p = 2$ and $B_Q$ is non-alternating, since $B_Q(h, h) = 0$ for $h \in R$).
+By character orthogonality on $R$, $|\widehat{e(Q)}(\xi)|^2$ equals $|R|/N = p^{-r}$ on the unique coset of $R^\perp$ (of cardinality $p^r$) matching that character, and $0$ elsewhere.
+Summing $|\widehat{e(Q)}(\xi)| = p^{-r/2}$ over its $p^r$ support points yields $A(e(Q)) = p^{r/2}$ and $M(e(Q)) = p^{-r/2}$.
+\end{proof}
+
+\subsection{Exact derivative spectral identity and collision-defect bridge}\label{subsec:spec_bridge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main_spectral}]
+For any $P \in \Poly_{\le d}(\FF_p^n \to \TT)$ and any $(h_1, \dots, h_{d-2}) \in (\FF_p^n)^{d-2}$, the iterated difference $Q_{\mathbf{h}} = \Delta_{h_1}\cdots\Delta_{h_{d-2}} P$ lies in $\Poly_{\le 2}(\FF_p^n \to \TT)$ and has polar bilinear form $T_P(h_1, \dots, h_{d-2}, \cdot, \cdot)$.
+Applying Lemma~\ref{lem:nc_quad_spec} gives $A(e(Q_{\mathbf{h}}))^{-2} = p^{-\rank T_P(h_1, \dots, h_{d-2}, \cdot, \cdot)}$.
+Averaging over $\mathbf{h} = (h_1, \dots, h_{d-2}) \in (\FF_p^n)^{d-2}$ yields
+\[
+\EE_{\mathbf{h}} A\bigl(e(\Delta_{h_1}\cdots\Delta_{h_{d-2}} P)\bigr)^{-2} = \EE_{\mathbf{h}} p^{-\rank T_P(\mathbf{h}, \cdot, \cdot)} = \bias(T_P) = p^{-\ar(T_P)},
+\]
+proving \eqref{eq:main_spec_id}.
+
+Next, let $G = \FF_2^n$ ($N = 2^n$), let $H$ be the unnormalized Walsh--Hadamard matrix ($H^2 = N I_N$), and for an invertible real matrix $W$ let $\mathcal{T}_W(a, b, x) = W_{a+b, x}$ be its compiled translation tensor~\cite{Yang23}.
+With $K_W = N^{-1} H W$, conjugating the third-mode slices of $\mathcal{T}_W$ by $H$ transforms the slice space into the full $N$-dimensional space of diagonal $N \times N$ matrices (because $W$ is invertible). Any rank-$N$ decomposition must span this space with $N$ rank-$1$ matrices, which are necessarily scalar multiples of the $N$ coordinate diagonals. Walsh inversion therefore gives the unique minimal rank-$N$ decomposition $\mathcal{T}_W = \sum_\gamma \chi_\gamma \otimes \chi_\gamma \otimes (K_W)_{\gamma, \cdot}$ of total mass $N^2 \|K_W\|_1$ versus tensor mass $N \|W\|_1$, so
+\begin{equation}\label{eq:defect_norm}
+\Delta_{\min}(\mathcal{T}_W; N) = N^2 \|K_W\|_1 - N \|W\|_1.
+\end{equation}
+(Note that under Companion Release~23's unnormalized convention $K_W^{(23)}(u, x) = (-1)^{u \cdot x} (H W)_{u, x}$~\cite[Theorem~7.6]{Yang23}, we have $\|K_W^{(23)}\|_1 = \|H W\|_1 = N\|K_W\|_1$, so \eqref{eq:defect_norm} coincides identically with $N(\|K_W^{(23)}\|_1 - \|W\|_1)$.)
+Setting $W = D_f H$ for any real sign phase $f \colon \FF_2^n \to \{\pm 1\}$ gives $(K_W)_{\gamma, \xi} = \widehat{f}(\gamma + \xi)$, whence $\|K_W\|_1 = N A(f)$, $\|W\|_1 = N^2$, and $\Delta_{\min}(\mathcal{T}_{D_f H}; N) = N^3(A(f) - 1)$.
+Substituting $A(f_h) = 1 + \Delta_{\min}(\mathcal{T}_{D_{f_h} H}; N)/N^3$ into \eqref{eq:main_spec_id} at $p = 2, d = 3$ yields \eqref{eq:main_defect_bridge}.
+
+Finally, for \eqref{eq:main_combined_A}, Fourier convolution obeys $A(fg) \le A(f) A(g)$ and translation/conjugation preserve $A$, so $A(e(\Delta_h P)) \le A(e(P))^2$, and inductively $A(e(\Delta_{h_1}\cdots\Delta_{h_{d-2}} P)) \le A(e(P))^{2^{d-2}}$.
+Combining with Lemma~\ref{lem:nc_quad_spec} yields the max-contraction bound
+\begin{equation}\label{eq:max_contraction_A}
+A\bigl(e(P)\bigr) \ge p^{2^{1-d} \max_{\mathbf{h}} \rank T_P(\mathbf{h})}.
+\end{equation}
+On the other hand, for a classical binary cubic $C \in \RM(3, n)$, any quadratic shift $Q \in \RM(2, n)$, and $f = (-1)^{C+Q}$, Parseval's identity $\sum_\xi |\widehat{f}(\xi)|^2 = 1$ and H\"older's inequality (splitting $|\widehat{f}|^2 = |\widehat{f}|^{2/3} |\widehat{f}|^{4/3}$ with conjugate exponents $3/2$ and $3$) give
+\[
+1 = \left(\sum_\xi |\widehat{f}(\xi)|^2\right)^3 \le \left(\sum_\xi |\widehat{f}(\xi)|\right)^2 \left(\sum_\xi |\widehat{f}(\xi)|^4\right) = A(f)^2 \|f\|_{U^2}^4.
+\]
+Expanding the $U^2$ norm by Fourier inversion and squaring gives
+\begin{align*}
+\|f\|_{U^2}^4
+  &= \EE_{h \in \FF_2^n} \bigl|\EE_{x \in \FF_2^n} (-1)^{\Delta_h(C+Q)(x)}\bigr|^2 \\
+  &= \EE_{h_1, h_2 \in \FF_2^n} \EE_{x \in \FF_2^n} (-1)^{\Delta_{h_2}\Delta_{h_1}(C+Q)(x)}
+   \le \EE_{h_1, h_2 \in \FF_2^n} \mathbf{1}_{T_C(h_1, h_2, \cdot) = 0} = 2^{-\ar(T_C)},
+\end{align*}
+because $\Delta_{h_2}\Delta_{h_1}(C+Q)(x)$ is affine in $x$ with linear part $T_C(h_1, h_2, \cdot)$.
+Combining the two displays gives $A((-1)^{C+Q})^2 \ge 2^{\ar(T_C)}$ and hence $\log_2 A((-1)^C) \ge \frac{1}{2}\ar(T_C)$ (a factor of $2$ sharper than the generic $2^{1-d} \ar(T_P) = \frac{1}{4}\ar(T_C)$ when $\ar(T_C)$ dominates $\frac{1}{2}\max_h \rank T_C(h)$).
+Taking the maximum with \eqref{eq:max_contraction_A} at $d = 3, p = 2$ proves \eqref{eq:main_combined_A}.
+\end{proof}
+
+\subsection{Two exact spectral separations}\label{subsec:separations}
+
+The two propositions below establish why the derivative spectral identity \eqref{eq:main_spec_id} cannot be replaced by any function of the original-phase Fourier magnitudes.
+
+\begin{proposition}[Separation I: constant $M$ and $R_3$, unbounded $A$]\label{prop:sep1}
+For every integer $m \ge 1$, let $Q_m$ be a nondegenerate binary quadratic form on $\FF_2^{2m}$ and define $P_m(t, y, x) = \frac{1}{2}\iota(t(y + Q_m(x)))$ on $\FF_2^{2m+2}$ ($f_m = e(P_m)$).
+Then
+\begin{equation}\label{eq:sep1}
+M(f_m) = \frac{1}{2}, \qquad A(f_m) = 1 + 2^m, \qquad R_3(P_m) = 1, \qquad \tau(T_{P_m}) = 1, \qquad \sr(T_{P_m}) = 3.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Splitting into slices $t = 0$ and $t = 1$ gives
+\[
+\widehat{f}_m(\tau, \eta, \xi) = \frac{1}{2}\bigl(\mathbf{1}_{\eta = 0, \xi = 0} + (-1)^\tau \mathbf{1}_{\eta = 1} \widehat{(-1)^{Q_m}}(\xi)\bigr).
+\]
+The two supports are disjoint ($\eta = 0$ versus $\eta = 1$).
+The first piece contributes two terms of magnitude $\frac{1}{2}$ (at $\tau \in \{0, 1\}$), while the second contributes $2 \cdot 2^{2m}$ terms of magnitude $\frac{1}{2} \cdot 2^{-m}$, giving $M(f_m) = \frac{1}{2}$ and $A(f_m) = 1 + 2^m$.
+Killing $t = 0$ makes $T_{P_m}$ vanish ($\tau \le 1$, and $T_{P_m} \neq 0$ gives $\tau = 1$, hence $\sr(T_{P_m}) \le 3\tau = 3$).
+Because $m \ge 1$ and $Q_m$ is nondegenerate, restricting $T_{P_m}$ to $t$ and a single hyperbolic pair of $Q_m$ yields the $3 \times 3 \times 3$ alternating volume form $\det_3$, whose slice rank is $3$, forcing $\sr(T_{P_m}) = 3$.
+The non-classical quadratic $Q'(t, y, x) = \frac{1}{4}\iota(t) + \frac{1}{2}\iota(y + Q_m(x))$ determines both $t$ and $y + Q_m(x)$, so $R_3(P_m) = 1$.
+\end{proof}
+
+\begin{proposition}[Separation II: identical full Fourier magnitude spectrum, linear growth of $\ar(T_P)$]\label{prop:sep2}
+For any binary cubic $C \in \RM(3, m)$, define $f_C(x, y) = (-1)^{x \cdot y + C(x)}$ on $\FF_2^m \times \FF_2^m$.
+Then for every $C$,
+\begin{equation}\label{eq:sep2}
+|\widehat{f}_C(u, v)| = 2^{-m} \quad (\forall u, v \in \FF_2^m), \qquad A(f_C) = 2^m, \qquad M(f_C) = 2^{-m},
+\end{equation}
+whereas $\ar(T_{x\cdot y + C(x)}) = \ar(T_C)$ ranges from $0$ (at $C = 0$) to $\Omega(m)$ (e.g.\ $C = D_{\lfloor m/3 \rfloor}$).
+\end{proposition}
+
+\begin{proof}
+Direct summation over $x, y \in \FF_2^m$ evaluates the $y$-sum first:
+\[
+\widehat{f}_C(u, v) = 2^{-2m} \sum_{x \in \FF_2^m} (-1)^{C(x) + u \cdot x} \sum_{y \in \FF_2^m} (-1)^{(x + v) \cdot y} = 2^{-m}(-1)^{C(v) + u \cdot v}.
+\]
+Hence every Fourier coefficient has modulus $2^{-m}$ independently of $C$, while $T_{x \cdot y + C(x)}$ depends only on the cubic part $C$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=11.8cm,
+  height=5.6cm,
+  xlabel={Analytic rank $\ar(T_C)$},
+  ylabel={Log Fourier mass $\log_2 A((-1)^C)$},
+  xmin=1.0, xmax=7.7,
+  ymin=0.5, ymax=5.6,
+  grid=major,
+  grid style={draw=black!10},
+  legend style={at={(0.98,0.04)},anchor=south east,font=\footnotesize,fill=white,draw=black!25},
+  tick label style={font=\footnotesize},
+  label style={font=\small}
+]
+\addplot[inkblue,thick,domain=1.0:7.5] {0.5*x};
+\addlegendentry{Parseval--H\"older bound: $\frac{1}{2}\ar(T_C)$}
+
+\addplot[inkochre,thick,dashed,domain=1.0:7.5] {0.25*x};
+\addlegendentry{Generic $2^{1-d}$ bound: $\frac{1}{4}\ar(T_C)$}
+
+\addplot[inkteal,only marks,mark=*,mark size=2.2pt]
+  coordinates {
+    (1.5406,1.3219)
+    (2.8503,3.1497)
+    (3.0811,2.6439)
+    (4.4301,3.1293)
+    (6.2585,4.6707)
+    (7.1806,4.8673)
+  };
+\addlegendentry{Exact binary cubics ($D_1, O_{7.2}, D_2, O_{7.10}, g_{22}, G_{24}$)}
+
+\node[font=\scriptsize,text=inkteal,anchor=south west] at (axis cs:1.58,1.35) {$D_1$};
+\node[font=\scriptsize,text=inkteal,anchor=south east] at (axis cs:2.82,3.22) {$O_{7.2}$};
+\node[font=\scriptsize,text=inkteal,anchor=south west] at (axis cs:3.12,2.67) {$D_2$};
+\node[font=\scriptsize,text=inkteal,anchor=south west] at (axis cs:4.48,3.16) {$O_{7.10}$};
+\node[font=\scriptsize,text=inkteal,anchor=south east] at (axis cs:6.22,4.72) {$g_{22}$};
+\node[font=\scriptsize,text=inkteal,anchor=south east] at (axis cs:7.20,4.93) {$G_{24}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Original-phase log Fourier mass $\log_2 A((-1)^C)$ versus analytic rank $\ar(T_C)$ across representative binary cubics (measured exactly via zero-float Walsh transforms in Fact~\ref{fact:extremal_census} and Section~\ref{sec:spectral}). The sharp $\frac{1}{2}\ar(T_C)$ lower bound dominates $\frac{1}{4}\max_h \rank T_C(h)$ on $21$ of $22$ tested cubics, while anisotropic $O_{7.2}$ ($\max_h \rank = 6$, $\ar = 2.8503$) activates the max-contraction branch $\frac{6}{4} = 1.500 > 1.425$.}\label{fig:spectral_bridge}
+\end{figure}
+
+Figure~\ref{fig:spectral_bridge} illustrates the exact interplay between the $\frac{1}{2}\ar(T_C)$ and $\frac{1}{4}\max_h \rank T_C(h)$ branches across representative binary cubics from $D_1$ through the Golay cubics $g_{22}$ and $G_{24}$.

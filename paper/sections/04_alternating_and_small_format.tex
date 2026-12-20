@@ -1,0 +1,180 @@
+\section{Alternating Forms, Symmetric Flags, and Sharp Small-Format Bounds}\label{sec:alt_small}
+
+This section establishes the structural relation between slice rank $\sr(T)$ and common isotropic codimension $\tau(T)$ for symmetric and alternating $3$-tensors, proves the sharp $3 \times 3 \times 3$ bias inequality \eqref{eq:main_3x3x3} across all finite fields $\FF_q$, and records the exact small-dimension extremal spectrum.
+
+\subsection{Symmetric flags, tripartite rigidity, and minimal separation}\label{subsec:sym_flag}
+
+\begin{proposition}[Symmetric flag lower bound]\label{prop:sym_flag}
+Let $T \colon V^3 \to \FF_q$ be a symmetric or alternating $3$-linear form on an $n$-dimensional $\FF_q$-vector space $V$, and define $\rho_{\min}(T) = \min_{0 \neq x \in V} \rank T(x, \cdot, \cdot)$.
+Then $T$ admits an optimal zero box $(A, B, C)$ forming a nested flag $A \subseteq B \subseteq C \le V$.
+Moreover, if $T$ is radical-free ($\rho_{\min}(T) \ge 1$), then
+\begin{equation}\label{eq:sym_flag_lb}
+\sr(T) \ge \min\bigl\{n,\; \tau(T) + \rho_{\min}(T)\bigr\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $(U_1, U_2, U_3)$ be any zero box for $T$.
+For any pair of slots, say $(1, 2)$, replacing $(U_1, U_2)$ by $(U_1 \cap U_2,\, U_1 + U_2)$ preserves $\dim U_1 + \dim U_2$ and hence preserves total codimension.
+Every $u \in U_1 \cap U_2$, $v = v_1 + v_2 \in U_1 + U_2$, and $w \in U_3$ satisfy
+\[
+T(u, v_1 + v_2, w) = T(u, v_1, w) + T(u, v_2, w) = \pm T(v_1, u, w) + T(u, v_2, w) = 0,
+\]
+because $v_1 \in U_1$, $u \in U_2$, $u \in U_1$, and $v_2 \in U_2$.
+Applying this compare-exchange operation sequentially to slots $(1, 2)$, $(2, 3)$, and $(1, 2)$ yields a nested zero box $A \subseteq B \subseteq C$ of the same total codimension.
+If $\sr(T) < n$, then $\codim A \le \sr(T) < n$, so $A \neq \{0\}$ and $T|_{A^3} = 0$, giving $\codim A \ge \tau(T)$.
+Picking any nonzero $x \in A$, the bilinear form $T(x, \cdot, \cdot)$ vanishes on $B \times C$, so $\rank T(x, \cdot, \cdot) \le \codim B + \codim C$.
+Adding $\codim A \ge \tau(T)$ proves $\sr(T) = \codim A + \codim B + \codim C \ge \tau(T) + \rho_{\min}(T)$.
+\end{proof}
+
+\begin{theorem}[Tripartite slice-rank equality]\label{thm:tripartite}
+Let $V = A \oplus B \oplus C$ over $\FF_q$, and let $S \colon V^3 \to \FF_q$ be the alternating $3$-linear form supported on permutations of $(A, B, C)$ whose restriction to $A \times B \times C$ is a $3$-linear form $T \colon A \times B \times C \to \FF_q$.
+Then
+\begin{equation}\label{eq:tripartite_eq}
+\sr(S) = 3\,\tau(S) = 3\,\sr(T).
+\end{equation}
+In particular, for every tripartite Boolean cubic $C(a, b, c) = T(a, b, c)$ on $\FF_2^n$,
+\begin{equation}\label{eq:tripartite_qw}
+\qwlin(C) \le \ar(T_C) \le 4\,b(C/2),
+\end{equation}
+while every general Boolean cubic $C \in \RM(3, n)$ obeys $\qwlin(C) \le \sr(T_C) \le 3\,\ar(T_C) \le 12\,b(C/2)$.
+\end{theorem}
+
+\begin{proof}
+A minimal slice-rank decomposition of $T$ uses $\sr(T)$ covectors across $A^*, B^*, C^*$.
+Their common kernel $U \le A \oplus B \oplus C$ has codimension at most $\sr(T)$ and satisfies $S|_{U^3} = 0$, giving $\tau(S) \le \sr(T)$ and $\sr(S) \le 3\tau(S) \le 3\sr(T)$.
+Conversely, let $(U_1, U_2, U_3)$ be any zero box for $S$.
+Form the associated graded subspaces for the flag $V \supset B \oplus C \supset C \supset \{0\}$:
+\[
+A_i = \pi_A(U_i), \qquad B_i = \pi_B\bigl(U_i \cap (B \oplus C)\bigr), \qquad C_i = U_i \cap C \qquad (i = 1, 2, 3),
+\]
+so $\dim A_i + \dim B_i + \dim C_i = \dim U_i$ and $\codim_A(A_i) + \codim_B(B_i) + \codim_C(C_i) = \codim_V(U_i)$.
+For every permutation $(i, j, k)$ of $(1, 2, 3)$ and every $(a, b, c) \in A_i \times B_j \times C_k$, choose lifts $u_i = a + b' + c' \in U_i$, $u_j = b + c'' \in U_j \cap (B \oplus C)$, and $u_k = c \in U_k \cap C$.
+By tripartite support, every term in $S(u_i, u_j, u_k)$ other than $\pm T(a, b, c)$ involves two entries from $B \oplus C$ and one from $C$, hence vanishes.
+Therefore $T(A_i, B_j, C_k) = 0$.
+Applying Lemma~\ref{lem:zero_box} to the three cyclic triples $(1, 2, 3)$, $(2, 3, 1)$, and $(3, 1, 2)$ and summing yields $3\sr(T) \le \sum_{i=1}^3 \codim_V(U_i)$.
+Thus $\sr(S) \ge 3\sr(T)$, and combining with $\sr(S) \le 3\tau(S) \le 3\sr(T)$ proves \eqref{eq:tripartite_eq}.
+Inequality \eqref{eq:tripartite_qw} follows immediately from \eqref{eq:tripartite_eq}, Theorem~\ref{thm:main_trilinear}, and Lemma~\ref{lem:sharp_bias}\textup{(i)} with $d = 3$.
+\end{proof}
+
+Beyond tripartite forms, the equality $\sr(T) = 3\tau(T)$ fails cleanly at dimension $7$, and asymptotically $\sr(T)/\tau(T)$ collapses all the way to $1$.
+
+\begin{proposition}[Minimal alternating separation in dimension $7$]\label{prop:o710}
+On $V = \FF_2^7$, let $C_{O_{7.10}}(x) = x_1 x_2 x_3 + x_1 x_4 x_5 + x_1 x_6 x_7 + x_2 x_4 x_6 + x_3 x_5 x_7$ and let $T = T_{C_{O_{7.10}}} \in \Lambda^3 V^*$ be its alternating third derivative.
+Then $\tau(T) = 3$, $\rho_{\min}(T) = 4$, $\sr(T) = 7 < 9 = 3\tau(T)$, and $\bias(T) = 95/2048$.
+\end{proposition}
+
+\begin{proof}
+Decompose $V = \langle e_1 \rangle \oplus A \oplus B$ with $A = \langle e_2, e_4, e_6 \rangle$ and $B = \langle e_3, e_5, e_7 \rangle$.
+Then $T = e_1^* \wedge J + \omega_A + \omega_B$, where $J$ is the nondegenerate cross-pairing between $A$ and $B$ and $\omega_A, \omega_B$ are the $3$-dimensional volume forms on $A, B$.
+Any choice of $2$-dimensional subspaces $A_0 \le A$ and $B_0 \le B$ gives a $4$-dimensional isotropic subspace $A_0 \oplus B_0$, so $\tau(T) \le 3$.
+Suppose for contradiction that $U \le V$ is a $5$-dimensional isotropic subspace, and set $D = U \cap (A \oplus B)$ ($\dim D \ge 4$).
+On $D$, $\omega_A|_D + \omega_B|_D = 0$.
+If the projection $D \to A$ were surjective, then $\omega_A|_D \neq 0$, forcing $D \to B$ to be surjective as well.
+The radicals of $\omega_A|_D$ and $\omega_B|_D$ would then equal $\ker(D \to A)$ and $\ker(D \to B)$ and would coincide, contradicting $\ker(D \to A) \cap \ker(D \to B) = \{0\}$ and $\dim D \ge 4$.
+Hence both projections have rank at most $2$, forcing $D = A_0 \oplus B_0$ with $\dim A_0 = \dim B_0 = 2$ and $\dim U = 5$.
+Picking $e_1 + u + v \in U \setminus (A \oplus B)$ gives $0 = T(e_1 + u + v, a, b) = J(a, b)$ for all $a \in A_0, b \in B_0$, contradicting $\dim(A_0^\perp \cap B) = 1 < 2 = \dim B_0$.
+Thus $\tau(T) = 3$.
+
+Next, check $\rho_{\min}(T) = 4$.
+For $x = u + v \in A \oplus B$ with $u, v \neq 0$, the contraction on $A \oplus B$ is the direct sum of two rank-$2$ alternating blocks on $A$ and $B$, giving rank at least $4$.
+If $u \neq 0$ and $v = 0$, then $\omega_A(u, \cdot, \cdot)$ has rank $2$ on $A$ while $e_1^* \wedge J(u, \cdot)$ adds $2$ independent rank directions supported on $\langle e_1 \rangle \times B$.
+For $x = e_1 + u + v$, the contraction restricted to $A \oplus B$ has block form $\begin{psmallmatrix} A_u & I_3 \\ I_3 & B_v \end{psmallmatrix}$, whose kernel has dimension at most $3$ (the first $3$ coordinates determine the last $3$), so its rank is at least $3$, and evenness of alternating matrix rank forces rank at least $4$.
+Proposition~\ref{prop:sym_flag} now gives $\sr(T) \ge \min\{7, 3 + 4\} = 7$, while $\sr(T) \le \dim V = 7$ is trivial.
+A direct enumeration of the $128$ contractions gives rank histogram $(0:1,\, 4:63,\, 6:64)$, yielding $\bias(T) = 2^{-7}(1 + 63 \cdot 2^{-4} + 64 \cdot 2^{-6}) = 95/2048$.
+\end{proof}
+
+\begin{proposition}[Asymptotic collapse of $\sr/\tau$ for random alternating $3$-forms]\label{prop:random_alt}
+Over any finite field $\FF_q$ and for every sufficiently large $n$, there exists an alternating $3$-form $T \in \Lambda^3(\FF_q^n)^*$ satisfying $\tau(T) \ge n - \lceil \sqrt{6n} \rceil - 2$ and hence
+\begin{equation}\label{eq:random_alt_ratio}
+1 \le \frac{\sr(T)}{\tau(T)} \le 1 + O(n^{-1/2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a uniformly random $T \in \Lambda^3(\FF_q^n)^*$ and any fixed $m$-dimensional subspace $U \le \FF_q^n$, $\Pr[T|_{U^3} = 0] = q^{-\binom{m}{3}}$.
+The number of $m$-dimensional subspaces of $\FF_q^n$ is at most $q^{nm}$.
+Whenever $\binom{m}{3} > nm$ (which holds for $m = \lceil \sqrt{6n} \rceil + 2$ once $n$ is sufficiently large), the union bound guarantees some $T$ with no $m$-dimensional isotropic subspace, so $\tau(T) > n - m$ while $\sr(T) \le n$.
+\end{proof}
+
+\subsection{Lower-bound families and the sharp small-format theorem over finite fields}\label{subsec:sharp_3x3x3}
+
+Two explicit $3$-tensor families establish the sharpest known lower bounds on $\sr(T)/\ar(T)$ over $\FF_q$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Diagonal tensors.} $D_m(x,y,z) = \sum_{i=1}^m x_i y_i z_i$ has $\sr(D_m) = m$ and $\bias(D_m) = ((2q-1)/q^2)^m$, giving $\sr(D_m)/\ar(D_m) = (2 - \log_q(2q-1))^{-1}$ ($2.409421$ at $q = 2$, $1.869066$ at $q = 3$, approaching $1$ as $q \to \infty$).
+\item \emph{Alternating volume tensors.} $E_m = \det_3^{\oplus m}$ on $(\FF_q^{3m})^3$ has $\sr(E_m) = 3m$~\cite{CohenMoshkovitz2022,Gowers2021} (see~\cite{LampertMoshkovitz2025} for higher-order determinant partition-rank bounds) and $\bias(E_m) = ((q^3 + q^2 - 1)/q^5)^m$, giving $\sr(E_m)/\ar(E_m) = 3/(5 - \log_q(q^3+q^2-1))$ ($1.947333$ at $q = 2$, $1.700890$ at $q = 3$, approaching $3/2$ as $q \to \infty$).
+\end{enumerate}
+At format $3 \times 3 \times 3$, these two families are globally extremal over every finite field $\FF_q$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main_trilinear}, equation~\eqref{eq:main_3x3x3}]
+Let $T \colon \FF_q^3 \times \FF_q^3 \times \FF_q^3 \to \FF_q$ satisfy $\sr(T) = 3$, and identify $T$ with the $3$-dimensional matrix space $\mathcal{M} = \{M_x : x \in \FF_q^3\} \subseteq \FF_q^{3 \times 3}$ (injectivity of $x \mapsto M_x$ holds because $\sr(T) = 3$).
+Let $N_i = |\{M \in \mathcal{M} : \rank M = i\}|$ for $i \in \{0, 1, 2, 3\}$, so $N_0 = 1$ and $N_1 + N_2 + N_3 = q^3 - 1$.
+Counting $|Z| = \sum_{M \in \mathcal{M}} q^{3 - \rank M}$ yields
+\begin{equation}\label{eq:z_3x3x3}
+|Z| = q^3 + q^2 N_1 + q N_2 + N_3 = q^3 + (q^3 - 1)q + (q^2 - q)N_1 - (q - 1)N_3.
+\end{equation}
+If $N_1 = 0$, then $|Z| \le q^3 + (q^3 - 1)q = q^4 + q^3 - q$, so $\bias(T) = |Z|/q^6 \le (q^3 + q^2 - 1)/q^5$, matching $\det_3$.
+
+Assume now that $N_1 \ge 1$.
+Two linearly independent rank-$1$ matrices $u_1 v_1^\top, u_2 v_2^\top \in \mathcal{M}$ cannot share a row or column direction, because otherwise a single row or column slice would kill both of them, and the third basis element of $\mathcal{M}$ would cost at most one slice on the $\mathcal{M}$ mode, giving $\sr(T) \le 2$.
+Similarly, three linearly independent rank-$1$ matrices $u_i v_i^\top \in \mathcal{M}$ must have both $\{u_1, u_2, u_3\}$ and $\{v_1, v_2, v_3\}$ linearly independent (if $\{u_1, u_2, u_3\}$ spanned a plane, all three matrices would lie in a $2$-dimensional image subspace, giving $\sr(T) \le 2$), which makes $T$ equivalent to the diagonal tensor $D_3$, where $\bias(D_3) = ((2q-1)/q^2)^3$.
+Otherwise, $\mathcal{M}$ contains at most two projective rank-$1$ directions, since the span of two rank-$1$ matrices with independent row and column directions contains only those two projective rank-$1$ lines.
+Thus $N_1 \le 2(q - 1)$, a deficit of at least $q - 1$ rank-$1$ matrices relative to $D_3$ (which has $N_1(D_3) = 3(q - 1)$ and $N_3(D_3) = (q - 1)^3$).
+
+Choose bases so that $\mathcal{M}$ is parameterized by $M(x, y, z) = x E_{11} + y B + z C$, and expand
+\[
+\det M(x, y, z) = x F(y, z) + G(y, z),
+\]
+where $F$ is homogeneous of degree $2$ (the lower-right $2 \times 2$ minor of $y B + z C$) and $G$ is homogeneous of degree $3$.
+If $F \not\equiv 0$ as a polynomial over $\FF_q$, then $F(y, z)$ has at most $2$ projective roots in $\mathbb{P}^1(\FF_q)$, so at least $(q + 1 - 2)(q - 1) = (q - 1)^2$ pairs $(y, z) \in \FF_q^2$ satisfy $F(y, z) \neq 0$.
+Each such pair yields $q - 1$ values of $x \in \FF_q$ with $\det M(x, y, z) \neq 0$, giving $N_3 \ge (q - 1)^3 = N_3(D_3)$, and hence $|Z| < |Z(D_3)|$ by \eqref{eq:z_3x3x3}.
+If $F \equiv 0$, then every matrix in the lower-right $2 \times 2$ pencil $y B_{22} + z C_{22}$ has rank at most $1$.
+Hence all matrices in that $2 \times 2$ pencil share a common row or column direction.
+After transposition and invertible row/column operations preserving $E_{11}$, the third row of $M(x, y, z)$ is supported entirely in column $1$.
+If $G \equiv 0$ as a polynomial, then either the third row of $M$ vanishes identically (giving $\sr(T) \le 2$) or the upper-right $2 \times 2$ minor vanishes identically, so the upper-right $2 \times 2$ pencil also shares a common row or column direction.
+In either case $\mathcal{M}$ admits a zero box of cost $2$, contradicting $\sr(T) = 3$.
+Therefore $G(y, z)$ is a nonzero homogeneous cubic polynomial over $\FF_q$, which has at most $3$ projective roots in $\mathbb{P}^1(\FF_q)$ (note that at $q = 2$ all $3$ points of $\mathbb{P}^1(\FF_2)$ can be roots, e.g.\ $G(y,z) = yz(y+z)$, yielding the valid lower bound $0$).
+Each non-root $(y, z)$ yields $q$ invertible values of $x \in \FF_q$, so
+\[
+N_3 \ge q(q - 1)(q + 1 - 3) = q(q - 1)(q - 2) = (q - 1)^3 - (q - 1).
+\]
+Substituting $N_1 \le 3(q-1) - (q-1)$ and $N_3 \ge (q-1)^3 - (q-1)$ into \eqref{eq:z_3x3x3} gives
+\[
+|Z| - |Z(D_3)| \le -(q^2 - q)(q - 1) + (q - 1)^2 = -(q - 1)^3 < 0,
+\]
+completing the proof of \eqref{eq:main_3x3x3}.
+\end{proof}
+
+\begin{fact}[Exact small-format binary extremal census]\label{fact:extremal_census}
+Exact zero-float enumeration certifies the following extremal invariants over $\FF_2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Across all $2^8 = 256$ binary $2 \times 2 \times 2$ tensors and all $2^{27} = 134{,}217{,}728$ binary $3 \times 3 \times 3$ tensors (reduced exactly to $28$ second-slice stabilizer representative classes covering all $r_{\max} \in \{2, 3\}$ tensors, namely $14$ similarity classes at $r_{\max} = 3$ and $14$ stabilizer classes at $r_{\max} = 2$ scanning $9{,}144$ triples in total, together with the nonzero $r_{\max} = 1$ regime where $\sr(T) = 1$ and $\bias(T) \le 3/4$, alongside the zero tensor $T = 0$), the maximum bias at slice rank $r \in \{1, 2, 3\}$ is exactly $(3/4)^r$, with maximum $\sr(T)/\ar(T) = (2 - \log_2 3)^{-1} \approx 2.409421$.
+\item Across all $20$ nonzero $\mathrm{GL}_n(\FF_2)$-orbits of alternating $3$-forms for $n \le 7$ (Burnside counts $1, 1, 2, 5, 11$ for $n = 3, \dots, 7$, certified complete by pairwise distinct contraction-rank histograms), $19$ orbits satisfy $\sr(T_C) = 3\qwlin(C)$ and $O_{7.10}$ is the unique orbit with $\sr(T_C) = 7 < 9 = 3\qwlin(C)$.
+The maximum of $\sr(T_C)/\ar(T_C)$ is $3/(5 - \log_2 11) \approx 1.947333$ (attained on $O_{3.1} = D_1$ and $O_{6.4} = D_2$), and the maximum of $\qwlin(C)/\ar(T_C)$ is $3/\ar(O_{7.10}) \approx 0.677179$.
+\item For the Golay cubics~\cite{Yang23}, $g_{22}$ ($n = 10$) has $\qwlin = 4$, $\alpha_3 = 6$, $\bias = 107/8192$, $\ar \approx 6.258533$, $A = 815/32$, and $G_{24}$ ($n = 11$) has $\bias = 1807/262144$, $\ar \approx 7.180619$, $A = 467/16$.
+\end{enumerate}
+\end{fact}
+
+\begin{table}[t]
+\centering
+\caption{Exact trilinear extremal ratios across finite fields $\FF_q$ and structured binary tensors (formula-derived from Theorem~\ref{thm:main_trilinear}, Proposition~\ref{prop:o710}, and Fact~\ref{fact:extremal_census}).}\label{tab:extremal_spectrum}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Tensor family / field & $\sr(T)$ & Exact $\bias(T)$ & $\ar(T)$ & $\sr(T)/\ar(T)$ \\
+\midrule
+$D_m$ over $\FF_2$ & $m$ & $(3/4)^m$ & $0.415037\,m$ & $2.409421$ \\
+$D_m$ over $\FF_3$ & $m$ & $(5/9)^m$ & $0.535026\,m$ & $1.869066$ \\
+$D_m$ over $\FF_4$ & $m$ & $(7/16)^m$ & $0.596323\,m$ & $1.676945$ \\
+$D_m$ over $\FF_5$ & $m$ & $(9/25)^m$ & $0.634788\,m$ & $1.575330$ \\
+\addlinespace[3pt]
+$\det_3^{\oplus m}$ over $\FF_2$ & $3m$ & $(11/32)^m$ & $1.540568\,m$ & $1.947333$ \\
+$\det_3^{\oplus m}$ over $\FF_3$ & $3m$ & $(35/243)^m$ & $1.763783\,m$ & $1.700890$ \\
+$\det_3^{\oplus m}$ over $\FF_5$ & $3m$ & $(149/3125)^m$ & $1.890873\,m$ & $1.586568$ \\
+$\det_3^{\oplus m}$ as $q \to \infty$ & $3m$ & $(q^{-2} + O(q^{-3}))^m$ & $(2 - o(1))m$ & $1.500000$ \\
+\addlinespace[3pt]
+$\mathrm{MatMul}\langle 2,2,2\rangle$ over $\FF_2$ & $4$ & $29/128$ & $2.142019$ & $1.867397$ \\
+$O_{7.10}$ alternating over $\FF_2$ & $7$ & $95/2048$ & $4.430144$ & $1.580084$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,32 @@
+\section{Scope Boundaries and Open Problems}\label{sec:scope}
+
+The four main theorems proved in this paper are completely self-contained and require no dense-variety black boxes, geometric invariant theory, or continuous entropy.
+At the same time, four concrete boundaries remain open for subsequent work.
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Exact extremal constant for $3$-tensors over small fields.}
+Theorem~\ref{thm:main_trilinear} and Section~\ref{sec:alt_small} narrow the universal trilinear constants to
+\[
+2.409420\ldots \le C_2^{\mathrm{asym}} \le 3, \qquad
+1.947333\ldots \le C_2^{\mathrm{alt}} \le 3, \qquad
+1.869066\ldots \le C_3^{\mathrm{asym}} \le 3.
+\]
+Determining whether $D_n$ is globally extremal over $\FF_2$ (whether $\bias(T) \le (3/4)^{\sr(T)}$ holds for all binary $3$-tensors) and whether $\det_3^{\oplus m}$ is globally extremal for alternating binary $3$-tensors remains open.
+
+\item \emph{Explicit constants for order $d \ge 5$ and ternary quartics ($d = 4, p = 3$).}
+Theorem~\ref{thm:main_order4} proves $\pr_{\FF_2}(T_4) \le 2736\,\ar_{\FF_2}(T_4)$ without external black boxes, and Theorem~\ref{thm:main_nonclass} closes binary non-classical quartics at $R_4(P) \le \frac{23}{3}\pr_{\FF_2}(T_P) + 1 \le 167808\,b(P) + 1$.
+Extending explicit black-box-free partition-rank bounds to $d = 5$ and extending linear-cost non-classical integration to $d = 4, p = 3$ (the first degree in characteristic $3$ with multi-atom non-classical obstruction beyond one-atom linear elimination) and $d = 5, p = 2$ remain open.
+
+\item \emph{Polynomial $U^5(\FF_2^n)$ inverse theorem for general $1$-bounded functions.}
+Theorem~\ref{thm:main_nonclass} resolves explicit linear strength--bias for binary quartic phases (their $U^4$-structure), while the general $U^4(\FF_p^n)$ inverse theorem was recently proved with polynomial bounds for all primes $p$~\cite{GreenPeluse2026}.
+Improving the general $U^5(\FF_2^n)$ inverse theorem from Mili\'cevi\'c's tower-type bound~\cite{Milicevic2024} to quasipolynomial or polynomial bounds remains open.
+
+\item \emph{Complex dual-rail collision defect for non-classical phases.}
+Equation~\eqref{eq:main_defect_bridge} holds verbatim for classical binary cubics whose derivatives $f_h$ are real sign phases.
+For non-real complex non-classical quadratic phases in $\frac{1}{4}\ZZ/\ZZ$ or $\frac{1}{8}\ZZ/\ZZ$, the derivative spectral identity \eqref{eq:main_spec_id} holds unconditionally for the complex Fourier $\ell^1$ mass $A(e(\Delta^{d-2} P))$, whereas connecting complex rank-$N$ tensor decompositions to physical dual-rail collision-defect semantics requires a separate complex-tensor rigidity analysis.
+\end{enumerate}
+
+\subsection*{Tool-use disclosure}
+
+Automated computational and proof-checking tools were used to enumerate small-dimension tensor orbits, run exact rational and cyclotomic verifications, assist with Lean~4 formalization, and check manuscript typography and numerical consistency.
+All mathematical definitions, theorem statements, proofs, and final editorial judgments were reviewed and verified by the author, who takes full responsibility for the contents of this paper.

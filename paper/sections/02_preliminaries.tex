@@ -1,0 +1,152 @@
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this paper, $q$ denotes a prime power, $p$ denotes a prime, and $\FF_q$ denotes the finite field of order $q$.
+For any finite set $S$ and function $f \colon S \to \CC$, we write $\EE_{x \in S} f(x) = |S|^{-1} \sum_{x \in S} f(x)$.
+We denote the circle group by $\TT = \RR/\ZZ$ and write $e(t) = e^{2\pi i t}$ for $t \in \TT$.
+For $a \in \FF_p$, let $\iota(a) \in \{0, 1, \dots, p-1\} \subset \ZZ$ be its canonical integer lift.
+
+\subsection{Multilinear forms, slice rank, partition rank, and analytic rank}\label{subsec:tensor_defs}
+
+Let $V_1, \dots, V_d$ be finite-dimensional vector spaces over $\FF_q$, and let $T \colon V_1 \times \cdots \times V_d \to \FF_q$ be a $d$-linear form ($d$-tensor).
+
+\begin{definition}[Partition rank and slice rank]\label{def:pr_sr}
+A nonzero $d$-linear form $T$ has \emph{partition rank $1$} if there exist a nonempty proper subset $I \subsetneq \{1, \dots, d\}$ and multilinear forms $g \colon \prod_{i \in I} V_i \to \FF_q$ and $h \colon \prod_{j \notin I} V_j \to \FF_q$ such that $T(x_1, \dots, x_d) = g(x_I) h(x_{[d]\setminus I})$.
+It has \emph{slice rank $1$} if one may take $|I| = 1$ or $|I| = d - 1$.
+The \emph{partition rank} $\pr(T)$ (respectively, \emph{slice rank} $\sr(T)$) is the least integer $r \ge 0$ such that $T$ is a sum of $r$ forms of partition rank $1$ (respectively, slice rank $1$).
+\end{definition}
+
+For $d = 3$, every proper bipartition has a singleton side, so $\pr(T) = \sr(T)$.
+A fundamental geometric characterization expresses slice rank in terms of zero boxes~\cite{AdiprasitoKazhdanZiegler2021,Yang23}.
+
+\begin{lemma}[Zero-box characterization of slice rank]\label{lem:zero_box}
+For any $3$-linear form $T \colon A \times B \times C \to \FF_q$,
+\begin{equation}\label{eq:zero_box}
+\sr(T) = \min\bigl\{\codim_A(U_1) + \codim_B(U_2) + \codim_C(U_3) : U_i \le V_i,\ T|_{U_1 \times U_2 \times U_3} = 0\bigr\},
+\end{equation}
+where $(V_1, V_2, V_3) = (A, B, C)$.
+\end{lemma}
+
+\begin{proof}
+If $T = \sum_{i=1}^{r_1} \alpha_i(a) B_i(b,c) + \sum_{j=1}^{r_2} \beta_j(b) C_j(a,c) + \sum_{k=1}^{r_3} \gamma_k(c) A_k(a,b)$, then setting $U_1 = \bigcap_i \ker \alpha_i$, $U_2 = \bigcap_j \ker \beta_j$, and $U_3 = \bigcap_k \ker \gamma_k$ gives $T|_{U_1 \times U_2 \times U_3} = 0$ with total codimension at most $r_1 + r_2 + r_3$.
+Conversely, if $T|_{U_1 \times U_2 \times U_3} = 0$, choose dual bases whose first $r_1, r_2, r_3$ covectors annihilate $U_1, U_2, U_3$.
+Every monomial appearing in $T$ involves at least one of these $r_1 + r_2 + r_3$ linear coordinates, so grouping monomials by their first such coordinate expresses $T$ as a sum of at most $r_1 + r_2 + r_3$ slice-rank-$1$ terms.
+\end{proof}
+
+\begin{definition}[Bias and analytic rank]\label{def:ar}
+Fix any nontrivial additive character $\chi \colon \FF_q \to \CC^\times$.
+The \emph{bias} and \emph{analytic rank} of a $d$-linear form $T \colon V_1 \times \cdots \times V_d \to \FF_q$ are
+\begin{equation}\label{eq:bias_ar}
+\bias(T) = \EE_{x_1, \dots, x_d} \chi\bigl(T(x_1, \dots, x_d)\bigr) = \frac{|\mathcal{Z}(T)|}{\prod_{i=1}^{d-1} |V_i|}, \qquad \ar(T) = -\log_q \bias(T),
+\end{equation}
+where $\mathcal{Z}(T) = \{(x_1, \dots, x_{d-1}) \in V_1 \times \cdots \times V_{d-1} : T(x_1, \dots, x_{d-1}, \cdot) \equiv 0\}$.
+\end{definition}
+
+The equality in \eqref{eq:bias_ar} follows by averaging over $x_d$ first, which yields $1$ when the linear functional $T(x_1, \dots, x_{d-1}, \cdot)$ vanishes and $0$ otherwise.
+Hence $\bias(T) \in (0, 1]$ is rational and independent of $\chi$, and $\ar(T) \ge 0$.
+For $d = 2$, $\bias(T) = q^{-\rank(T)}$ so $\ar(T) = \pr(T) = \rank(T)$.
+We record two standard properties~\cite{Lovett2019}.
+
+\begin{lemma}[Restriction monotonicity and subadditivity]\label{lem:ar_basic}
+Let $S, T \colon V_1 \times \cdots \times V_d \to \FF_q$ be $d$-linear forms and let $\varphi_i \colon W_i \to V_i$ be linear maps.
+Then
+\begin{equation}\label{eq:ar_subadd}
+\ar\bigl(T \circ (\varphi_1 \times \cdots \times \varphi_d)\bigr) \le \ar(T), \qquad \ar(S + T) \le \ar(S) + \ar(T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For restriction monotonicity, note that for any subspace $U \le V_d$ and any $x = (x_1, \dots, x_{d-1})$, restricting $T(x, \cdot)$ to $U$ can only enlarge the zero set $\mathcal{Z}(T)$.
+By symmetry of the $d$ modes, restriction to linear subspaces never increases analytic rank.
+For surjective linear maps $\varphi_i$, uniform inputs push forward to uniform inputs, leaving bias unchanged.
+Factoring any linear map as a surjection followed by an injection gives the first inequality.
+For subadditivity, the direct sum $S \oplus T$ on $(V_1 \oplus V_1) \times \cdots \times (V_d \oplus V_d)$ satisfies $\bias(S \oplus T) = \bias(S)\bias(T)$, and $S + T$ is its restriction along the diagonal inclusions $v \mapsto (v, v)$.
+\end{proof}
+
+When $V_1 = \cdots = V_d = V$, the \emph{common isotropic codimension} of $T$ is
+\begin{equation}\label{eq:tau_def}
+\tau(T) = \min\bigl\{\codim_V(U) : U \le V,\ T|_{U^d} = 0\bigr\}.
+\end{equation}
+For a classical binary cubic $C \in \RM(3, n)$ with alternating third derivative $T_C$, $\tau(T_C)$ equals its linear quadratization width $\qwlin(C)$~\cite{Yang23}.
+For any $3$-tensor $T$ on $V^3$, Lemma~\ref{lem:zero_box} implies $\tau(T) \le \sr(T) \le 3\tau(T)$.
+
+\subsection{Non-classical polynomials and the sharp bias inequality}\label{subsec:nc_defs}
+
+For a function $P \colon V \to \TT$ on $V = \FF_p^n$ and a shift $h \in V$, let $(\tau_h P)(x) = P(x + h)$ and $(\Delta_h P)(x) = P(x + h) - P(x)$.
+
+\begin{definition}[Non-classical polynomials and ranks]\label{def:nc_poly}
+A map $P \colon V \to \TT$ lies in $\Poly_{\le d}(V \to \TT)$ (has \emph{degree at most $d$}) if $\Delta_{h_1}\cdots\Delta_{h_{d+1}} P \equiv 0$ for all $h_1, \dots, h_{d+1} \in V$.
+Its \emph{top derivative} $T_P \colon V^d \to \FF_p$ is the symmetric $d$-linear form defined uniquely by
+\begin{equation}\label{eq:top_deriv}
+(\Delta_{h_1}\cdots\Delta_{h_d} P)(x) = \frac{\iota(T_P(h_1, \dots, h_d))}{p} \pmod 1.
+\end{equation}
+Following Tao and Ziegler~\cite{TaoZiegler2012}, the \emph{functional rank} $R_d(P)$ is the least integer $r \ge 0$ such that $P(x) = \Gamma(Q_1(x), \dots, Q_r(x))$ for some $Q_1, \dots, Q_r \in \Poly_{\le d-1}(V \to \TT)$ and some function $\Gamma \colon \TT^r \to \TT$ (constants cost zero).
+The \emph{algebraic-atom rank} $R_d^{\mathrm{atom}}(P)$ is the least number of degree-$d$ rank-$1$ atoms (each a function of at most two polynomials in $\Poly_{\le d-1}(V \to \TT)$) whose sum equals $P$ modulo $\Poly_{\le d-1}(V \to \TT)$.
+\end{definition}
+
+Because each algebraic atom depends on at most two polynomials of degree at most $d - 1$, one has $R_d(P) \le 2 R_d^{\mathrm{atom}}(P) + 1$ universally (the residual term in $\Poly_{\le d-1}$ contributes at most one factor).
+In characteristic $2$ and $3$, the translation operators obey two exact identities on functions on $\FF_p^n$:
+\begin{align}
+\Delta_h^2 &= (\tau_h - 1)^2 = \tau_h^2 - 2\tau_h + 1 = -2\Delta_h && (p = 2), \label{eq:delta2_p2}\\
+\Delta_h^3 &= (\tau_h - 1)^3 = \tau_h^3 - 3\tau_h^2 + 3\tau_h - 1 = -3\tau_h\Delta_h && (p = 3). \label{eq:delta3_p3}
+\end{align}
+By Boolean M\"obius inversion on $P(x) = P(0) + \sum_{\emptyset \neq S \subseteq [n]} c_S \prod_{i \in S} \iota(x_i)$ with $c_S = (\prod_{i \in S} \Delta_{e_i}) P(0)$, repeating a single coordinate difference $d + 1 - |S|$ times via \eqref{eq:delta2_p2} gives $2^{d+1-|S|} c_S = 0$ in $\TT$ for every $|S| \le d$ and $c_S = 0$ for $|S| > d$.
+This recovers the Tao--Ziegler normal form~\cite{TaoZiegler2012} directly without polarization division.
+After normalizing $P(0) = 0$, every $P \in \Poly_{\le d}(\FF_2^n \to \TT)$ takes values in $\frac{1}{2^d}\ZZ/\ZZ$ and has a unique representation
+\begin{equation}\label{eq:tz_normal_p2}
+P(x) = \sum_{1 \le |S| \le d} \frac{a_S}{2^{d + 1 - |S|}} \prod_{i \in S} \iota(x_i) \pmod 1, \qquad a_S \in \ZZ / 2^{d+1-|S|}\ZZ.
+\end{equation}
+
+We define the \emph{ordinary bias} $b(P) = -\log_p |\EE_{x \in V} e(P(x))|$ (taking $+\infty$ if the mean vanishes) and the \emph{lower-degree correlation bias} $b_{<d}(P) = -\log_p \max_{Q \in \Poly_{\le d-1}(V \to \TT)} |\EE_{x \in V} e(P(x) - Q(x))|$.
+The next lemma sharpens the standard Gowers $U^d$-norm comparison by a factor of $2$ in the exponent.
+
+\begin{lemma}[Sharp factor-$2^{d-1}$ bias inequality and Fourier converse]\label{lem:sharp_bias}
+Let $P \in \Poly_{\le d}(\FF_p^n \to \TT)$ with $d \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\ar(T_P) \le 2^{d-1} b_{<d}(P) \le 2^{d-1} b(P)$.
+\item If every normalized factor $Q_i \in \Poly_{\le d-1}(\FF_p^n \to \TT)$ takes values in $\frac{1}{p^h}\ZZ/\ZZ$, then $b_{<d}(P) \le \frac{h}{2} R_d(P)$ and consequently $\ar(T_P) \le 2^{d-2} h R_d(P)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \textup{(i)}, let $f = e(P - Q)$ for any $Q \in \Poly_{\le d-1}(V \to \TT)$, so $T_{P-Q} = T_P$.
+For any function $g \colon V \to \CC$ with $|g| = 1$, squaring the mean and shifting gives $|\EE_x g(x)|^2 = \EE_{h \in V} \EE_x g(x+h)\overline{g(x)}$.
+Applying this identity and Cauchy--Schwarz $d - 1$ times yields
+\[
+|\EE_{x \in V} f(x)|^{2^{d-1}} \le \EE_{h_1, \dots, h_{d-1} \in V} \bigl|\EE_{x \in V} e\bigl((\Delta_{h_1}\cdots\Delta_{h_{d-1}}(P - Q))(x)\bigr)\bigr|.
+\]
+Since $\deg(P - Q) \le d$, each inner phase is affine-linear with linear part $\iota(T_P(h_1, \dots, h_{d-1}, \cdot))/p$.
+Hence the inner modulus equals $1$ when $(h_1, \dots, h_{d-1}) \in \mathcal{Z}(T_P)$ and $0$ otherwise.
+The right-hand side is therefore exactly $\bias(T_P) = p^{-\ar(T_P)}$.
+Taking $-\log_p$ and maximizing over $Q$ gives \textup{(i)}.
+
+For \textup{(ii)}, write $P = \Gamma(Q_1, \dots, Q_r)$ with $r = R_d(P)$ and each $Q_i$ taking values in the subgroup $G_i = \frac{1}{p^h}\ZZ/\ZZ$ after subtracting $Q_i(0)$.
+Extend $e(\Gamma)$ arbitrarily to a modulus-$1$ function $\Phi$ on $G = \prod_{i=1}^r G_i$ ($|G| = p^{hr}$).
+Writing its Fourier expansion $\Phi(y) = \sum_{\chi \in \widehat{G}} \widehat{\Phi}(\chi)\chi(y)$, Parseval and Cauchy--Schwarz give $\sum_{\chi} |\widehat{\Phi}(\chi)| \le |G|^{1/2} (\sum_\chi |\widehat{\Phi}(\chi)|^2)^{1/2} = p^{hr/2}$.
+Expanding $1 = \EE_{x \in V} e(P(x)) \overline{\Phi(Q_1(x), \dots, Q_r(x))}$ forces some character $\chi \in \widehat{G}$ to satisfy
+\[
+\bigl|\EE_{x \in V} e\bigl(P(x)\bigr)\,\overline{\chi\bigl(Q_1(x), \dots, Q_r(x)\bigr)}\bigr| \ge p^{-hr/2}.
+\]
+Because each $\chi(Q_1, \dots, Q_r) = e(\sum_{i=1}^r m_i Q_i)$ for integers $m_i$ and $\sum m_i Q_i \in \Poly_{\le d-1}(V \to \TT)$, we obtain $b_{<d}(P) \le \frac{h}{2} r$, and \textup{(i)} gives $\ar(T_P) \le 2^{d-2} h R_d(P)$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Summary of principal notation used across the paper.}\label{tab:notation}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}Y@{}}
+\toprule
+Symbol & Definition \\
+\midrule
+$\sr(T), \pr(T)$ & Slice rank and partition rank of a $d$-linear form $T$ (Definition~\ref{def:pr_sr}) \\
+$\bias(T), \ar(T)$ & Bias $|\mathcal{Z}(T)|/\prod_{i<d}|V_i|$ and analytic rank $-\log_q \bias(T)$ (Definition~\ref{def:ar}) \\
+$\cover(\mathcal{M})$ & Matrix-space compression cost $\min\{\codim U + \dim W : \forall A \in \mathcal{M},\ A(U) \subseteq W\}$ \\
+$\tau(T), \qwlin(C)$ & Minimum codimension of $U \le V$ with $T|_{U^d} = 0$, equal to linear quadratization width for $C \in \RM(3,n)$ \\
+$\Poly_{\le d}(V \to \TT)$ & Non-classical polynomials on $V = \FF_p^n$ annihilated by all $(d+1)$-fold differences $\Delta_{h_1}\cdots\Delta_{h_{d+1}}$ \\
+$T_P$ & Symmetric $d$-linear top derivative $\Delta^d P = \iota(T_P)/p \pmod 1$ \\
+$R_d(P), R_d^{\mathrm{atom}}(P)$ & Tao--Ziegler functional rank and algebraic-atom rank modulo $\Poly_{\le d-1}$ (Definition~\ref{def:nc_poly}) \\
+$b(P), b_{<d}(P)$ & Ordinary bias $-\log_p |\EE e(P)|$ and lower-degree correlation bias $-\log_p \max_{\deg Q < d} |\EE e(P-Q)|$ \\
+$A(f), M(f)$ & Normalized Fourier $\ell^1$ mass $\sum_\xi |\widehat{f}(\xi)|$ and Fourier $\ell^\infty$ norm $\max_\xi |\widehat{f}(\xi)|$ \\
+$\Delta_{\min}(\mathcal{T}_W; N)$ & Minimal-rank dual-rail collision defect $N^2\|K_W\|_1 - N\|W\|_1 = N^3(A(f)-1)$ for $W = D_f H$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

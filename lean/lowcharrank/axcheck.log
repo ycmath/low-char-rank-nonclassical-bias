@@ -1,0 +1,789 @@
+'LowCharRank.F16' does not depend on any axioms
+'LowCharRank.F2' does not depend on any axioms
+'LowCharRank.F3' does not depend on any axioms
+'LowCharRank.F4' does not depend on any axioms
+'LowCharRank.FMat' does not depend on any axioms
+'LowCharRank.FVec' does not depend on any axioms
+'LowCharRank.FinField' does not depend on any axioms
+'LowCharRank.FinField.add' does not depend on any axioms
+'LowCharRank.FinField.add_assoc' does not depend on any axioms
+'LowCharRank.FinField.add_comm' does not depend on any axioms
+'LowCharRank.FinField.add_left_cancel' does not depend on any axioms
+'LowCharRank.FinField.add_left_comm' does not depend on any axioms
+'LowCharRank.FinField.add_mul' does not depend on any axioms
+'LowCharRank.FinField.add_neg_self' does not depend on any axioms
+'LowCharRank.FinField.add_right_cancel' does not depend on any axioms
+'LowCharRank.FinField.add_sub_cancel' does not depend on any axioms
+'LowCharRank.FinField.add_zero' does not depend on any axioms
+'LowCharRank.FinField.decEq' does not depend on any axioms
+'LowCharRank.FinField.elems' does not depend on any axioms
+'LowCharRank.FinField.elems_indexOf' does not depend on any axioms
+'LowCharRank.FinField.eq_neg_of_add_eq_zero' does not depend on any axioms
+'LowCharRank.FinField.indexOf' does not depend on any axioms
+'LowCharRank.FinField.indexOf_elems' does not depend on any axioms
+'LowCharRank.FinField.inv' does not depend on any axioms
+'LowCharRank.FinField.inv_mul_cancel' does not depend on any axioms
+'LowCharRank.FinField.inv_zero' does not depend on any axioms
+'LowCharRank.FinField.isZero' does not depend on any axioms
+'LowCharRank.FinField.mk' does not depend on any axioms
+'LowCharRank.FinField.mul' does not depend on any axioms
+'LowCharRank.FinField.mul_add' does not depend on any axioms
+'LowCharRank.FinField.mul_assoc' does not depend on any axioms
+'LowCharRank.FinField.mul_comm' does not depend on any axioms
+'LowCharRank.FinField.mul_eq_zero_iff' does not depend on any axioms
+'LowCharRank.FinField.mul_inv_cancel' does not depend on any axioms
+'LowCharRank.FinField.mul_left_comm' does not depend on any axioms
+'LowCharRank.FinField.mul_neg' does not depend on any axioms
+'LowCharRank.FinField.mul_one' does not depend on any axioms
+'LowCharRank.FinField.mul_sub' does not depend on any axioms
+'LowCharRank.FinField.mul_zero' does not depend on any axioms
+'LowCharRank.FinField.neg' does not depend on any axioms
+'LowCharRank.FinField.neg_add' does not depend on any axioms
+'LowCharRank.FinField.neg_add_self' does not depend on any axioms
+'LowCharRank.FinField.neg_mul' does not depend on any axioms
+'LowCharRank.FinField.neg_neg' does not depend on any axioms
+'LowCharRank.FinField.neg_zero' does not depend on any axioms
+'LowCharRank.FinField.one' does not depend on any axioms
+'LowCharRank.FinField.one_mul' does not depend on any axioms
+'LowCharRank.FinField.one_ne_zero' does not depend on any axioms
+'LowCharRank.FinField.q' does not depend on any axioms
+'LowCharRank.FinField.q_ge_two' does not depend on any axioms
+'LowCharRank.FinField.q_pos' depends on axioms: [propext, Quot.sound]
+'LowCharRank.FinField.sub' does not depend on any axioms
+'LowCharRank.FinField.sub_add_cancel' does not depend on any axioms
+'LowCharRank.FinField.sub_eq_zero_iff' does not depend on any axioms
+'LowCharRank.FinField.sub_mul' does not depend on any axioms
+'LowCharRank.FinField.sub_self' does not depend on any axioms
+'LowCharRank.FinField.sub_zero' does not depend on any axioms
+'LowCharRank.FinField.zero' does not depend on any axioms
+'LowCharRank.FinField.zero_add' does not depend on any axioms
+'LowCharRank.FinField.zero_mul' does not depend on any axioms
+'LowCharRank.KernelCert' does not depend on any axioms
+'LowCharRank.KernelCert.basis' does not depend on any axioms
+'LowCharRank.KernelCert.basis_free_diag' does not depend on any axioms
+'LowCharRank.KernelCert.basis_support_pivot' does not depend on any axioms
+'LowCharRank.KernelCert.coord' does not depend on any axioms
+'LowCharRank.KernelCert.coord_def' does not depend on any axioms
+'LowCharRank.KernelCert.coord_left_inverse' does not depend on any axioms
+'LowCharRank.KernelCert.free' does not depend on any axioms
+'LowCharRank.KernelCert.freeCols' does not depend on any axioms
+'LowCharRank.KernelCert.freeCols_inj' does not depend on any axioms
+'LowCharRank.KernelCert.freeCols_not_pivot' does not depend on any axioms
+'LowCharRank.KernelCert.isPivot' does not depend on any axioms
+'LowCharRank.KernelCert.kernel_complete' does not depend on any axioms
+'LowCharRank.KernelCert.kernel_sound' does not depend on any axioms
+'LowCharRank.KernelCert.mk' does not depend on any axioms
+'LowCharRank.KernelCert.pivot_count' does not depend on any axioms
+'LowCharRank.KernelCert.rank' does not depend on any axioms
+'LowCharRank.KernelCert.rank_le_rows' does not depend on any axioms
+'LowCharRank.KernelCert.size_eq' does not depend on any axioms
+'LowCharRank.amgm_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.amgm_nat_strict' depends on axioms: [propext, Quot.sound]
+'LowCharRank.beqFin' does not depend on any axioms
+'LowCharRank.beqFin_comm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.beqFin_false_iff' depends on axioms: [propext]
+'LowCharRank.beqFin_self' depends on axioms: [propext]
+'LowCharRank.beqFin_true_iff' depends on axioms: [propext]
+'LowCharRank.beqVec' does not depend on any axioms
+'LowCharRank.beqVec_true_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.countFin' does not depend on any axioms
+'LowCharRank.countFin_clear_true' depends on axioms: [propext, Quot.sound]
+'LowCharRank.countFin_congr' does not depend on any axioms
+'LowCharRank.countFin_disjoint_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.countFin_false' does not depend on any axioms
+'LowCharRank.countFin_ge_of_inj' depends on axioms: [propext, Quot.sound]
+'LowCharRank.countFin_le_n' depends on axioms: [propext, Quot.sound]
+'LowCharRank.countFin_set_true' depends on axioms: [propext, Quot.sound]
+'LowCharRank.countFin_true' does not depend on any axioms
+'LowCharRank.countNe' does not depend on any axioms
+'LowCharRank.countNe_append' depends on axioms: [propext]
+'LowCharRank.countVec' does not depend on any axioms
+'LowCharRank.countVec_kernel_eq_pow' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaF' does not depend on any axioms
+'LowCharRank.deltaF_comm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF' does not depend on any axioms
+'LowCharRank.extendKernelCert' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Add_assoc' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Add_comm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Add_self' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Fst' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Inv' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Mul' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Mul_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Mul_assoc' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Mul_comm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Mul_inv_cancel' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16OfF4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16OfF4_fst' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16OfF4_snd' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16One_mul' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Snd' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Zero_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16_eta' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16_ext' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f2ToF16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f3Add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f3Inv' does not depend on any axioms
+'LowCharRank.f3Mul' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f3Neg' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Add_assoc' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Add_comm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Add_mul' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Add_self' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Add_zero_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Inv' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Mul' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Mul_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Mul_assoc' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Mul_comm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Mul_one_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Mul_zero_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finToList' does not depend on any axioms
+'LowCharRank.finToList_length' does not depend on any axioms
+'LowCharRank.finToList_prod' does not depend on any axioms
+'LowCharRank.finToList_sum' does not depend on any axioms
+'LowCharRank.findFin' does not depend on any axioms
+'LowCharRank.findFin_none' depends on axioms: [propext, Quot.sound]
+'LowCharRank.findFin_some' does not depend on any axioms
+'LowCharRank.initVec' does not depend on any axioms
+'LowCharRank.instDecEqFVec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.instDecEqOfFinField' does not depend on any axioms
+'LowCharRank.instFinFieldF16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.instFinFieldF2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.instFinFieldF3' depends on axioms: [propext, Quot.sound]
+'LowCharRank.instFinFieldF4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.isZeroVec' does not depend on any axioms
+'LowCharRank.isZeroVec_false_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.isZeroVec_true_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.kernelCertZero' depends on axioms: [propext, Quot.sound]
+'LowCharRank.listProd' does not depend on any axioms
+'LowCharRank.listProd_append' depends on axioms: [propext]
+'LowCharRank.listProd_eq_pow_of_countNe_zero' depends on axioms: [propext]
+'LowCharRank.listProd_replicate' depends on axioms: [propext]
+'LowCharRank.listSum' does not depend on any axioms
+'LowCharRank.listSum_append' depends on axioms: [propext]
+'LowCharRank.listSum_eq_mul_of_all_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.listSum_ge_mul_of_all_ge' depends on axioms: [propext, Quot.sound]
+'LowCharRank.listSum_gt_mul_of_all_ge_exists_gt' depends on axioms: [propext, Quot.sound]
+'LowCharRank.listSum_lt_mul_of_all_le_exists_lt' depends on axioms: [propext, Quot.sound]
+'LowCharRank.listSum_replicate' depends on axioms: [propext, Quot.sound]
+'LowCharRank.list_amgm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.list_amgm_aux' depends on axioms: [propext, Quot.sound]
+'LowCharRank.list_amgm_strict' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matAdd' does not depend on any axioms
+'LowCharRank.matId' does not depend on any axioms
+'LowCharRank.matMul' does not depend on any axioms
+'LowCharRank.matMul_assoc' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_id_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matMul_id_right' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matMul_vec' depends on axioms: [Quot.sound]
+'LowCharRank.matNullity' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_id' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_le_cols' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_le_rows' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_mul_le_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_mul_le_right' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_trans' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_trans_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_zero' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matScale' does not depend on any axioms
+'LowCharRank.matTrans' does not depend on any axioms
+'LowCharRank.matVecMul' does not depend on any axioms
+'LowCharRank.matVecMul_add' depends on axioms: [Quot.sound]
+'LowCharRank.matVecMul_id' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matVecMul_matAdd' depends on axioms: [Quot.sound]
+'LowCharRank.matVecMul_scale' depends on axioms: [Quot.sound]
+'LowCharRank.matVecMul_zero' depends on axioms: [Quot.sound]
+'LowCharRank.matVecMul_zeroMat' depends on axioms: [Quot.sound]
+'LowCharRank.matZero' does not depend on any axioms
+'LowCharRank.mem_finToList_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.mem_repList_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.nat_le_of_pow_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.nat_lt_of_pow_lt' depends on axioms: [propext, Quot.sound]
+'LowCharRank.prodFin' does not depend on any axioms
+'LowCharRank.prodFin_congr' does not depend on any axioms
+'LowCharRank.prodFin_le' does not depend on any axioms
+'LowCharRank.prodFin_mul_left' depends on axioms: [propext]
+'LowCharRank.prodFin_pow_base' depends on axioms: [propext]
+'LowCharRank.rank_le_of_kernel_sub' depends on axioms: [propext, Quot.sound]
+'LowCharRank.rank_nullity_rect' depends on axioms: [propext, Quot.sound]
+'LowCharRank.repList' does not depend on any axioms
+'LowCharRank.repList_length' depends on axioms: [propext]
+'LowCharRank.repList_prod' depends on axioms: [propext]
+'LowCharRank.repList_sum' depends on axioms: [propext, Quot.sound]
+'LowCharRank.rrefKernelCert' depends on axioms: [propext, Quot.sound]
+'LowCharRank.skipFin' does not depend on any axioms
+'LowCharRank.skipFin_inj' depends on axioms: [propext, Quot.sound]
+'LowCharRank.skipFin_ne' depends on axioms: [propext, Quot.sound]
+'LowCharRank.snocVec' does not depend on any axioms
+'LowCharRank.snocVec_add' depends on axioms: [Quot.sound]
+'LowCharRank.snocVec_init_last' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumF' does not depend on any axioms
+'LowCharRank.sumF_add' does not depend on any axioms
+'LowCharRank.sumF_congr' does not depend on any axioms
+'LowCharRank.sumF_delta_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumF_delta_right' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumF_mul_left' does not depend on any axioms
+'LowCharRank.sumF_mul_right' does not depend on any axioms
+'LowCharRank.sumF_neg' does not depend on any axioms
+'LowCharRank.sumF_skip' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumF_sub' does not depend on any axioms
+'LowCharRank.sumF_swap' does not depend on any axioms
+'LowCharRank.sumF_zero' does not depend on any axioms
+'LowCharRank.sumFin' does not depend on any axioms
+'LowCharRank.sumFin_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumFin_bij' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumFin_congr' does not depend on any axioms
+'LowCharRank.sumFin_const' depends on axioms: [propext]
+'LowCharRank.sumFin_le' does not depend on any axioms
+'LowCharRank.sumFin_mul_left' depends on axioms: [propext]
+'LowCharRank.sumVec' does not depend on any axioms
+'LowCharRank.sumVec_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_congr' does not depend on any axioms
+'LowCharRank.sumVec_const' depends on axioms: [propext]
+'LowCharRank.sumVec_delta' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_kernel_eq' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_le' does not depend on any axioms
+'LowCharRank.sumVec_mul_left' depends on axioms: [propext]
+'LowCharRank.sumVec_shift_inv' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_swap' depends on axioms: [propext, Quot.sound]
+'LowCharRank.unitVec' does not depend on any axioms
+'LowCharRank.vecAdd' does not depend on any axioms
+'LowCharRank.vecAdd_assoc' depends on axioms: [Quot.sound]
+'LowCharRank.vecAdd_comm' depends on axioms: [Quot.sound]
+'LowCharRank.vecAdd_neg_self' depends on axioms: [Quot.sound]
+'LowCharRank.vecAdd_zero_left' depends on axioms: [Quot.sound]
+'LowCharRank.vecAdd_zero_right' depends on axioms: [Quot.sound]
+'LowCharRank.vecNeg' does not depend on any axioms
+'LowCharRank.vecScale' does not depend on any axioms
+'LowCharRank.vecSub' does not depend on any axioms
+'LowCharRank.vecZero' does not depend on any axioms
+'LowCharRank.weighted_amgm_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.weighted_amgm_nat_strict' depends on axioms: [propext, Quot.sound]
+'LowCharRank.CoverData' does not depend on any axioms
+'LowCharRank.CoverData.U' does not depend on any axioms
+'LowCharRank.CoverData.V' does not depend on any axioms
+'LowCharRank.CoverData.c1' does not depend on any axioms
+'LowCharRank.CoverData.c2' does not depend on any axioms
+'LowCharRank.CoverData.mk' does not depend on any axioms
+'LowCharRank.CoverDataValid' does not depend on any axioms
+'LowCharRank.HasMatrixCover' does not depend on any axioms
+'LowCharRank.appendVec_fst_snd' depends on axioms: [propext, Quot.sound]
+'LowCharRank.appendVec_snoc' depends on axioms: [propext, Quot.sound]
+'LowCharRank.buildCoverDataAux' depends on axioms: [propext, Quot.sound]
+'LowCharRank.buildCoverDataAux_spec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.buildMatrixCover' depends on axioms: [propext, Quot.sound]
+'LowCharRank.buildMatrixCover_spec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.colOverlap' depends on axioms: [propext, Quot.sound]
+'LowCharRank.concatVec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF_matVecMul_trans' does not depend on any axioms
+'LowCharRank.findVec' does not depend on any axioms
+'LowCharRank.findVec_none' depends on axioms: [propext, Quot.sound]
+'LowCharRank.findVec_some' does not depend on any axioms
+'LowCharRank.fstVec' does not depend on any axioms
+'LowCharRank.fstVec_appendVec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hconcat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matAdd_zero_r' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_add_left' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_add_right' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_hconcat_vconcat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matMul_zero_l' depends on axioms: [Quot.sound]
+'LowCharRank.matRank_add_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_hconcat_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_left_kernelBasis_mul' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_mul_kernelBasis' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_vconcat_add_eq' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_vconcat_add_hconcat_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_vconcat_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matTrans_hconcat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matTrans_mul' depends on axioms: [Quot.sound]
+'LowCharRank.matTrans_vconcat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matVecMul_hconcat_append' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matVecMul_vconcat_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matrix_space_cover_avg' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pivRowsList' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pivRowsList_length' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pivRowsMat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pivRowsMat_ker_bwd' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pivRowsMat_ker_fwd' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pow_inj_exp' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pow_strict_mono_exp' depends on axioms: [propext, Quot.sound]
+'LowCharRank.rank_sum_overlaps' depends on axioms: [propext, Quot.sound]
+'LowCharRank.rowOverlap' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sndVec' does not depend on any axioms
+'LowCharRank.sndVec_appendVec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumF_append' does not depend on any axioms
+'LowCharRank.sumVec_append' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_mul_right' depends on axioms: [propext]
+'LowCharRank.vconcat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.HasQwLinLe' does not depend on any axioms
+'LowCharRank.HasSliceRankLe' does not depend on any axioms
+'LowCharRank.HasZeroBox' does not depend on any axioms
+'LowCharRank.Tensor3' does not depend on any axioms
+'LowCharRank.argminFin' does not depend on any axioms
+'LowCharRank.argminFin_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.argminVec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.argminVec_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.concatFinList' does not depend on any axioms
+'LowCharRank.concatFinList_length' depends on axioms: [propext]
+'LowCharRank.concatFinList_prod' depends on axioms: [propext]
+'LowCharRank.concatFinList_sum' depends on axioms: [propext]
+'LowCharRank.contract12' does not depend on any axioms
+'LowCharRank.contract12_eq_slice2' depends on axioms: [Quot.sound]
+'LowCharRank.evalT' does not depend on any axioms
+'LowCharRank.evalT_eq_dotF_slice1' does not depend on any axioms
+'LowCharRank.evalT_tripartite' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b1_constructive' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b1_sr_le_3ar' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b1_strict' depends on axioms: [propext, Quot.sound]
+'LowCharRank.mem_concatFinList_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.mem_repVecList_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.prodVec' does not depend on any axioms
+'LowCharRank.prodVec_congr' does not depend on any axioms
+'LowCharRank.prodVec_mul_left' depends on axioms: [propext]
+'LowCharRank.prodVec_pow_base' depends on axioms: [propext]
+'LowCharRank.prodVec_pow_split' depends on axioms: [propext]
+'LowCharRank.qw_lin_le_sr' depends on axioms: [propext, Quot.sound]
+'LowCharRank.qw_lin_lt_three_ar' depends on axioms: [propext, Quot.sound]
+'LowCharRank.repVecList' does not depend on any axioms
+'LowCharRank.repVecList_length' depends on axioms: [propext]
+'LowCharRank.repVecList_prod' depends on axioms: [propext]
+'LowCharRank.repVecList_sum' depends on axioms: [propext, Quot.sound]
+'LowCharRank.slice1' does not depend on any axioms
+'LowCharRank.slice1_add' depends on axioms: [Quot.sound]
+'LowCharRank.slice1_unitVec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.slice1_zero' depends on axioms: [Quot.sound]
+'LowCharRank.slice2' does not depend on any axioms
+'LowCharRank.sliceBoxCost' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sliceBoxCost_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sliceBoxCost_valid' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sr_le_three_qw_lin' does not depend on any axioms
+'LowCharRank.sr_le_tripartite_qw_lin' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_ge_point' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sum_rank1_over_Z' depends on axioms: [propext, Quot.sound]
+'LowCharRank.tripartiteTensor' depends on axioms: [propext, Quot.sound]
+'LowCharRank.tripartite_qw_lin_le_sr' depends on axioms: [propext, Quot.sound]
+'LowCharRank.weighted_amgm_vec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.weighted_amgm_vec_strict' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCount' does not depend on any axioms
+'LowCharRank.zeroCount_eq_sum_a' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCount_eq_sum_b' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCount_pos' depends on axioms: [propext, Quot.sound]
+'LowCharRank.IsVanishSym' does not depend on any axioms
+'LowCharRank.T_O710' does not depend on any axioms
+'LowCharRank.U_O710_iso' does not depend on any axioms
+'LowCharRank.adj3' depends on axioms: [propext]
+'LowCharRank.allPow2' does not depend on any axioms
+'LowCharRank.allPow2_sound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.compare_exchange_12' depends on axioms: [propext, Quot.sound]
+'LowCharRank.compare_exchange_23' depends on axioms: [propext, Quot.sound]
+'LowCharRank.det2' does not depend on any axioms
+'LowCharRank.det3' depends on axioms: [propext]
+'LowCharRank.det3Tensor' does not depend on any axioms
+'LowCharRank.det3Tensor_zeroCount' depends on axioms: [propext, Quot.sound]
+'LowCharRank.det3_ne_zero_imp_rank3' depends on axioms: [propext, Quot.sound]
+'LowCharRank.diag3Tensor' does not depend on any axioms
+'LowCharRank.diag3_zeroCount' depends on axioms: [propext, Quot.sound]
+'LowCharRank.evalT_add1' depends on axioms: [Quot.sound]
+'LowCharRank.evalT_add2' does not depend on any axioms
+'LowCharRank.evalT_add3' depends on axioms: [Quot.sound]
+'LowCharRank.fin2_all' depends on axioms: [propext, Quot.sound]
+'LowCharRank.fin3_all' depends on axioms: [propext, Quot.sound]
+'LowCharRank.fin7_all' depends on axioms: [propext, Quot.sound]
+'LowCharRank.isO710Triple' does not depend on any axioms
+'LowCharRank.maskNatToVec7' depends on axioms: [propext]
+'LowCharRank.maskToVec7' depends on axioms: [propext]
+'LowCharRank.matRank_le_of_vanish_subspaces' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matRank_scale' depends on axioms: [propext, Quot.sound]
+'LowCharRank.mem_image_of_left_kernel_zero' depends on axioms: [propext, Quot.sound]
+'LowCharRank.o710ContractZeroBool' depends on axioms: [propext]
+'LowCharRank.o710NatZero' depends on axioms: [propext]
+'LowCharRank.o710Third' depends on axioms: [propext]
+'LowCharRank.o710_has_qw_lin_3' depends on axioms: [propext, Quot.sound]
+'LowCharRank.o710_has_rank_4_slice' depends on axioms: [propext, Quot.sound]
+'LowCharRank.o710_min_nonzero_rank_ge_4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.o710_not_qw_lin_2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.o710_sr_eq_7_lt_9' depends on axioms: [propext, Quot.sound]
+'LowCharRank.o710_sym' depends on axioms: [propext, Quot.sound]
+'LowCharRank.o710_zeroCount_eq_760' depends on axioms: [propext, Quot.sound]
+'LowCharRank.rankCount3' depends on axioms: [propext, Quot.sound]
+'LowCharRank.rankCount3_sum' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sharp_3x3x3_all_fq_of_regimes' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sharp_3x3x3_crossover_witness' does not depend on any axioms
+'LowCharRank.sr3_imp_rankCount3_zero_eq_1' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sr3_imp_slice1_inj' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sr3_two_indep_rank1_comb_rank2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.subspace_cap_sum_codim' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumPow2' does not depend on any axioms
+'LowCharRank.sumPow2_congr' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec7_eq_sumPow2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.symmetric_flag_zero_box' depends on axioms: [propext, Quot.sound]
+'LowCharRank.symmetric_sr_ge_min_tau_rho' depends on axioms: [propext, Quot.sound]
+'LowCharRank.vec7_eq_maskToVec7' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCount_3x3x3_eq21' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCount_3x3x3_eq_hist' depends on axioms: [propext, Quot.sound]
+'LowCharRank.F2_add_self' depends on axioms: [propext, Quot.sound]
+'LowCharRank.IsCubicWithTensor' depends on axioms: [propext, Quot.sound]
+'LowCharRank.IsQuadWithBilinear' depends on axioms: [propext, Quot.sound]
+'LowCharRank.cauchy_schwarz_vec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.collisionDefectNum' depends on axioms: [propext, Quot.sound]
+'LowCharRank.collisionDefectNum_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deriv1' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF_add_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF_add_right' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF_append' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF_snoc' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF_zero_left' depends on axioms: [propext, Quot.sound]
+'LowCharRank.dotF_zero_right' depends on axioms: [propext, Quot.sound]
+'LowCharRank.flat_spectrum_sum_sq_eq' depends on axioms: [propext, Quot.sound]
+'LowCharRank.fourierL1Num' depends on axioms: [propext, Quot.sound]
+'LowCharRank.fourierL1Num_add_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.fourierL1Num_ge_pow' depends on axioms: [propext, Quot.sound]
+'LowCharRank.fourierL1Num_shift' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b4_ar_lower_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b4_combined_lower_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b4_deriv_spectral_id' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b4_max_rk_lower_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_theorem_b4_weyl_defect_bridge' depends on axioms: [propext, Quot.sound]
+'LowCharRank.holder_l2_l1_l4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.int_natAbs_pow4' depends on axioms: [propext]
+'LowCharRank.int_natAbs_sq' depends on axioms: [propext]
+'LowCharRank.isQuad_deriv1' depends on axioms: [propext, Quot.sound]
+'LowCharRank.moment_sq_le_one_three' depends on axioms: [propext, Quot.sound]
+'LowCharRank.parseval_walshInt' depends on axioms: [propext, Quot.sound]
+'LowCharRank.quad_fourierL1Num_sq' depends on axioms: [propext, Quot.sound]
+'LowCharRank.quad_walsh_fourth_moment' depends on axioms: [propext, Quot.sound]
+'LowCharRank.quad_walsh_sq_dichotomy' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepBentCubic' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepBentCubic_fourierL1Num' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepBentCubic_isCubicWithTensor' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepBentCubic_walsh_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepBentTensor' does not depend on any axioms
+'LowCharRank.sepBentTensor_qw_lin_le_1' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepBentTensor_sr_le_3' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepMaskCubic' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepMaskCubic_fourierL1Num' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sepMaskCubic_walsh_abs' depends on axioms: [propext, Quot.sound]
+'LowCharRank.signF2' does not depend on any axioms
+'LowCharRank.signF2_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.signF2_natAbs' does not depend on any axioms
+'LowCharRank.signF2_sq' does not depend on any axioms
+'LowCharRank.sumFinInt' does not depend on any axioms
+'LowCharRank.sumFinInt_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumFinInt_congr' does not depend on any axioms
+'LowCharRank.sumFinInt_const' depends on axioms: [propext]
+'LowCharRank.sumFinInt_mul_left' depends on axioms: [propext]
+'LowCharRank.sumFinInt_mul_right' depends on axioms: [propext]
+'LowCharRank.sumFinInt_natAbs_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumFinInt_ofNat' does not depend on any axioms
+'LowCharRank.sumFinInt_swap' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt' does not depend on any axioms
+'LowCharRank.sumVecInt_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_append' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_char_orth' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_congr' does not depend on any axioms
+'LowCharRank.sumVecInt_const' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_delta' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_hom_dichotomy' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_kernel_eq' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_mul_left' depends on axioms: [propext]
+'LowCharRank.sumVecInt_mul_right' depends on axioms: [propext]
+'LowCharRank.sumVecInt_natAbs_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_ofNat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_shift_inv' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVecInt_swap' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_F2_succ' depends on axioms: [propext, Quot.sound]
+'LowCharRank.vecAdd_self_F2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.walshInt' depends on axioms: [propext, Quot.sound]
+'LowCharRank.walshInt_convolution' depends on axioms: [propext, Quot.sound]
+'LowCharRank.walshInt_fourth_moment' depends on axioms: [propext, Quot.sound]
+'LowCharRank.walshInt_inversion' depends on axioms: [propext, Quot.sound]
+'LowCharRank.HasPR4' does not depend on any axioms
+'LowCharRank.PR4Term' does not depend on any axioms
+'LowCharRank.PR4Term.ctorElim' does not depend on any axioms
+'LowCharRank.PR4Term.ctorElimType' does not depend on any axioms
+'LowCharRank.PR4Term.pair12' does not depend on any axioms
+'LowCharRank.PR4Term.pair13' does not depend on any axioms
+'LowCharRank.PR4Term.pair14' does not depend on any axioms
+'LowCharRank.PR4Term.sliceW' does not depend on any axioms
+'LowCharRank.PR4Term.sliceX' does not depend on any axioms
+'LowCharRank.PR4Term.sliceY' does not depend on any axioms
+'LowCharRank.PR4Term.sliceZ' does not depend on any axioms
+'LowCharRank.Tensor4' does not depend on any axioms
+'LowCharRank.TruncMat' does not depend on any axioms
+'LowCharRank.TruncMat.m00' does not depend on any axioms
+'LowCharRank.TruncMat.m01' does not depend on any axioms
+'LowCharRank.TruncMat.m10' does not depend on any axioms
+'LowCharRank.TruncMat.m11' does not depend on any axioms
+'LowCharRank.TruncMat.mk' does not depend on any axioms
+'LowCharRank.evalPR4Term' does not depend on any axioms
+'LowCharRank.evalT4' does not depend on any axioms
+'LowCharRank.gibbs_first_slot_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.gibbs_matrix_rank_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.gibbs_second_slot_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasPR4_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasPR4_mono' does not depend on any axioms
+'LowCharRank.hasPR4_zero' does not depend on any axioms
+'LowCharRank.hasPR4_zero_of_full_zeroCount' depends on axioms: [propext, Quot.sound]
+'LowCharRank.kernel_interp_f16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lemma5_schur_correction_pr4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lemma6_rank_decay_f16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matAdd_zero_left' depends on axioms: [Quot.sound]
+'LowCharRank.matAdd_zero_right' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_neg_left' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_neg_right' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_zero_left' depends on axioms: [Quot.sound]
+'LowCharRank.matMul_zero_right' depends on axioms: [Quot.sound]
+'LowCharRank.matNeg' does not depend on any axioms
+'LowCharRank.matSliceT4' does not depend on any axioms
+'LowCharRank.matSlice_eq_xSlice' depends on axioms: [Quot.sound]
+'LowCharRank.matSlice_eq_ySlice' depends on axioms: [Quot.sound]
+'LowCharRank.order4_f16_wf_induction' depends on axioms: [propext, Quot.sound]
+'LowCharRank.poly_minor_excess_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.proj_poly_minor_excess_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.quarticBudget' does not depend on any axioms
+'LowCharRank.quarticBudget_114_optimal' does not depend on any axioms
+'LowCharRank.quarticBudget_exact_margin' does not depend on any axioms
+'LowCharRank.schurCorrectionTerms' does not depend on any axioms
+'LowCharRank.schurCorrectionTerms_length' depends on axioms: [propext, Quot.sound]
+'LowCharRank.schur_uv_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.seven_step_cost_f16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.seven_step_cost_telescoping_f16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.seven_step_decay_f16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.splitBudget' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumPR4Terms' does not depend on any axioms
+'LowCharRank.sumPR4Terms_append' depends on axioms: [propext, Quot.sound]
+'LowCharRank.t4Add' does not depend on any axioms
+'LowCharRank.t4Add_assoc' depends on axioms: [Quot.sound]
+'LowCharRank.t4Add_comm' depends on axioms: [Quot.sound]
+'LowCharRank.t4Add_zero' depends on axioms: [Quot.sound]
+'LowCharRank.t4Neg' does not depend on any axioms
+'LowCharRank.t4Sub' does not depend on any axioms
+'LowCharRank.t4Sub_add_cancel' depends on axioms: [Quot.sound]
+'LowCharRank.t4Zero' does not depend on any axioms
+'LowCharRank.t4Zero_add' depends on axioms: [Quot.sound]
+'LowCharRank.t4_eq_zero_of_full_zeroCount' depends on axioms: [propext, Quot.sound]
+'LowCharRank.truncMatInvNormalized' does not depend on any axioms
+'LowCharRank.truncMatMul' does not depend on any axioms
+'LowCharRank.truncMatMul_inv_normalized' depends on axioms: [propext, Quot.sound]
+'LowCharRank.truncMatSub' does not depend on any axioms
+'LowCharRank.uniformization_shift_avg' depends on axioms: [propext, Quot.sound]
+'LowCharRank.uniformization_two_stage_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.xSliceMat' does not depend on any axioms
+'LowCharRank.ySliceMat' does not depend on any axioms
+'LowCharRank.zeroCountT4' does not depend on any axioms
+'LowCharRank.zeroCountT4_eq_sum_pow_nullity' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_le_total' depends on axioms: [propext, Quot.sound]
+'LowCharRank.analytic_rank_ext_f16_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.appendVec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.chiPullMat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.descendPR4List' depends on axioms: [propext, Quot.sound]
+'LowCharRank.descendPR4List_length' depends on axioms: [propext, Quot.sound]
+'LowCharRank.descendPR4List_sound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.descendPR4Term' depends on axioms: [propext, Quot.sound]
+'LowCharRank.descendPR4Term_length' depends on axioms: [propext, Quot.sound]
+'LowCharRank.descendPR4Term_sound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.directSumPowT4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.directSumT4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.extF2ToF16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Basis' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Chi' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Chi_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Coord' does not depend on any axioms
+'LowCharRank.f16Coord0_f2ToF16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Coord0_mul_decomp' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Coord_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Coord_pack' does not depend on any axioms
+'LowCharRank.f16EvalS' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16EvalS_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16LagrangeWeight' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Out' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Phi' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Phi_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Psi' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Psi_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16ScaleF2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f16Triple_rank24_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Bit0' does not depend on any axioms
+'LowCharRank.f4Bit1' does not depend on any axioms
+'LowCharRank.f4Chi' does not depend on any axioms
+'LowCharRank.f4Chi_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Out' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Phi' does not depend on any axioms
+'LowCharRank.f4Phi_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Psi' does not depend on any axioms
+'LowCharRank.f4Psi_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4ScaleF2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.f4Triple_rank6_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.isZeroVec_f16_iff_lambda' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lamPullMat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lambdaExtT4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lambdaExtT4_eq_pullback_directSum24' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matVecMul_directSumT4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.matVecMul_lambdaExtT4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.order4_f2_descent_closure' depends on axioms: [propext, Quot.sound]
+'LowCharRank.order4_f2_pr_le_2736_ar_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.packF16' does not depend on any axioms
+'LowCharRank.packF16Vec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.packF16_unpack' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pack_unpack_vec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.phiPullMat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pr4_descent_f16_to_f2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.psiPullMat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pullbackW' does not depend on any axioms
+'LowCharRank.pullbackX' does not depend on any axioms
+'LowCharRank.pullbackY' does not depend on any axioms
+'LowCharRank.pullbackZ' does not depend on any axioms
+'LowCharRank.sumVec_add_dim' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumVec_cast' does not depend on any axioms
+'LowCharRank.sumVec_f2_mul4_eq_f16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.unpackF16Vec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.unpack_pack_vec' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_directSum' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_directSumPow' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_eq_xSlice_sum' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_eq_ySlice_sum' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_lambdaExt_eq_ext' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_pullback4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_pullbackW' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_pullbackX' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_pullbackY' depends on axioms: [propext, Quot.sound]
+'LowCharRank.zeroCountT4_pullbackZ' depends on axioms: [propext, Quot.sound]
+'LowCharRank.HasTZDeg' does not depend on any axioms
+'LowCharRank.Phase16' does not depend on any axioms
+'LowCharRank.Phase8' does not depend on any axioms
+'LowCharRank.Phase9' does not depend on any axioms
+'LowCharRank.albert_image_containment_rank_le' depends on axioms: [propext, Quot.sound]
+'LowCharRank.albert_span_implies_ker_sub' depends on axioms: [propext, Quot.sound]
+'LowCharRank.binLinComb' depends on axioms: [propext, Quot.sound]
+'LowCharRank.binLinComb_linear' depends on axioms: [propext, Quot.sound]
+'LowCharRank.binary_telescoping' depends on axioms: [propext, Quot.sound]
+'LowCharRank.cauchy_schwarz_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.cubic_rank_budget_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.delta3_f2_values_04' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase' does not depend on any axioms
+'LowCharRank.deltaPhase_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_cocycle' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_comm' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_const' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_f2_self_twice' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_f3_self_thrice' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_iotaMulF2_one' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_iotaMulF2_zero' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_mulNat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_neg' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_sub' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaPhase_zero_dir' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finAdd' does not depend on any axioms
+'LowCharRank.finAdd_assoc' depends on axioms: [propext]
+'LowCharRank.finAdd_comm' does not depend on any axioms
+'LowCharRank.finAdd_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finAdd_left_comm' depends on axioms: [propext]
+'LowCharRank.finAdd_neg_self' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finAdd_sub_cancel' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finAdd_zero' depends on axioms: [propext]
+'LowCharRank.finMulNat' does not depend on any axioms
+'LowCharRank.finMulNat_add' depends on axioms: [propext]
+'LowCharRank.finMulNat_mod_zero' depends on axioms: [propext]
+'LowCharRank.finMulNat_mul' depends on axioms: [propext]
+'LowCharRank.finMulNat_neg' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finMulNat_one' depends on axioms: [propext]
+'LowCharRank.finMulNat_sub' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finMulNat_succ' depends on axioms: [propext]
+'LowCharRank.finMulNat_two' depends on axioms: [propext]
+'LowCharRank.finMulNat_zero' depends on axioms: [propext]
+'LowCharRank.finNeg' does not depend on any axioms
+'LowCharRank.finNeg_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finNeg_add_self' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finNeg_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finNeg_neg' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finNeg_zero' depends on axioms: [propext]
+'LowCharRank.finSub' does not depend on any axioms
+'LowCharRank.finSub_add_cancel' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finSub_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finSub_self' depends on axioms: [propext, Quot.sound]
+'LowCharRank.finSub_zero' depends on axioms: [propext]
+'LowCharRank.finZero' does not depend on any axioms
+'LowCharRank.finZero.congr_simp' does not depend on any axioms
+'LowCharRank.finZero_add' depends on axioms: [propext]
+'LowCharRank.hasTZDeg_add' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_comp_linear' depends on axioms: [Quot.sound]
+'LowCharRank.hasTZDeg_const' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_f2_mul2_drop' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_f2_pow2_delta_zero' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_iotaMulF2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_iotaMul_phase16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_iotaMul_phase8' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_mono' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_mulNat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_neg' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg_shift' depends on axioms: [Quot.sound]
+'LowCharRank.hasTZDeg_sub' depends on axioms: [propext, Quot.sound]
+'LowCharRank.iotaMulF2' does not depend on any axioms
+'LowCharRank.nonclassical_cubic_f2_atom_le_tau' depends on axioms: [propext, Quot.sound]
+'LowCharRank.nonclassical_cubic_f2_decomp' depends on axioms: [propext, Quot.sound]
+'LowCharRank.partialLift' depends on axioms: [propext, Quot.sound]
+'LowCharRank.partialLift_linear' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sharp_bias_to_ar_d3_nat' depends on axioms: [propext]
+'LowCharRank.sharp_bias_to_ar_d4_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.sumFinMod' does not depend on any axioms
+'LowCharRank.sumFinMod_add' depends on axioms: [propext]
+'LowCharRank.sumFinMod_congr' does not depend on any axioms
+'LowCharRank.ternary_one_atom_elimination' depends on axioms: [propext, Quot.sound]
+'LowCharRank.topDeriv3F2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.topDeriv3F2_diag_sym' depends on axioms: [propext, Quot.sound]
+'LowCharRank.topDeriv3F3' depends on axioms: [propext, Quot.sound]
+'LowCharRank.topDeriv4F2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.topDeriv4F2_diag_integrability' depends on axioms: [propext, Quot.sound]
+'LowCharRank.HasBilinearPolar' depends on axioms: [propext, Quot.sound]
+'LowCharRank.LinIndepOn' depends on axioms: [propext, Quot.sound]
+'LowCharRank.deltaF2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.diag_functional_linear_f2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.equivariant_codim_budget' depends on axioms: [propext, Quot.sound]
+'LowCharRank.evalPair12' depends on axioms: [propext, Quot.sound]
+'LowCharRank.evalPair13' depends on axioms: [propext, Quot.sound]
+'LowCharRank.evalPair14' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_thm_B3_cleared_ar_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.grand_thm_B3_cleared_bias_nat' depends on axioms: [propext]
+'LowCharRank.halfLift' depends on axioms: [propext]
+'LowCharRank.hamWeight' does not depend on any axioms
+'LowCharRank.hasTZDeg3_fourteen_S1' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg3_two_hamWeight' depends on axioms: [propext, Quot.sound]
+'LowCharRank.hasTZDeg3_two_iota_linear' depends on axioms: [propext, Quot.sound]
+'LowCharRank.iotaF2' does not depend on any axioms
+'LowCharRank.isotropic_subspace_rank_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lemma7_amortized_codim' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lemma7_kernel_vanishing' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lemma7_transposition_kernel_vanishing' depends on axioms: [propext, Quot.sound]
+'LowCharRank.lemma8_divided_square_primitive' depends on axioms: [propext, Quot.sound]
+'LowCharRank.offdiag_product_rule_phase16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.pf2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.quarterLift' depends on axioms: [propext]
+'LowCharRank.quartic_rank_bounds_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.quartic_strength_bias_chained_nat' depends on axioms: [propext, Quot.sound]
+'LowCharRank.quartic_telescoping_phase16' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s2PolarMat' does not depend on any axioms
+'LowCharRank.s2PolarMat_rank_even' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s2PolarMat_rank_ge' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s2PolarMat_sq_id_even' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4BitExtract' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4_classical_strength_lower_bound' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4_exact_nonclassical_rank_one' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4_nonclassical_decomp_exact' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4_nonclassical_rank_le_one' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4_not_tzDeg3_of_ge4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4_single_factor_extract' depends on axioms: [propext, Quot.sound]
+'LowCharRank.s4_two_gen_equivariance' does not depend on any axioms
+'LowCharRank.s4_zero_of_lt4' depends on axioms: [propext, Quot.sound]
+'LowCharRank.single_bit_quarter_collapse' depends on axioms: [propext, Quot.sound]
+'LowCharRank.symPair' depends on axioms: [propext, Quot.sound]
+'LowCharRank.symS1' does not depend on any axioms
+'LowCharRank.symS2' does not depend on any axioms
+'LowCharRank.symS4' does not depend on any axioms
+'LowCharRank.sym_pairing_diag_eval_f2' depends on axioms: [propext, Quot.sound]
+'LowCharRank.twoHamWeight' depends on axioms: [propext, Quot.sound]
+ENV_SWEEP_PASS: total_declarations=2364, public_listed=788 (534 theorems, 254 defs/types), disallowed=0, axioms_used=[Quot.sound, propext]

@@ -1,0 +1,118 @@
+\section{Linear Non-Classical Cubic Strength--Bias in Characteristics Two and Three}\label{sec:nonclass_cubics}
+
+We prove Theorem~\ref{thm:main_nonclass}\textup{(i)} together with explicit algebraic decompositions in both $\FF_2$ and $\FF_3$.
+A key ingredient used throughout Sections~\ref{sec:nonclass_cubics} and~\ref{sec:nonclass_quartics} is the binary telescoping lift and its universal zero-carry-leakage property.
+
+\subsection{Binary telescoping and zero carry leakage}\label{subsec:telescoping}
+
+\begin{lemma}[Binary telescoping and zero carry leakage]\label{lem:telescoping}
+Let $V = \FF_2^n$, let $P \in \Poly_{\le d}(V \to \TT)$, and let $U \le V$ be a subspace of codimension $k$.
+Choose a linear projection $\pi \colon V \to U$ with $\pi|_U = \mathrm{id}_U$, complementary basis vectors $v_1, \dots, v_k$, and linear functionals $\ell_1, \dots, \ell_k \in V^*$ such that $x = \pi x + \sum_{i=1}^k \ell_i(x) v_i$.
+Setting $L_i x = \pi x + \sum_{j < i} \ell_j(x) v_j$, we have the exact identity in $\TT$:
+\begin{equation}\label{eq:telescoping}
+P(x) = P(\pi x) + \sum_{i=1}^k \iota(\ell_i(x))\, (\Delta_{v_i} P)(L_i x).
+\end{equation}
+Moreover, for every $\ell \in V^*$ and every $g \in \Poly_{\le d-1}(V \to \TT)$ with $2^d g(0) = 0$ in $\TT$, the lifted product $x \mapsto \iota(\ell(x)) g(x)$ lies in $\Poly_{\le d}(V \to \TT)$.
+\end{lemma}
+
+\begin{proof}
+For each $i$, $L_{i+1} x = L_i x + \ell_i(x) v_i$, so $P(L_{i+1} x) - P(L_i x) = \iota(\ell_i(x))\,(\Delta_{v_i} P)(L_i x)$ in $\TT$ (both sides vanish when $\ell_i(x) = 0$ and equal $(\Delta_{v_i} P)(L_i x)$ when $\ell_i(x) = 1$).
+Summing over $i = 1, \dots, k$ with $L_1 x = \pi x$ and $L_{k+1} x = x$ gives \eqref{eq:telescoping}.
+
+For the degree bound, induct on $d \ge 1$.
+At $d = 1$, $g$ is a constant of order dividing $2$, so $\iota(\ell) g \in \Poly_{\le 1}$.
+For $d \ge 2$ and any shift $h \in V$, direct evaluation in $\TT$ gives
+\[
+\Delta_h\bigl(\iota(\ell) g\bigr)(x) =
+\begin{cases}
+\iota(\ell(x))\, (\Delta_h g)(x) & \text{if } \ell(h) = 0,\\
+g(x + h) - \iota(\ell(x))\bigl((\Delta_h g)(x) + 2 g(x)\bigr) & \text{if } \ell(h) = 1.
+\end{cases}
+\]
+Here $\Delta_h g \in \Poly_{\le d-2}(V \to \TT)$.
+By \eqref{eq:delta2_p2}, for all $h_1, \dots, h_{d-1}$,
+\[
+\Delta_{h_1}\cdots\Delta_{h_{d-1}}(2g) = -\Delta_{h_1}^2 \Delta_{h_2}\cdots\Delta_{h_{d-1}} g = 0,
+\]
+so $2g \in \Poly_{\le d-2}(V \to \TT)$ as well.
+By \eqref{eq:delta2_p2} iterated $d - 1$ times, $2^{d-1} \Delta_h g = (-1)^{d-1} \Delta_h^d g = 0$ identically (since $g \in \Poly_{\le d-1}$), so $2^{d-1}(\Delta_h g)(0) = 0$, while $2^{d-1} \cdot 2 g(0) = 2^d g(0) = 0$.
+The induction hypothesis therefore gives $\Delta_h(\iota(\ell) g) \in \Poly_{\le d-1}(V \to \TT)$ for every $h \in V$, hence $\iota(\ell) g \in \Poly_{\le d}(V \to \TT)$.
+\end{proof}
+
+Lemma~\ref{lem:telescoping} eliminates the carry-leakage pitfall noted in Section~\ref{sec:prelim}.
+Whereas lifting a Boolean XOR $\iota(u \oplus v)/4$ can leak into degree $6$, every individual binary telescoping summand $\iota(\ell_i(x))(\Delta_{v_i} P)(L_i x)$ remains strictly inside $\Poly_{\le d}(V \to \TT)$.
+
+\subsection{Binary non-classical cubics (\texorpdfstring{$d = 3, p = 2$}{d = 3, p = 2})}\label{subsec:binary_cubics}
+
+Let $P \in \Poly_{\le 3}(\FF_2^n \to \frac{1}{8}\ZZ/\ZZ)$ with normalized form \eqref{eq:tz_normal_p2}:
+\[
+P(x) = \frac{1}{8}\sum_i a_i \iota(x_i) + \frac{1}{4}\sum_{i<j} b_{ij} \iota(x_i)\iota(x_j) + \frac{1}{2}\sum_{i<j<k} c_{ijk} \iota(x_i)\iota(x_j)\iota(x_k) \pmod 1.
+\]
+Its top derivative $T_P \colon (\FF_2^n)^3 \to \FF_2$ satisfies $T_P(e_i, e_i, e_i) = a_i \bmod 2$, $T_P(e_i, e_i, e_j) = T_P(e_i, e_j, e_j) = b_{ij} \bmod 2$, and $T_P(e_i, e_j, e_k) = c_{ijk}$ for distinct $i, j, k$.
+In particular, $T_P(a, a, b) = T_P(a, b, b)$ for all $a, b \in \FF_2^n$ (both arise from $-2\Delta_a \Delta_b P$).
+
+\begin{theorem}[Binary non-classical cubic strength--bias and Albert reduction]\label{thm:d3_p2}
+Let $P \in \Poly_{\le 3}(\FF_2^n \to \frac{1}{8}\ZZ/\ZZ)$ with top derivative $T_P$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The functional and algebraic-atom ranks obey the linear equivalences
+\begin{equation}\label{eq:d3_p2_func}
+\frac{1}{4}\,\ar(T_P) \le R_3(P) \le 2\tau(T_P) + 1 \le 6\,\ar(T_P) + 1 \le 24\,b(P) + 1,
+\end{equation}
+and directly from binary telescoping,
+\begin{equation}\label{eq:d3_p2_atom_tight}
+R_3^{\mathrm{atom}}(P) \le \tau(T_P) \le 3\,\ar(T_P) \le 12\,b(P).
+\end{equation}
+\item Define the symmetric bilinear form $M_P(a, b) = T_P(a, a, b)$ on $\FF_2^n$.
+Then $\rank_{\FF_2}(M_P) \le \sr(T_P)$, and subtracting at most $\rank_{\FF_2}(M_P)$ rank-$1$ non-classical atoms (each $\frac{1}{8}\iota(\ell)$ or $\frac{1}{4}\iota(u)\iota(v)$) yields a classical cubic $\frac{1}{2} C_{\mathrm{res}} \pmod{\Poly_{\le 2}}$ with $\sr(T_{C_{\mathrm{res}}}) \le 2\sr(T_P)$ and classical quadratization width $\qwlin(C_{\mathrm{res}}) \le 2\sr(T_P) \le 6\,\ar(T_P)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For \textup{(i)}, choose $U \le \FF_2^n$ of codimension $k = \tau(T_P)$ with $T_P|_{U^3} = 0$.
+Applying Lemma~\ref{lem:telescoping}, $P \circ \pi \in \Poly_{\le 2}$ (since its third derivative vanishes) and every $\Delta_{v_i} P \circ L_i \in \Poly_{\le 2}$, so \eqref{eq:telescoping} expresses $P$ as a function of $2k + 1$ polynomials in $\Poly_{\le 2}$ and simultaneously as a sum of $k$ two-factor degree-$3$ atoms $\iota(\ell_i)(\Delta_{v_i} P \circ L_i)$ modulo $\Poly_{\le 2}$.
+Thus $R_3(P) \le 2\tau(T_P) + 1 \le 2\sr(T_P) + 1 \le 6\,\ar(T_P) + 1 \le 24\,b(P) + 1$ and $R_3^{\mathrm{atom}}(P) \le \tau(T_P) \le \sr(T_P) \le 3\,\ar(T_P) \le 12\,b(P)$ by Theorem~\ref{thm:main_trilinear} and Lemma~\ref{lem:sharp_bias}\textup{(i)}.
+The lower bound $\frac{1}{4}\ar(T_P) \le R_3(P)$ follows from Lemma~\ref{lem:sharp_bias}\textup{(ii)} with $d = 3$ and $h = 2$ (normalized binary quadratics lie in $\frac{1}{4}\ZZ/\ZZ$).
+
+For \textup{(ii)}, write a minimal slice-rank decomposition $T_P(a, b, c) = \sum_{i=1}^{r_1} u_i(a) A_i(b, c) + \sum_{j=1}^{r_2} v_j(b) B_j(a, c) + \sum_{k=1}^{r_3} w_k(c) C_k(a, b)$ with $r_1 + r_2 + r_3 = \sr(T_P)$.
+Because $T_P$ is symmetric over $\FF_2$, the map $M_P(a, c) = T_P(a, a, c)$ is bilinear ($T_P(a+b, a+b, c) = T_P(a,a,c) + T_P(b,b,c) + 2T_P(a,b,c) = M_P(a,c) + M_P(b,c)$).
+On $U = \bigcap_i \ker u_i \cap \bigcap_j \ker v_j$ of codimension at most $r_1 + r_2$, we have $M_P(a, c) = \sum_{k=1}^{r_3} C_k(a, a) w_k(c)$, so the linear map $a \mapsto M_P(a, \cdot)$ restricted to $U$ takes values inside $\operatorname{span}\{w_1, \dots, w_{r_3}\}$, giving $\rank(M_P|_{U \times \FF_2^n}) \le r_3$ and hence $\rank_{\FF_2}(M_P) \le r_1 + r_2 + r_3 = \sr(T_P)$.
+By Albert's canonical form for symmetric bilinear forms over $\FF_2$, $M_P$ is a sum of at most $\rank_{\FF_2}(M_P)$ rank-$1$ symmetric forms $\ell_i(a)\ell_i(b)$ (when $M_P$ is non-alternating, realized by $\frac{1}{8}\iota(\ell_i)$ with $\sr(\Delta^3(\frac{1}{8}\iota(\ell_i))) = 1$) or at most $\frac{1}{2}\rank_{\FF_2}(M_P)$ alternating pairs $u_j(a)v_j(b) + u_j(b)v_j(a)$ (realized by $\frac{1}{4}\iota(u_j)\iota(v_j)$ with $\sr(\Delta^3(\frac{1}{4}\iota(u_j)\iota(v_j))) \le 2$).
+Subtracting these atoms eliminates $M_P$ identically, leaving a residual $P_{\mathrm{res}}$ with $M_{P_{\mathrm{res}}} = 0$, hence pure classical $\frac{1}{2} C_{\mathrm{res}}$ modulo $\Poly_{\le 2}$, with $\qwlin(C_{\mathrm{res}}) \le \sr(T_{C_{\mathrm{res}}}) \le \sr(T_P) + \rank_{\FF_2}(M_P) \le 2\sr(T_P) \le 6\,\ar(T_P)$.
+\end{proof}
+
+\subsection{Ternary non-classical cubics (\texorpdfstring{$d = 3, p = 3$}{d = 3, p = 3})}\label{subsec:ternary_cubics}
+
+\begin{theorem}[Ternary non-classical cubic strength--bias and one-atom elimination]\label{thm:d3_p3}
+Let $P \in \Poly_{\le 3}(\FF_3^n \to \TT)$ with $P(0) = 0$ and top derivative $T_P \colon (\FF_3^n)^3 \to \FF_3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The map $L_P(a) = -T_P(a, a, a)$ is a linear form on $\FF_3^n$, and $P - \frac{1}{9}\iota(L_P)$ is a classical cubic $\frac{1}{3}\iota(C)$ with $C \in \FF_3[x_1, \dots, x_n]$ of reduced degree at most $3$.
+\item Every isotropic subspace $U \le \FF_3^n$ for $T_P$ satisfies $U \subseteq \ker L_P$, and
+\begin{equation}\label{eq:d3_p3_bounds}
+\frac{1}{2}\,\ar(T_P) \le R_3(P) \le 2\tau(T_P) + 1 \le 6\,\ar(T_P) + 1 \le 24\,b(P) + 1,
+\end{equation}
+where all lower-degree factors may be chosen classical, and $R_3^{\mathrm{atom}}(P) \le \tau(T_P) + 1 \le 3\,\ar(T_P) + 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For \textup{(i)}, apply \eqref{eq:delta3_p3}.
+Since $\Delta_k \Delta_h^3 P = 0$, we obtain $3\Delta_k \Delta_h P = 0$ in $\TT$ for all $h, k \in \FF_3^n$.
+Hence $3P$ is affine-linear in $\frac{1}{3}\ZZ/\ZZ$.
+Since $P(0) = 0$, there is a unique linear form $L_P \colon \FF_3^n \to \FF_3$ with $3P = \frac{1}{3}\iota(L_P) \pmod 1$.
+Moreover, $\Delta_a^3 P(0) = -3\Delta_a P(a) = -\frac{1}{3}\iota(L_P(a))$ by \eqref{eq:delta3_p3}, so $L_P(a) = -T_P(a, a, a)$.
+Because $\Delta_h^4(\iota(t)/9) = 0$ on $\FF_3$ (directly verified on $t \in \{0, 1, 2\}$), pulling back by $L_P$ gives $P_0 = \frac{1}{9}\iota(L_P) \in \Poly_{\le 3}(\FF_3^n \to \TT)$ with $3(P - P_0) = 0$ in $\TT$, so $P - P_0 = \frac{1}{3}\iota(C)$ for a classical cubic $C$ of reduced degree at most $3$ (each coordinate exponent in $\{0, 1, 2\}$).
+
+For \textup{(ii)}, if $U \le \FF_3^n$ satisfies $T_P|_{U^3} = 0$, then for every $u \in U$ we have $L_P(u) = -T_P(u, u, u) = 0$, so $U \subseteq \ker L_P$.
+Choose linear coordinates $\ell_1, \dots, \ell_k$ ($k = \tau(T_P)$) vanishing on $U$.
+Since $P_0|_U = 0$, the third derivative of $C|_U$ vanishes identically.
+In reduced degree at most $3$ over $\FF_3$, every individual variable exponent is at most $2 < 3$, so its factorial is invertible in $\FF_3$.
+Hence repeated coordinate differences detect every degree-$3$ monomial of $C|_U$, forcing $\deg(C|_U) \le 2$.
+Grouping every cubic monomial of $C$ by its first complementary coordinate $\ell_i$ gives $C = C_{\le 2} + \sum_{i=1}^k \ell_i Q_i$ with $\deg Q_i \le 2$.
+Since $L_P \in \operatorname{span}(\ell_1, \dots, \ell_k)$, $P = \frac{1}{9}\iota(L_P) + \frac{1}{3}\iota(C_{\le 2} + \sum_{i=1}^k \ell_i Q_i)$ is determined by the $2k + 1$ classical factors $\ell_1, \dots, \ell_k, Q_1, \dots, Q_k, C_{\le 2}$ and uses at most $k + 1$ atoms.
+Combining with Theorem~\ref{thm:main_trilinear} and Lemma~\ref{lem:sharp_bias} (with $h = 1$ since the lower-degree factors are classical) proves \eqref{eq:d3_p3_bounds}.
+\end{proof}
+
+\begin{remark}[Diagonal-zero ternary obstruction]\label{rem:ternary_adv}
+On $\FF_3^2$, the classical cubic $P(x, y) = \frac{1}{3}\iota(x^2 y)$ satisfies $T_P(h, h, h) = 0$ identically (so $L_P = 0$) yet $T_P(e_1, e_1, e_2) = 2 \neq 0$, with contraction-rank histogram $(0:1,\, 1:2,\, 2:6)$, $\bias(T_P) = 7/27$, ordinary bias $1/3$, and $R_3(P) = 2$.
+Any diagonal-only polarization method vanishes on $x^2 y$, whereas Theorem~\ref{thm:d3_p3} retains the full $3$-tensor $T_P$.
+\end{remark}

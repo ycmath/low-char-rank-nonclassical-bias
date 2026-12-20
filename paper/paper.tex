@@ -1,0 +1,164 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1.05in,headheight=14pt]{geometry}
+\usepackage{mathtools,amsthm}
+\usepackage{newtxtext,newtxmath}
+\PassOptionsToPackage{nopatch=footnote}{microtype}
+\usepackage[final,expansion=alltext,protrusion=true]{microtype}
+\linespread{1.06}
+
+\usepackage{booktabs,array,enumitem,caption,needspace,longtable}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlist[enumerate]{beginpenalty=10000}
+\setlist[itemize]{beginpenalty=10000}
+\usepackage{tabularx,placeins}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{
+  arrows.meta,positioning,calc,matrix,
+  backgrounds,fit,decorations.pathreplacing
+}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Sharp Trilinear Slice Rank, Explicit Quartic Partition Rank, and Linear Non-Classical Strength-Bias in Low Characteristic},
+  pdfauthor={Won Chul Yang},
+  pdfsubject={Dual-Rail Carrier Program, Companion Release},
+  pdfkeywords={slice rank, partition rank, analytic rank, non-classical polynomials, low characteristic, higher-order Fourier analysis, collision defect},
+  bookmarksnumbered=true,
+  pdfdisplaydoctitle=true
+}
+
+\urlstyle{same}
+\DeclareUrlCommand\id{%
+  \def\UrlFont{\ttfamily}%
+  \def\UrlBreaks{\do\_\do\/\do\.}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+\newcommand{\repo}[1]{\url{https://github.com/ycmath/#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{fact}{Fact}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\ar}{ar}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\CR}{cr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\cover}{cover}
+\DeclareMathOperator{\bias}{bias}
+\DeclareMathOperator{\qwlin}{qw_{lin}}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\RM}{RM}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Poly}{Poly}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\EE}{\mathbb{E}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.16}
+
+\addtolength{\oddsidemargin}{2.5pt}
+\addtolength{\evensidemargin}{2.5pt}
+\addtolength{\textwidth}{-5pt}
+\addtolength{\textheight}{-4.5pt}
+
+\renewcommand{\topfraction}{.92}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.82}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\definecolor{inkblue}{HTML}{29485D}
+\definecolor{inkteal}{HTML}{256460}
+\definecolor{inkochre}{HTML}{82552E}
+
+\tikzset{
+  flow/.style={
+    -{Stealth[length=2mm,width=1.5mm]},
+    draw=inkblue,line width=.7pt},
+  flowdash/.style={
+    -{Stealth[length=2mm,width=1.5mm]},
+    draw=inkochre,line width=.7pt,densely dashed},
+  flowdbl/.style={
+    -{Stealth[length=2.2mm,width=1.7mm]},
+    draw=inkteal,line width=.6pt,double,double distance=1.6pt},
+  frame/.style={
+    draw=inkblue!75,fill=inkblue!4,
+    line width=.55pt,rounded corners=1.4pt},
+  native/.style={
+    draw=inkteal!85,fill=inkteal!6,
+    line width=.55pt,rounded corners=1.4pt},
+  warn/.style={
+    draw=inkochre!85,fill=inkochre!7,
+    line width=.55pt,rounded corners=1.4pt},
+  paneltitle/.style={
+    font=\sffamily\small\bfseries,text=inkblue},
+  annotation/.style={
+    font=\sffamily\small,align=center},
+  cell/.style={
+    align=center,inner xsep=5pt,inner ysep=5pt}
+}
+
+\begin{document}
+
+\input{sections/00_title_abstract}
+\input{sections/01_introduction}
+\input{sections/02_preliminaries}
+\input{sections/03_trilinear_bound}
+\input{sections/04_alternating_and_small_format}
+\input{sections/05_order_four_tensor}
+\input{sections/06_nonclassical_cubics}
+\input{sections/07_nonclassical_quartics}
+\input{sections/08_weyl_spectral_bridge}
+\input{sections/09_scope_open}
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/A_artifact_map}
+
+\end{document}

@@ -1,0 +1,9 @@
+import LowCharRank.FinFieldCore
+import LowCharRank.MatrixCoverAvg
+import LowCharRank.SliceAnalytic3
+import LowCharRank.Sharp3x3x3
+import LowCharRank.WeylDefectBridge
+import LowCharRank.Order4Schur
+import LowCharRank.F16Descent
+import LowCharRank.NonClassicalPoly
+import LowCharRank.QuarticIntegration

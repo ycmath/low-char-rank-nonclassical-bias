@@ -1,0 +1,47 @@
+=== [1] BINARY CUBIC COLLISION-DEFECT BRIDGE (20 ORBITS + GOLAY g_22 + G_24: 4,888 DERIVS) ===
+  O_3.1     (n= 3,    8 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==        11/32 | tighter: AR/2
+  O_4.1     (n= 4,   16 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==        11/32 | tighter: AR/2
+  O_5.1     (n= 5,   32 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==        11/32 | tighter: AR/2
+  O_5.2     (n= 5,   32 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       23/128 | tighter: AR/2
+  O_6.1     (n= 6,   64 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==        11/32 | tighter: AR/2
+  O_6.2     (n= 6,   64 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       23/128 | tighter: AR/2
+  O_6.3     (n= 6,   64 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==      79/1024 | tighter: AR/2
+  O_6.4     (n= 6,   64 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==     121/1024 | tighter: AR/2
+  O_6.5     (n= 6,   64 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       25/256 | tighter: AR/2
+  O_7.1     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==        11/32 | tighter: AR/2
+  O_7.2     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       71/512 | tighter: max_rk/4
+  O_7.3     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       23/128 | tighter: AR/2
+  O_7.4     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==      79/1024 | tighter: AR/2
+  O_7.5     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==     121/1024 | tighter: AR/2
+  O_7.6     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       25/256 | tighter: AR/2
+  O_7.7     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       29/512 | tighter: AR/2
+  O_7.8     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==      37/1024 | tighter: AR/2
+  O_7.9     (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==      79/1024 | tighter: AR/2
+  O_7.10    (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==      95/2048 | tighter: AR/2
+  O_7.11    (n= 7,  128 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==       29/512 | tighter: AR/2
+  Golay_g22 (n=10, 1024 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==     107/8192 | tighter: AR/2
+  Golay_G24 (n=11, 2048 derivs): 2^(-AR) == E_h[(1+Delta_min/N^3)^(-2)] ==  1807/262144 | tighter: AR/2
+  TOTAL BINARY CUBIC DERIVATIVES VERIFIED EXACT: 4888/4,888 [PASS]
+
+=== [2] FULL-4-DEPTH QUARTIC (8/8, n=4) & TERNARY CUBIC DERIVATIVE SPECTRAL BRIDGE ===
+  Quartic cl_S4       (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 197/512 [EXACT PASS]
+  Quartic d3_hw       (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 2401/4096 [EXACT PASS]
+  Quartic d2_S2       (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 1261/4096 [EXACT PASS]
+  Quartic d1_S3       (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 197/512 [EXACT PASS]
+  Quartic all4_sym    (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 7/8 [EXACT PASS]
+  Quartic all4_asymA  (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 1351/4096 [EXACT PASS]
+  Quartic all4_asymB  (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 1225/4096 [EXACT PASS]
+  Quartic all4_asymC  (n=4, 256 derivs): 2^(-a(T_P)) == E[A(Delta^2 P)^(-2)] == 343/1024 [EXACT PASS]
+  Ternary p3_(1/9)|x|   (n=3, 27 derivs): 3^(-a_3(T_P)) == E_h[A(Delta_h P)^(-2)] == 125/729 [EXACT PASS]
+  Ternary p3_cl_x0x1x2  (n=3, 27 derivs): 3^(-a_3(T_P)) == E_h[A(Delta_h P)^(-2)] == 89/729 [EXACT PASS]
+  Ternary p3_cyc_x2y    (n=3, 27 derivs): 3^(-a_3(T_P)) == E_h[A(Delta_h P)^(-2)] == 1/9 [EXACT PASS]
+
+=== [3] TWO EXACT SEPARATION WITNESSES: t(y+Q_m(x))/2 & x.y + C(x) ===
+  Sep I  m=1 (n=4): M(f)=1/2, A(f)=3 = 1+2^1, Delta_min=8192, qw_lin=1, SR=3, R_3=1 [PASS]
+  Sep I  m=2 (n=6): M(f)=1/2, A(f)=5 = 1+2^2, Delta_min=1048576, qw_lin=1, SR=3, R_3=1 [PASS]
+  Sep I  m=3 (n=8): M(f)=1/2, A(f)=9 = 1+2^3, Delta_min=134217728, qw_lin=1, SR=3, R_3=1 [PASS]
+  Sep II m=3 (n=6): identical flat |hat| = 1/8 (A=8, M=1/8), beta(T_0)=1 vs beta(T_C)=11/32 [PASS]
+  Sep II m=4 (n=8): identical flat |hat| = 1/16 (A=16, M=1/16), beta(T_0)=1 vs beta(T_C)=11/32 [PASS]
+
+FACT6_JSON: {"binary_cubic_collision_defect_bridge": {"cubics_verified": 22, "records": [{"A_C": "5/2", "bias_T": "11/32", "bridge_exact": true, "derivatives": 8, "max_rk": 2, "n": 3, "name": "O_3.1", "tighter_orig_bound": "AR/2"}, {"A_C": "5/2", "bias_T": "11/32", "bridge_exact": true, "derivatives": 16, "max_rk": 2, "n": 4, "name": "O_4.1", "tighter_orig_bound": "AR/2"}, {"A_C": "5/2", "bias_T": "11/32", "bridge_exact": true, "derivatives": 32, "max_rk": 2, "n": 5, "name": "O_5.1", "tighter_orig_bound": "AR/2"}, {"A_C": "19/4", "bias_T": "23/128", "bridge_exact": true, "derivatives": 32, "max_rk": 4, "n": 5, "name": "O_5.2", "tighter_orig_bound": "AR/2"}, {"A_C": "5/2", "bias_T": "11/32", "bridge_exact": true, "derivatives": 64, "max_rk": 2, "n": 6, "name": "O_6.1", "tighter_orig_bound": "AR/2"}, {"A_C": "19/4", "bias_T": "23/128", "bridge_exact": true, "derivatives": 64, "max_rk": 4, "n": 6, "name": "O_6.2", "tighter_orig_bound": "AR/2"}, {"A_C": "53/8", "bias_T": "79/1024", "bridge_exact": true, "derivatives": 64, "max_rk": 4, "n": 6, "name": "O_6.3", "tighter_orig_bound": "AR/2"}, {"A_C": "25/4", "bias_T": "121/1024", "bridge_exact": true, "derivatives": 64, "max_rk": 4, "n": 6, "name": "O_6.4", "tighter_orig_bound": "AR/2"}, {"A_C": "11/2", "bias_T": "25/256", "bridge_exact": true, "derivatives": 64, "max_rk": 4, "n": 6, "name": "O_6.5", "tighter_orig_bound": "AR/2"}, {"A_C": "5/2", "bias_T": "11/32", "bridge_exact": true, "derivatives": 128, "max_rk": 2, "n": 7, "name": "O_7.1", "tighter_orig_bound": "AR/2"}, {"A_C": "71/8", "bias_T": "71/512", "bridge_exact": true, "derivatives": 128, "max_rk": 6, "n": 7, "name": "O_7.2", "tighter_orig_bound": "max_rk/4"}, {"A_C": "19/4", "bias_T": "23/128", "bridge_exact": true, "derivatives": 128, "max_rk": 4, "n": 7, "name": "O_7.3", "tighter_orig_bound": "AR/2"}, {"A_C": "53/8", "bias_T": "79/1024", "bridge_exact": true, "derivatives": 128, "max_rk": 4, "n": 7, "name": "O_7.4", "tighter_orig_bound": "AR/2"}, {"A_C": "25/4", "bias_T": "121/1024", "bridge_exact": true, "derivatives": 128, "max_rk": 4, "n": 7, "name": "O_7.5", "tighter_orig_bound": "AR/2"}, {"A_C": "11/2", "bias_T": "25/256", "bridge_exact": true, "derivatives": 128, "max_rk": 4, "n": 7, "name": "O_7.6", "tighter_orig_bound": "AR/2"}, {"A_C": "19/2", "bias_T": "29/512", "bridge_exact": true, "derivatives": 128, "max_rk": 6, "n": 7, "name": "O_7.7", "tighter_orig_bound": "AR/2"}, {"A_C": "35/4", "bias_T": "37/1024", "bridge_exact": true, "derivatives": 128, "max_rk": 6, "n": 7, "name": "O_7.8", "tighter_orig_bound": "AR/2"}, {"A_C": "8/1", "bias_T": "79/1024", "bridge_exact": true, "derivatives": 128, "max_rk": 6, "n": 7, "name": "O_7.9", "tighter_orig_bound": "AR/2"}, {"A_C": "35/4", "bias_T": "95/2048", "bridge_exact": true, "derivatives": 128, "max_rk": 6, "n": 7, "name": "O_7.10", "tighter_orig_bound": "AR/2"}, {"A_C": "65/8", "bias_T": "29/512", "bridge_exact": true, "derivatives": 128, "max_rk": 6, "n": 7, "name": "O_7.11", "tighter_orig_bound": "AR/2"}, {"A_C": "815/32", "bias_T": "107/8192", "bridge_exact": true, "derivatives": 1024, "max_rk": 8, "n": 10, "name": "Golay_g22", "tighter_orig_bound": "AR/2"}, {"A_C": "467/16", "bias_T": "1807/262144", "bridge_exact": true, "derivatives": 2048, "max_rk": 10, "n": 11, "name": "Golay_G24", "tighter_orig_bound": "AR/2"}], "total_derivatives_verified": 4888}, "quartic_and_ternary_derivative_bridge": {"quartic_n4_cases": 8, "quartic_n4_records": [{"beta_T4": "197/512", "bridge_exact": true, "derivatives_checked": 256, "name": "cl_S4"}, {"beta_T4": "2401/4096", "bridge_exact": true, "derivatives_checked": 256, "name": "d3_hw"}, {"beta_T4": "1261/4096", "bridge_exact": true, "derivatives_checked": 256, "name": "d2_S2"}, {"beta_T4": "197/512", "bridge_exact": true, "derivatives_checked": 256, "name": "d1_S3"}, {"beta_T4": "7/8", "bridge_exact": true, "derivatives_checked": 256, "name": "all4_sym"}, {"beta_T4": "1351/4096", "bridge_exact": true, "derivatives_checked": 256, "name": "all4_asymA"}, {"beta_T4": "1225/4096", "bridge_exact": true, "derivatives_checked": 256, "name": "all4_asymB"}, {"beta_T4": "343/1024", "bridge_exact": true, "derivatives_checked": 256, "name": "all4_asymC"}], "ternary_n3_cases": 3, "ternary_n3_records": [{"beta_T3": "125/729", "bridge_exact": true, "name": "p3_(1/9)|x|"}, {"beta_T3": "89/729", "bridge_exact": true, "name": "p3_cl_x0x1x2"}, {"beta_T3": "1/9", "bridge_exact": true, "name": "p3_cyc_x2y"}]}, "separation_witnesses": {"separation_II_xy_plus_C": [{"beta_T_cubic": "11/32", "beta_T_zero": "1/1", "common_A": "8/1", "common_M": "1/8", "identical_fourier_magnitudes": true, "m": 3, "n": 6}, {"beta_T_cubic": "11/32", "beta_T_zero": "1/1", "common_A": "16/1", "common_M": "1/16", "identical_fourier_magnitudes": true, "m": 4, "n": 8}], "separation_I_t_y_plus_Qm": [{"A_f": "3/1", "M_f": "1/2", "delta_min": 8192, "m": 1, "n": 4, "qw_lin": 1, "single_nonclassical_factor_R3": 1, "sr_T": 3}, {"A_f": "5/1", "M_f": "1/2", "delta_min": 1048576, "m": 2, "n": 6, "qw_lin": 1, "single_nonclassical_factor_R3": 1, "sr_T": 3}, {"A_f": "9/1", "M_f": "1/2", "delta_min": 134217728, "m": 3, "n": 8, "qw_lin": 1, "single_nonclassical_factor_R3": 1, "sr_T": 3}]}}
+VERIFY_WEYL_DEFECT_BRIDGE: PASS

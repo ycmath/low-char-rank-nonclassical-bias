@@ -1,0 +1,133 @@
+\section{Introduction}\label{sec:intro}
+
+The relation between algebraic structure and exponential-sum bias for multilinear forms and polynomial phases over finite fields is a central topic in additive combinatorics, arithmetic geometry, and algebraic complexity~\cite{GowersWolf2011,GreenTao2009,KaufmanLovett2008,Lovett2019}.
+For a $d$-linear form $T \colon V_1 \times \cdots \times V_d \to \FF_q$, algebraic structure is measured by its partition rank $\pr(T)$ (which coincides with Tao's slice rank $\sr(T)$ at $d = 3$), while quasirandomness is measured by its analytic rank $\ar(T) = -\log_q \bias(T)$.
+Lovett~\cite{Lovett2019} and Kazhdan and Ziegler~\cite{KazhdanZiegler2018} showed that $\ar(T) \le \pr(T)$ universally.
+Bounding $\pr(T)$ from above in terms of $\ar(T)$ progressed from Ackermann-type bounds~\cite{GreenTao2009,KaufmanLovett2008,BhowmickLovett2015,BhowmickLovett2022} to polynomial bounds~\cite{Milicevic2019,Janzer2020}, linear bounds for $d = 3$ via geometric invariant theory~\cite{AdiprasitoKazhdanZiegler2021,CohenMoshkovitz2022,Derksen2022} and for general $d$ over large fields~\cite{CohenMoshkovitz2023}, quasi-linear bounds over every finite field~\cite{MoshkovitzZhu2024}, elementary trilinear bounds~\cite{Lampert2025,MoshkovitzZhu2026}, determinant partition-rank lower bounds~\cite{LampertMoshkovitz2025}, and uniform linear equivalence $\pr(T) \le C_d\,\ar(T)$ over all finite fields~\cite{ChenYe2026}.
+
+Despite this rapid progress, four sharp mathematical boundaries remained open as of December 2026.
+First, for $d = 3$, geometric proofs via Derksen's $G$-stable rank~\cite{Derksen2022} either exclude $\FF_2$~\cite{CohenMoshkovitz2022} or require $\operatorname{char}(\FF) \ge 3$ and $q > 3$~\cite{AdiprasitoKazhdanZiegler2021}, while elementary proofs yielded $\sr(T) \le 5\,\ar(T) + 4\log_q(\ar(T)+1) + 29$~\cite{Lampert2025} and $\sr(T) \le (3 + 2/(q-1))\,\ar(T)$~\cite{MoshkovitzZhu2026}, leaving constant $5$ on $\FF_2$, constant $4$ on $\FF_3$, and strict excess above $3$ on every finite field.
+Second, for $d = 4$ over $\FF_2$, the uniform linear constant $C_4$ of~\cite{ChenYe2026} depends on Mili\'cevi\'c's dense multilinear variety theorem and field-extension stability, yielding an inexplicit constant.
+Third, when the polynomial degree satisfies $d \ge p$, diagonal recovery from polarization vanishes modulo $p$ ($p \mid d!$), so multilinear rank bounds do not translate back to classical polynomial strength~\cite{GreenTao2009,LovettMeshulamSamorodnitsky2011}.
+The polynomial $U^4(\FF_p^n)$ inverse theorem of Green and Peluse~\cite{GreenPeluse2026} improves Mili\'cevi\'c's quasipolynomial $U^4(\FF_p^n)$ bound~\cite{Milicevic2024U4} and Tidor's triple-exponential low-characteristic $U^4$ bound~\cite{Tidor2022} and covers $p = 2, 3$ for cubic correlation, whereas quantitative $U^5(\FF_2^n)$ bounds remain tower-type~\cite{Milicevic2024}, quasipolynomial $U^k$ bounds require $p \ge k$~\cite{Milicevic2026}, and the best prior bias-to-rank bounds for binary degree-$4$ polynomials remained exponential $2^{O(s)}$ for classical product strength~\cite{HaramatyShpilka2010} and Ackermann-type or ineffective for non-classical functional rank~\cite{TaoZiegler2012,BhowmickLovett2015}.
+Fourth, in dual-rail operator holography~\cite{Yang16,Yang19,Yang23}, exact minimal-rank collision defect is governed by the normalized Fourier $\ell^1$ mass $A(f) = \|\widehat{f}\|_1$, whose exact relation to analytic rank had remained unestablished beyond Parseval lower bounds.
+
+\subsection{Main results}\label{subsec:main_results}
+
+We resolve all four boundaries with completely elementary, explicit, and self-contained proofs.
+
+\begin{theorem}[Universal trilinear slice-rank bound]\label{thm:main_trilinear}
+Let $\FF_q$ be any finite field, let $A, B, C$ be finite-dimensional $\FF_q$-vector spaces, and let $T \colon A \times B \times C \to \FF_q$ be a trilinear form with zero-fiber set $Z = \{(a,b) \in A \times B : T(a,b,\cdot) = 0\}$.
+Then
+\begin{equation}\label{eq:main_trilinear_nat}
+|Z|^3 \, q^{\sr(T)} \le (|A|\,|B|)^3,
+\end{equation}
+and consequently $\sr(T) \le 3\,\ar(T)$, with strict inequality whenever $T \neq 0$.
+Moreover, for every $3 \times 3 \times 3$ tensor $T$ over $\FF_q$ with $\sr(T) = 3$,
+\begin{equation}\label{eq:main_3x3x3}
+\bias(T) \le \max\left\{\left(\frac{2q-1}{q^2}\right)^3,\; \frac{q^3 + q^2 - 1}{q^5}\right\},
+\end{equation}
+with both regimes attained by diagonal and alternating volume tensors.
+\end{theorem}
+
+Theorem~\ref{thm:main_trilinear} answers Lampert's question~\cite{Lampert2025} with zero additive or logarithmic error and strictly improves Moshkovitz and Zhu's bound $(3 + 2/(q-1))\,\ar(T)$~\cite{MoshkovitzZhu2026} over every finite field $\FF_q$.
+The engine is Theorem~\ref{thm:matrix_cover}, which proves $|\mathcal{M}|\cover(\mathcal{M}) \le 2\sum_{A \in \mathcal{M}} \rank(A)$ directly for every linear matrix subspace $\mathcal{M}$ over $\FF_q$.
+In Section~\ref{sec:alt_small}, we complement Theorem~\ref{thm:main_trilinear} with a symmetric flag lower bound (Proposition~\ref{prop:sym_flag}), the tripartite identity $\sr(S) = 3\tau(S) = 3\sr(T)$ (Theorem~\ref{thm:tripartite}), the minimal seven-dimensional alternating separation $\sr(T) = 7 < 9 = 3\tau(T)$ (Proposition~\ref{prop:o710}), and an asymptotic proof that $\sr(T)/\tau(T) \to 1$ for random alternating $3$-forms (Proposition~\ref{prop:random_alt}).
+
+\begin{theorem}[Self-contained explicit order-four tensor bound]\label{thm:main_order4}
+Let $T \colon X \times Y \times Z \times W \to \FF$ be a $4$-linear form over a finite field $\FF$.
+If $\FF = \FF_{16}$, then
+\begin{equation}\label{eq:main_f16}
+\pr_{\FF_{16}}(T) \le 114\,\ar_{\FF_{16}}(T).
+\end{equation}
+If $\FF = \FF_2$, then
+\begin{equation}\label{eq:main_f2}
+\pr_{\FF_2}(T) \le 2736\,\ar_{\FF_2}(T).
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:main_order4} requires no dense-variety black box, no geometric invariant theory, and no external field-extension stability theorem.
+Its proof over $\FF_{16}$ uses exact Gibbs resampling on the zero set $\mathcal{Z}$, rank uniformization on bilinear zero sets, seven iterations of the projective relative Schur complement over $\mathbb{P}^1(\FF_{16})$ (decay factor $31/120$), projective kernel interpolation, and the exact rational contraction budget $566{,}091{,}751{,}333{,}933 / 4{,}976{,}640{,}000{,}000 < 114$, followed by an explicit rank-$24$ binary triple-multiplication descent from $\FF_{16}$ to $\FF_2$.
+
+\begin{theorem}[Explicit linear low-characteristic strength--bias bounds]\label{thm:main_nonclass}
+Let $V = \FF_p^n$, let $P \in \Poly_{\le d}(V \to \TT)$ be a non-classical polynomial of degree at most $d$ with top derivative $T_P \colon V^d \to \FF_p$, functional rank $R_d(P)$, algebraic-atom rank $R_d^{\mathrm{atom}}(P)$, and ordinary bias $b(P) = -\log_p |\EE_x e(P(x))|$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(Binary and ternary cubics, $d = 3$, $p \in \{2, 3\}$.)} For every $P \in \Poly_{\le 3}(\FF_p^n \to \TT)$,
+\begin{equation}\label{eq:main_cubic_nc}
+c_p\,\ar(T_P) \le R_3(P) \le 2\tau(T_P) + 1 \le 6\,\ar(T_P) + 1 \le 24\,b(P) + 1,
+\end{equation}
+where $c_2 = \tfrac{1}{4}$ and $c_3 = \tfrac{1}{2}$, and over $\FF_2$ the telescoping bound gives $R_3^{\mathrm{atom}}(P) \le \tau(T_P) \le 3\,\ar(T_P) \le 12\,b(P)$.
+\item \textup{(Linear binary quartic integration, $d = 4$, $p = 2$.)} For every $P \in \Poly_{\le 4}(\FF_2^n \to \frac{1}{16}\ZZ/\ZZ)$,
+\begin{equation}\label{eq:main_quartic_int}
+R_4(P) \le \frac{23}{3}\pr_{\FF_2}(T_P) + 1, \qquad R_4^{\mathrm{atom}}(P) \le \frac{23}{6}\pr_{\FF_2}(T_P) + 1,
+\end{equation}
+with at most one non-classical divided-square term $\frac{1}{4}\iota(q^*)$ on the equivariant subspace $U$ and zero degree-$5$ carry leakage.
+\item \textup{(Explicit linear binary quartic strength--bias.)} Combining \eqref{eq:main_f2} and \eqref{eq:main_quartic_int} yields
+\begin{equation}\label{eq:main_quartic_bias}
+\frac{1}{12}\,\ar_{\FF_2}(T_P) \le R_4(P) \le 20976\,\ar_{\FF_2}(T_P) + 1 \le 167808\,b(P) + 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main_nonclass}\textup{(ii)} is purely structural and independent of all tensor-rank inputs, so it also yields a three-tier corollary when combined with published polynomial bounds~\cite{Milicevic2019,Janzer2020}, quasi-linear bounds~\cite{MoshkovitzZhu2024}, or uniform linear bounds~\cite{ChenYe2026}.
+In Section~\ref{sec:nonclass_quartics}, we apply the same three-pairing elimination mechanism to prove in eight lines that the symmetric quartic $S_4$ on $\FF_2^n$ has classical Schmidt strength at least $\frac{1}{4}\rank(B_{S_2}) - \frac{1}{2} = \Omega(n)$ while $R_4(S_4/2) = 1$ for $n \ge 4$, and we clarify the exact decay of its ordinary bias (which vanishes identically at $n \equiv 7 \pmod 8$).
+
+\begin{theorem}[Exact derivative spectral identity and collision-defect bridge]\label{thm:main_spectral}
+Let $d \ge 2$, let $P \in \Poly_{\le d}(\FF_p^n \to \TT)$ have top derivative $T_P$, and for $f \colon \FF_p^n \to \CC$ set $A(f) = \sum_{\xi \in \FF_p^n} |\widehat{f}(\xi)|$.
+Then
+\begin{equation}\label{eq:main_spec_id}
+p^{-\ar(T_P)} = \EE_{h_1,\dots,h_{d-2} \in \FF_p^n} A\bigl(e(\Delta_{h_1}\cdots\Delta_{h_{d-2}} P)\bigr)^{-2}.
+\end{equation}
+For every classical binary cubic $C \in \RM(3, n)$ on $N = 2^n$ points with derivatives $f_h(x) = (-1)^{\Delta_h C(x)}$ and minimal-rank dual-rail collision defect $\Delta_{\min}(\mathcal{T}_{D_{f_h} H}; N) = N^3(A(f_h) - 1)$~\cite{Yang23},
+\begin{equation}\label{eq:main_defect_bridge}
+2^{-\ar(T_C)} = \EE_{h \in \FF_2^n}\left(1 + \frac{\Delta_{\min}(\mathcal{T}_{D_{f_h} H}; N)}{N^3}\right)^{-2},
+\end{equation}
+and the original phase obeys the combined spectral lower bound
+\begin{equation}\label{eq:main_combined_A}
+\log_2 A\bigl((-1)^C\bigr) \ge \max\left\{\frac{1}{2}\,\ar(T_C),\; \frac{1}{4}\max_{h \in \FF_2^n} \rank T_C(h)\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Comparison with prior tensor-rank and low-characteristic strength--bias bounds (primary-source hypotheses as of December 2026). Rank models in the bottom block differ across references: Haramaty--Shpilka bounds classical product strength, Bhowmick--Lovett bounds polynomial regularity and list decoding, and Theorem~\ref{thm:main_nonclass} bounds Tao--Ziegler non-classical functional rank $R_d(P)$.}\label{tab:sota}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{2.5cm}L{4.0cm}Y@{}}
+\toprule
+Reference & Regime & Bound & Rank model, hypotheses, and limitations \\
+\midrule
+Cohen--Moshkovitz~\cite{CohenMoshkovitz2022} & $d=3$, $\FF_q \neq \FF_2$ & $\sr \le 3\gr \le \frac{3}{1-\log_q 2}\ar$ & Excludes $\FF_2$, uses Derksen GIT~\cite{Derksen2022}, $8.13\,\ar$ on $\FF_3$ \\
+Adiprasito--Kazhdan--Ziegler~\cite{AdiprasitoKazhdanZiegler2021} & $d=3$, $\operatorname{char}\ge 3$, $q>3$ & $\sr \le \frac{3}{1-\log_q 3}\ar$ & Excludes $\FF_2, \FF_3$, uses Derksen GIT \\
+Lampert~\cite{Lampert2025} & $d=3$, all $\FF_q$ & $\sr \le 5\ar + 4\log_q(\ar+1) + 29$ & Elementary, additive and log loss \\
+Moshkovitz--Zhu~\cite{MoshkovitzZhu2026} & $d=3$, all $\FF_q$ & $\sr \le (3 + \frac{2}{q-1})\ar$ & Elementary, $5\ar$ on $\FF_2$, $4\ar$ on $\FF_3$ via $\CR(M)$ \\
+\textbf{Theorem~\ref{thm:main_trilinear}} & $d=3$, all $\FF_q$ & $\sr \le 3\ar$ (strict for $T\neq 0$) & Elementary pure-integer AM--GM, zero error term \\
+\addlinespace[3pt]
+Moshkovitz--Zhu~\cite{MoshkovitzZhu2024} & All $d, \FF_q$ & $\pr \le O_d(\ar(1+\log_q(\ar+1)))$ & Quasi-linear, uses field-extension stability \\
+Chen--Ye~\cite{ChenYe2026} & All $d, \FF_q$ & $\pr \le C_d\,\ar$ & Inexplicit $C_d$, polynomial Schmidt bound needs $d < p$ \\
+\textbf{Theorem~\ref{thm:main_order4}} & $d=4$, $\FF_{16}, \FF_2$ & $\pr_{\FF_{16}} \le 114\ar$, $\pr_{\FF_2} \le 2736\ar$ & Self-contained explicit constants, zero black boxes \\
+\addlinespace[3pt]
+Haramaty--Shpilka~\cite{HaramatyShpilka2010} & $d=4$, all $\FF_q$ & $c = \operatorname{poly}(q/\delta) = 2^{O(s)}$ & Classical product strength, exponential in $s = \log_q(1/\delta)$ \\
+Bhowmick--Lovett~\cite{BhowmickLovett2015,BhowmickLovett2022} & All $d, p$ & Non-elementary $c(d, s)$ & Classical functional decomposition, polynomial regularity, and list decoding \\
+Green--Peluse~\cite{GreenPeluse2026} & $U^4(\FF_p^n)$, all $p$ & $|\EE f e(P)| \gg \delta^{O_p(1)}$ & $U^4$ inverse for all $p$ (improving~\cite{Tidor2022,Milicevic2024U4}), $U^5$ open \\
+Mili\'cevi\'c~\cite{Milicevic2024} & $U^5, U^6(\FF_2^n)$ & Tower-type $\exp^{(O(1))}(1/\delta)^{-1}$ & Fixed-height tower, $U^k$ quasipoly~\cite{Milicevic2026} needs $p\ge k$ \\
+\textbf{Theorem~\ref{thm:main_nonclass}} & $d=3$ ($p=2,3$), $d=4$ ($p=2$) & $R_3 \le 24b+1$, $R_4 \le \frac{23}{3}\pr+1 \le 167808b+1$ & Tao--Ziegler functional rank $R_d$, first explicit linear $d=4, p=2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Proof mechanisms}\label{subsec:mechanisms}
+
+Four elementary algebraic mechanisms drive the paper.
+For Theorem~\ref{thm:main_trilinear}, the coordinate-free rank-sum inequality $\rank(A+B) \ge \rank A + \rank B - \dim(\im A \cap \im B) - \dim(\row A \cap \row B)$ allows fixed-element averaging inside a linear matrix space $\mathcal{M}$, removing the factor $(1 - q^{-1})^{-1}$ incurred when passing through commutative rank and closing via pure-integer weighted AM--GM on the zero-fiber count $|Z|$.
+For Theorem~\ref{thm:main_order4}, Gibbs resampling on the $4$-tensor zero set produces a small bilinear variety $\{L = 0\}$ on which translation averaging enforces a uniform matrix-rank ceiling $4(\ell + c)$.
+Seven applications of the projective relative Schur complement over $\mathbb{P}^1(\FF_{16})$ decay this ceiling by $(31/120)^7$ while keeping the bilinear equation count fixed, projective kernel interpolation eliminates $L$ via determinantal multiplicity, and a rank-$24$ triple-multiplication tower descends from $\FF_{16}$ to $\FF_2$.
+For Theorem~\ref{thm:main_nonclass}, amortized three-pairing relation elimination (Lemma~\ref{lem:rel_elim}) combined with transposition-symmetry slot contraction reduces any asymmetric $2|2$ decomposition of a symmetric $4$-tensor to an $S_4$-equivariant alternating pairing at codimension cost at most $l + \frac{10}{3}m + t$, after which the divided-square primitive $\Delta^4(\iota(q)/4) = \frac{1}{2}\Pf_2(B)$ integrates diagonal squares directly and binary telescoping lifts back with zero degree-$5$ carry leakage.
+For Theorem~\ref{thm:main_spectral}, squaring the Fourier coefficients of a non-classical quadratic $Q$ yields $A(e(Q)) = p^{\rank(B_Q)/2}$ even for non-alternating characteristic-$2$ forms, and averaging the inverse square over $(d-2)$-fold differences recovers $p^{-\ar(T_P)}$ exactly.
+
+Section~\ref{sec:prelim} fixes notation and proves the sharp factor-$2^{d-1}$ bias bound.
+Sections~\ref{sec:trilinear} and~\ref{sec:alt_small} prove Theorem~\ref{thm:main_trilinear} and the small-format and alternating structure results.
+Section~\ref{sec:order4} proves Theorem~\ref{thm:main_order4}.
+Sections~\ref{sec:nonclass_cubics} and~\ref{sec:nonclass_quartics} prove Theorem~\ref{thm:main_nonclass} and analyze $S_4$, local quadratic-product splitting, and cyclotomic valuations.
+Section~\ref{sec:spectral} proves Theorem~\ref{thm:main_spectral} and the two spectral separations.
+Section~\ref{sec:scope} records scope boundaries and open problems.
+Appendix~\ref{app:artifacts} maps every theorem and computational fact to machine-checked declarations and exact replay outputs.

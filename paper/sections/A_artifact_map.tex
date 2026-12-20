@@ -1,0 +1,96 @@
+\section{Artifact Map and Verification Crosswalk}\label{app:artifacts}
+
+This appendix maps the mathematical results of Sections~\ref{sec:prelim}--\ref{sec:spectral} to the machine-checked Lean~4 library and exact Python verification scripts in the companion repository \repo{low-char-rank-nonclassical-bias}.
+All formal proofs are checked in core Lean~4 (\texttt{leanprover/lean4:v4.35.0}) across nine submodules plus the root import file ($13{,}716$ lines in total) with zero external libraries, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero occurrences of \texttt{Classical.choice} across all $2{,}364$ environment declarations ($788$ listed public declarations: $534$ theorems and $254$ definitions and types; axiom profile $258$ axiom-free, $57$ \texttt{[propext]}, $38$ \texttt{[Quot.sound]}, and $435$ \texttt{[propext, Quot.sound]}).
+
+\subsection{Theorem-to-Lean crosswalk}\label{subsec:lean_crosswalk}
+
+Status tags follow the Dual-Rail Carrier Program convention~\cite{Yang23}.
+Here \texttt{K} denotes an unconditional kernel-verified theorem matching the printed statement directly, \texttt{K+T} denotes a kernel-verified core theorem (which may take a conditional hypothesis proved in the text or build upon a structural definition such as zero-box slice rank) combined with a text-proved reduction or assembly, \texttt{T+R} denotes a full text proof paired with exact zero-float replay verification, and \texttt{R} denotes an exact computational fact certified by standalone replay and independent clean-room rebuild.
+Axiom codes denote the exact \texttt{\#print axioms} profile recorded in \id{lean/lowcharrank/axcheck.log}, namely \texttt{0} (axiom-free), \texttt{P} (\texttt{[propext]}), \texttt{Q} (\texttt{[Quot.sound]}), and \texttt{PQ} (\texttt{[propext, Quot.sound]}).
+
+{\small
+\begin{longtable}{@{}L{2.7cm}L{3.4cm}L{5.6cm}cc@{}}
+\caption{Crosswalk of manuscript results to Lean~4 declarations in \texttt{lean/lowcharrank/} and exact replay scripts in \texttt{verification/}.}\label{tab:lean_crosswalk}\\
+\toprule
+Manuscript result & Module & Declarations / scripts & Status & Ax. \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize\emph{Table~\ref{tab:lean_crosswalk} (continued).}}\\
+\toprule
+Manuscript result & Module & Declarations / scripts & Status & Ax. \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\footnotesize\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Lemma~\ref{lem:nat_amgm} & \id{FinFieldCore} & \id{amgm_nat}, \id{amgm_nat_strict}, \id{weighted_amgm_nat_strict} & K & PQ \\
+Lemma~\ref{lem:rank_sum}, Thm.~\ref{thm:matrix_cover} & \id{MatrixCoverAvg} & \id{rank_sum_overlaps}, \id{matrix_space_cover_avg}, \id{buildMatrixCover_spec} & K+T & PQ \\
+Thm.~\ref{thm:main_trilinear} \eqref{eq:main_trilinear_nat} & \id{SliceAnalytic3} & \id{grand_theorem_b1_constructive}, \id{grand_theorem_b1_sr_le_3ar}, \id{grand_theorem_b1_strict} & K & PQ \\
+Prop.~\ref{prop:sym_flag} & \id{Sharp3x3x3} & \id{symmetric_flag_zero_box}, \id{symmetric_sr_ge_min_tau_rho} & K & PQ \\
+Thm.~\ref{thm:tripartite} & \id{SliceAnalytic3} & \id{qw_lin_le_sr}, \id{sr_le_three_qw_lin}, \id{qw_lin_lt_three_ar} & K+T & 0, PQ \\
+Prop.~\ref{prop:o710} & \id{Sharp3x3x3} & \id{o710_has_qw_lin_3}, \id{o710_not_qw_lin_2}, \id{o710_min_nonzero_rank_ge_4}, \id{o710_has_rank_4_slice}, \id{o710_sr_eq_7_lt_9} & K & PQ \\
+Thm.~\ref{thm:main_trilinear} \eqref{eq:main_3x3x3} & \id{Sharp3x3x3} & \id{diag3_zeroCount}, \id{det3Tensor_zeroCount}, \id{sharp_3x3x3_all_fq_of_regimes}, \id{sharp_3x3x3_crossover_witness} & K+T & 0, PQ \\
+Thm.~\ref{thm:main_order4} \eqref{eq:main_f16} & \id{Order4Schur} & \id{gibbs_first_slot_exact}, \id{schur_uv_exact}, \id{proj_poly_minor_excess_bound}, \id{seven_step_decay_f16}, \id{kernel_interp_f16}, \id{quarticBudget_exact_margin}, \id{quarticBudget_114_optimal}, \id{order4_f16_wf_induction} & K+T & 0, PQ \\
+Thm.~\ref{thm:main_order4} \eqref{eq:main_f2} & \id{F16Descent} & \id{f4Triple_rank6_exact}, \id{f16Triple_rank24_exact}, \id{pr4_descent_f16_to_f2}, \id{analytic_rank_ext_f16_nat}, \id{order4_f2_pr_le_2736_ar_nat} & K+T & PQ \\
+Lemma~\ref{lem:sharp_bias}, Lemma~\ref{lem:telescoping} & \id{NonClassicalPoly} & \id{deltaPhase_f2_self_twice}, \id{hasTZDeg_iotaMulF2}, \id{binary_telescoping}, \id{sharp_bias_to_ar_d3_nat}, \id{sharp_bias_to_ar_d4_nat} & K+T & P, PQ \\
+Thm.~\ref{thm:d3_p2}, Thm.~\ref{thm:d3_p3} & \id{NonClassicalPoly} & \id{nonclassical_cubic_f2_decomp}, \id{nonclassical_cubic_f2_atom_le_tau}, \id{albert_image_containment_rank_le}, \id{cubic_rank_budget_nat}, \id{ternary_one_atom_elimination} & K+T & PQ \\
+Lemma~\ref{lem:rel_elim}--Thm.~\ref{thm:quartic_int} & \id{QuarticIntegration} & \id{lemma7_amortized_codim}, \id{lemma7_transposition_kernel_vanishing}, \id{s4_two_gen_equivariance}, \id{lemma8_divided_square_primitive}, \id{single_bit_quarter_collapse}, \id{quartic_telescoping_phase16}, \id{quartic_rank_bounds_nat} & K+T & 0, PQ \\
+Cor.~\ref{cor:quartic_three_tier}, Prop.~\ref{prop:s4_classical_lb} & \id{QuarticIntegration} & \id{grand_thm_B3_cleared_ar_nat}, \id{grand_thm_B3_cleared_bias_nat}, \id{s4_single_factor_extract}, \id{s4_exact_nonclassical_rank_one}, \id{s4_classical_strength_lower_bound} & K+T & P, PQ \\
+Lemma~\ref{lem:nc_quad_spec}, Thm.~\ref{thm:main_spectral} & \id{WeylDefectBridge} & \id{grand_theorem_b4_deriv_spectral_id}, \id{grand_theorem_b4_weyl_defect_bridge}, \id{grand_theorem_b4_combined_lower_bound} & K+T & PQ \\
+Prop.~\ref{prop:sep1}, Prop.~\ref{prop:sep2} & \id{WeylDefectBridge} & \id{sepBentTensor_qw_lin_le_1}, \id{sepBentTensor_sr_le_3}, \id{sepBentCubic_isCubicWithTensor}, \id{sepBentCubic_walsh_exact}, \id{sepBentCubic_fourierL1Num}, \id{sepMaskCubic_fourierL1Num}, \id{sepMaskCubic_walsh_abs} & K+T & PQ \\
+Fact~\ref{fact:extremal_census} & \id{verification/} & \id{verify_3x3x3_and_extremal.py} & R & n/a \\
+\end{longtable}
+}
+
+Explicit kernel-versus-text scope for all \texttt{K+T} entries is as follows.
+In \id{SliceAnalytic3}, the zero-box characterization of Lemma~\ref{lem:zero_box} is adopted directly as the constructive definition of slice rank, while Theorem~\ref{thm:main_trilinear}~\eqref{eq:main_trilinear_nat} and strictness are proved unconditionally.
+In \id{MatrixCoverAvg}, the upper bound $|\mathcal{M}|\cover(\mathcal{M}) \le 2\sum \rank$ is proved unconditionally, while the diagonal-code sharpness proof appears in Section~\ref{sec:trilinear}.
+In \id{Sharp3x3x3}, \id{diag3_zeroCount} and \id{det3Tensor_zeroCount} prove exact zero counts over every $\FF_q$ and \id{sharp_3x3x3_all_fq_of_regimes} proves the arithmetic closure given the three-regime trichotomy \id{hreg} (whose second disjunct directly bounds $|Z|$ by $(2q-1)^3$), while the all-field slice-rank-three verification for $D_3$ and $\det_3$ and the geometric root-count derivation of \id{hreg} are proved in Section~\ref{subsec:sharp_3x3x3}.
+All invariants of Proposition~\ref{prop:o710} (including $\rho_{\min} = 4$ via \id{o710_min_nonzero_rank_ge_4} and \id{o710_has_rank_4_slice}) are proved unconditionally.
+In \id{Order4Schur}, the Gibbs identities, algebraic Schur complement \id{schur_uv_exact}, projective budget \id{quarticBudget_exact_margin}, optimality \id{quarticBudget_114_optimal}, and well-founded induction closure \id{order4_f16_wf_induction} are proved in the kernel.
+The lemmas \id{proj_poly_minor_excess_bound}, \id{kernel_interp_f16}, \id{lemma5_schur_correction_pr4}, and \id{uniformization_two_stage_nat} formalize the arithmetic and list-accounting closures of the projective determinantal, interpolation, Schur-correction, and uniformization steps proved in Section~\ref{sec:order4}, and \id{order4_f16_wf_induction} and \id{order4_f2_pr_le_2736_ar_nat} take the assembled one-step contraction \id{hstep} as a hypothesis, whereas \id{F16Descent} proves the general rank-$24$ descent $\FF_{16} \to \FF_2$ unconditionally.
+In \id{NonClassicalPoly} and \id{QuarticIntegration}, single-factor extraction \id{s4_exact_nonclassical_rank_one} ($n \ge 4$), transposition kernel vanishing, divided-square integration, single-bit collapse, and the cleared-denominator closures \id{sharp_bias_to_ar_d3_nat}, \id{sharp_bias_to_ar_d4_nat}, \id{grand_thm_B3_cleared_ar_nat}, and \id{grand_thm_B3_cleared_bias_nat} are proved in the kernel, while \id{s4_classical_strength_lower_bound} assumes the pre-eliminated kernel matrix $L$ and quadratic vanishing identity \id{hA_zero} derived in Proposition~\ref{prop:s4_classical_lb}.
+Because general non-classical phase sums can have irrational squared magnitude $|S(P)|^2$ (for example $|1 + \zeta_{16}|^2 = 2 + \sqrt{2 + \sqrt{2}}$ for $P(x) = x/16$), the natural-number bias theorems extend to arbitrary real $|S(P)|^2$ by scaling $N' = D N$, $Z' = D^3 Z$, and $S'_2 = \lfloor D^2 |S(P)|^2 \rfloor$ for positive integers $D$, dividing out the matching power of $D$, and letting $D \to \infty$.
+In \id{WeylDefectBridge}, all binary cubic spectral identities, the third-derivative identification \id{sepBentCubic_isCubicWithTensor}, and the exact Walsh spectrum of $t(y + Q_m(x))$ ($A = 1 + 2^m$, $M = 1/2$, $\tau \le 1$, $\sr \le 3$) are proved unconditionally for all $m$, with \id{collisionDefectNum} defined via the closed-form identity $N^3(A(f) - 1)$ of~\cite[Theorem~7.6]{Yang23}, while general $(d, p)$ phases, the lower bound $\sr(T_{P_m}) \ge 3$ ($m \ge 1$), and the asymptotic $\ar(T_C) = \Omega(m)$ family in Proposition~\ref{prop:sep2} are proved in Section~\ref{sec:spectral}.
+
+\subsection{Exact replay suite and clean-room rebuild}\label{subsec:replays}
+
+Six standalone standard-library Python scripts in \id{verification/} verify every computational fact, exact rational budget, cyclotomic identity, and constructive witness with zero floating-point arithmetic and zero \texttt{assert} statements under \texttt{PYTHONOPTIMIZE=1}.
+An independent clean-room rebuild (\id{verification/independent/rebuild_facts.py}, zero sibling imports) reproduces all $1{,}620$ fact leaf fields of \id{verification/certificates/fact_summary.json} ($1{,}650$ total JSON leaves including script metadata) identically.
+
+\begin{table}[t]
+\centering
+\caption{Standalone exact replay scripts in \texttt{verification/} and their verification scope.}\label{tab:replays}
+\small
+\begin{tabularx}{\textwidth}{@{}L{5.8cm}Y@{}}
+\toprule
+Script & Certified scope \\
+\midrule
+\id{verify_matrix_cover_and_3ar.py} & Rank-sum inequality, average-rank compression across $20$ canonical and $120$ random spaces, and constructive zero-box checks for Theorem~\ref{thm:main_trilinear} \\
+\id{verify_3x3x3_and_extremal.py} & Exhaustive $2^{27}$ binary $3 \times 3 \times 3$ census ($28$ second-slice stabilizer classes with Burnside sums $2352/168 = 14$ and $1344/96 = 14$, $9{,}144$ triples, plus nonzero $r_{\max} = 1$), all-$\FF_q$ crossover ($q = 2 \dots 11$), Burnside-complete $n \le 7$ alternating orbits ($1, 1, 2, 5, 11$), $O_{7.10}$, and Golay $g_{22}, G_{24}$ \\
+\id{verify_order4_f16_descent.py} & Gibbs resampling, exhaustive uniformization ($21{,}301$ checks across $4$ tensors), non-degenerate $6\times 6$ and $17\times 17$ projective Schur witness families over $\mathbb{P}^1(\FF_{16})$, projective kernel interpolation, budget $566{,}091{,}751{,}333{,}933/4{,}976{,}640{,}000{,}000 < 114$, and all $4{,}096$ $\FF_{16}$ triple products \\
+\id{verify_nonclassical_d3_p23.py} & Exact $\ZZ[\zeta_8]$ ($27$ cases) and $\ZZ[\zeta_9]$ ($23$ cases) cyclotomic engines with conservative interval bounds, Albert and $1$-atom decompositions, and $S_3^{(3)}$ lift ($351$ points) \\
+\id{verify_nonclassical_d4_p2.py} & Exact $\ZZ[\zeta_{16}]$ engine, $3{,}136$ pairing-permutation covariance checks, three-pairing elimination, transposition-symmetry bound $\frac{23}{3}r + 1$, divided-square single-bit collapse, certified global $(1,3)+(2,2)$ input costs and zero carry leakage on all $64$ points across $7$ witnesses on $\FF_2^6$, intrinsic $\pr(T_{S_4}) = 3$, and $S_4$ for $n = 4 \dots 14$ \\
+\id{verify_weyl_defect_bridge.py} & Exact derivative spectral identity across $4{,}888$ binary cubic derivatives, $8$ full-depth quartics ($2{,}048$ derivatives), and $3$ ternary cubics, combined $\log_2 A$ bound, and both separations certified from evaluated phases \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reproduction commands}\label{subsec:repro_cmds}
+
+From the repository root, the full formal, computational, and manuscript verification pipeline runs via the following commands (release publishing with \id{paper/build_paper.py} \texttt{-{}-lint} verifies the pinned SHA-256 digest of \id{lint_paper_prose} 1.0.0 before execution).
+{\small
+\begin{verbatim}
+cd lean/lowcharrank && lake build && lake env lean axcheck.lean
+cd ../..
+PYTHONOPTIMIZE=1 python -B -X utf8 -W error verification/run_all.py --verify
+PYTHONOPTIMIZE=1 python -B -X utf8 -W error \
+  verification/independent/rebuild_facts.py
+python -B -X utf8 paper/verify_paper_numbers.py --mutate
+python -B -X utf8 paper/build_paper.py --self-test
+python -B -X utf8 paper/build_paper.py --compile-only
+\end{verbatim}
+}

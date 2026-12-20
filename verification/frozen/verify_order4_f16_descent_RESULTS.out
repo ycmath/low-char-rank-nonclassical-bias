@@ -1,0 +1,23 @@
+=== [1] GIBBS RESAMPLING (E[2^f] = E[2^{rk L_x}] = E[2^c] = 2^a) & UNIFORMIZATION ===
+  S4_n4      (n=4): |Z|=1576, E[2^f]=E[2^(rk L_x)]=E[2^c]=2^a=512/197, uniformization (15136 checks) [PASS]
+  Diag4_n3   (n=3): |Z|= 343, E[2^f]=E[2^(rk L_x)]=E[2^c]=2^a=512/343, uniformization (2197 checks) [PASS]
+  Parity_n3  (n=3): |Z|= 320, E[2^f]=E[2^(rk L_x)]=E[2^c]=2^a=8/5, uniformization (1984 checks) [PASS]
+  Asym_n3    (n=3): |Z|= 336, E[2^f]=E[2^(rk L_x)]=E[2^c]=2^a=32/21, uniformization (1984 checks) [PASS]
+
+=== [2] NON-DEGENERATE F_16 RELATIVE SCHUR COMPLEMENT & P^1(F_16) INTERPOLATION ===
+  Non-degenerate dx=dy=4 F_16 Schur witness families (6x6 asym + 17x17 P^1): 2961 checks, nonzero D3=2520, nonzero corr=2520, nonzero M'=36 (max rk=1) [PASS]
+  Projective P^1(F_16) Kernel Interpolation: 5/5 trials (with v_inf in ker L_x), 16*rk_coeff <= r [PASS]
+  Projective P^1(F_16) budget: K + 114*rho = 566091751333933/4976640000000 < 114 (exact margin = 1245208666067/4976640000000, 113 fails!) [PASS]
+  Baseline affine budget: 501/5 + 120*rho = 493224083/4117715 < 120 (margin = 901717/4117715) [PASS]
+
+=== [3] RANK-24 F_16 TRIPLE MULTIPLICATION (4,096/4,096) & F_16 -> F_2 DESCENT ===
+  Rank-6 F_4 triple mult: 64/64 PASS; Rank-24 F_16 triple mult: 4096/4,096 PASS
+  2x2x2x2 D2_4    : beta_F2=   49/64, beta_F16= 519841/16777216 >= beta_F2^24 [PASS]
+  2x2x2x2 W_wt1   : beta_F2=   11/16, beta_F16=      1411/65536 >= beta_F2^24 [PASS]
+  2x2x2x2 Parity_2: beta_F2=   11/16, beta_F16=      1411/65536 >= beta_F2^24 [PASS]
+  2x2x2x2 Asym_A  : beta_F2=   41/64, beta_F16= 249841/16777216 >= beta_F2^24 [PASS]
+  2x2x2x2 Asym_B  : beta_F2=   21/32, beta_F16=   35027/2097152 >= beta_F2^24 [PASS]
+  S_4 (n=4): beta_F2=197/512, beta_F16=286191361/68719476736 >= beta_F2^24 [EXACT PASS]
+
+FACT3_JSON: {"f16_rank24_and_descent": {"descent_2x2x2x2": {"Asym_A": {"beta_F16": "249841/16777216", "beta_F2": "41/64", "descent_holds": true}, "Asym_B": {"beta_F16": "35027/2097152", "beta_F2": "21/32", "descent_holds": true}, "D2_4": {"beta_F16": "519841/16777216", "beta_F2": "49/64", "descent_holds": true}, "Parity_2": {"beta_F16": "1411/65536", "beta_F2": "11/16", "descent_holds": true}, "W_wt1": {"beta_F16": "1411/65536", "beta_F2": "11/16", "descent_holds": true}}, "descent_S4_n4": {"beta_F16": "286191361/68719476736", "beta_F2": "197/512", "descent_holds": true, "e0_slice_rank_hist": {"0": 16, "2": 65520}}, "f16_triple_rank24_verified": 4096, "f4_triple_rank6_verified": 64}, "f16_schur_interp_and_budget": {"affine_budget_lhs": "493224083/4117715", "affine_budget_margin": "901717/4117715", "affine_step_factor": "2/7", "f16_pr_const": 114, "f2_pr_const": 2736, "nondegenerate_schur_max_rk_mprime": 1, "nondegenerate_schur_nonzero_corr": true, "nondegenerate_schur_nonzero_mprime": true, "proj_113_fails": true, "proj_K": "6078600712201/62208000000", "proj_budget_lhs": "566091751333933/4976640000000", "proj_budget_margin": "1245208666067/4976640000000", "proj_budget_target": 114, "proj_rho": "4200194439887/29859840000000", "proj_seven_step_factor": "27512614111/358318080000000", "proj_step_factor": "31/120", "schur_and_interp_passed": true}, "gibbs_and_uniformization": {"Asym_n3": {"Z_size": 336, "gibbs_exact": true, "n": 3, "q_a": "32/21", "uniformization_checks": 1984, "uniformization_holds": true}, "Diag4_n3": {"Z_size": 343, "gibbs_exact": true, "n": 3, "q_a": "512/343", "uniformization_checks": 2197, "uniformization_holds": true}, "Parity_n3": {"Z_size": 320, "gibbs_exact": true, "n": 3, "q_a": "8/5", "uniformization_checks": 1984, "uniformization_holds": true}, "S4_n4": {"Z_size": 1576, "gibbs_exact": true, "n": 4, "q_a": "512/197", "uniformization_checks": 15136, "uniformization_holds": true}}}
+VERIFY_ORDER4_F16_DESCENT: PASS
