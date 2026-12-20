@@ -1,7 +1,8 @@
 # Sharp Trilinear Slice Rank, Explicit Quartic Partition Rank, and Linear Non-Classical Strength–Bias in Low Characteristic
 
-**Dual-Rail Carrier Program — Companion Release**
+**Dual-Rail Carrier Program — Companion Release #30**
 
+DOI: [10.5281/zenodo.25457842](https://doi.org/10.5281/zenodo.25457842) *(Concept DOI; canonical series index **#30**)*  
 Author: Won Chul Yang  
 Code License: Apache-2.0 (`LICENSE`)  
 Text and Manuscript License: CC BY 4.0 (`LICENSE-text`)  

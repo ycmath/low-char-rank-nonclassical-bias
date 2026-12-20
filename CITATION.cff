@@ -4,7 +4,8 @@ authors:
   - family-names: Yang
     given-names: Won Chul
 title: "Sharp Trilinear Slice Rank, Explicit Quartic Partition Rank, and Linear Non-Classical Strength-Bias in Low Characteristic"
-version: v1.0.0
+version: v1.0.1
 date-released: 2026-12-20
+doi: 10.5281/zenodo.25457842
 license: Apache-2.0
 repository-code: "https://github.com/ycmath/low-char-rank-nonclassical-bias"
